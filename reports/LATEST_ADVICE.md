@@ -1,6 +1,6 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every hour by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-11-28 19:03:39 UTC***
+*Last Refresh: **2026-11-28 20:03:04 UTC***
 
 ---
 
@@ -17,31 +17,36 @@
 ---
 
 ## 🎯 2. #1 RECOMMENDED INSTRUMENT
-- **Instrument**: **`STEPINDEX`** *(Ranked #1 for $100 capital)*
-- **Directional Bias**: **NEUTRAL_NO_TRADE**
-- **Market Regime**: `DIRECTIONAL_TREND`
-- **Primary Strategy**: `NONE`
-- **Champion Rule Alignment**: *PrimeFX Pure Price-Action + Liquidity Playbook*
+- **Instrument**: **`JD75`** *(Ranked #1 for $100 capital)*
+- **Directional Bias**: **BEARISH**
+- **Market Regime**: `ROTATIONAL_RANGE`
+- **Primary Strategy**: `SMC_ICT`
+- **Champion Rule Alignment**: *PrimeFX Liquidity Raid: EQH Swept + 2-Bar Hold*
 
 ---
 
 ## 🎫 3. EXACT EXECUTION TICKET
 | Parameter | Exact Value | Notes |
 | :--- | :--- | :--- |
-| **Recommended Lot Size** | **`0.0 lots`** | Granular nano-lot execution |
-| **Dollar Risk ($)** | **`$0.00`** | **0.0%** of $100 equity |
-| **Required Margin** | `$0.00` | Leverage 1:1000 |
-| **Entry Zone** | **`STANDBY @ 7423.50 (Awaiting H4 Confluence)`** | Structural ATR-calibrated entry band |
-| **Stop Loss (SL)** | **`N/A (Standby)`** | 0.00 points distance |
-| **Take Profit 1 (TP1)** | **`N/A (Standby)`** | Planned R:R: **N/A (No Active Setup)** |
-| **Take Profit 2 (TP2)** | **`N/A (Standby)`** | Major liquidity pool |
-| **Cover-Risk-to-Zero** | **`N/A (Standby)`** | Ratchet SL to Break-Even at $+1.0R$ |
-| **Estimated Hold Time** | **N/A (Awaiting Valid Entry)** | Based on $\text{ATR}_{14}$ velocity |
+| **Recommended Lot Size** | **`0.02 lots`** | Granular nano-lot execution |
+| **Dollar Risk ($)** | **`$1.32`** | **1.32%** of $100 equity |
+| **Required Margin** | `$0.08` | Leverage 1:1000 |
+| **Entry Zone** | **`3901.28 - 3910.06`** | Structural ATR-calibrated entry band |
+| **Stop Loss (SL)** | **`3945.18`** | 43.90 points distance |
+| **Take Profit 1 (TP1)** | **`3791.53`** | Planned R:R: **1:2.5** |
+| **Take Profit 2 (TP2)** | **`3771.96`** | Major liquidity pool |
+| **Cover-Risk-to-Zero** | **`3857.38 (+1.0R displacement)`** | Ratchet SL to Break-Even at $+1.0R$ |
+| **Estimated Hold Time** | **1.8 hours (2 bars)** | Based on $\text{ATR}_{14}$ velocity |
 
 ---
 
 ## 🔍 4. CONFLUENCE SIGNALS
-- VOLATILITY_SHOCK_PAUSE (2 H1 bars): Single-candle range spike 4.78x > 3.0x ATR_14
+- Liquidity: EQH swept at 3914.87 (2-candle hold)
+- POI: H4 BULLISH_FVG [3814.42-3880.91] (NO_IDM_NEEDED)
+- POI: H1 BEARISH_FVG [3880.30-3931.04] (IDM_SWEPT_CONFIRMED)
+- Pure PA: Resistance-to-Support polarity flip @ 3834.36
+- Pure PA: Support-to-Resistance polarity flip @ 3905.50
+- k-NN Analogs (k=20): 50.0% win rate, +0.75R avg
 
 ---
 
@@ -50,7 +55,5 @@
 
 
 ### Why Other Indices Were Disqualified on $100 Capital
-- **1HZ10V**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ10V with 21.36 pt SL risks $4.27 (4.3%), exceeding $2.00 hard cap.
-- **1HZ100V**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ100V with 13.38 pt SL risks $2.68 (2.7%), exceeding $2.00 hard cap.
-- **BOOM1000**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on BOOM1000 with 29.67 pt SL risks $5.93 (5.9%), exceeding $2.00 hard cap.
+- **1HZ10V**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ10V with 13.20 pt SL risks $2.64 (2.6%), exceeding $2.00 hard cap.
 
