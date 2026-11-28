@@ -1,11 +1,11 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every hour by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-11-28 18:03:10 UTC***
+*Last Refresh: **2026-11-28 19:03:39 UTC***
 
 ---
 
 ## 📊 1. 30-DAY CALIBRATION & VAULT SCOREBOARD
-- **Readiness State**: `TRAINING_CALIBRATION (Day 7/30)`
+- **Readiness State**: `TRAINING_CALIBRATION (Day 8/30)`
 - **Simulation Epoch**: `#1`
 - **Resolved Sample**: `3` trades (`0W / 3L`)
 - **Rolling Win Rate**: **0.0%**
@@ -17,34 +17,31 @@
 ---
 
 ## 🎯 2. #1 RECOMMENDED INSTRUMENT
-- **Instrument**: **`JD75`** *(Ranked #1 for $100 capital)*
-- **Directional Bias**: **BEARISH**
-- **Market Regime**: `ROTATIONAL_RANGE`
-- **Primary Strategy**: `SMC_ICT`
-- **Champion Rule Alignment**: *PrimeFX Liquidity Raid: P4HH Swept + 3-Bar Hold*
+- **Instrument**: **`STEPINDEX`** *(Ranked #1 for $100 capital)*
+- **Directional Bias**: **NEUTRAL_NO_TRADE**
+- **Market Regime**: `DIRECTIONAL_TREND`
+- **Primary Strategy**: `NONE`
+- **Champion Rule Alignment**: *PrimeFX Pure Price-Action + Liquidity Playbook*
 
 ---
 
 ## 🎫 3. EXACT EXECUTION TICKET
 | Parameter | Exact Value | Notes |
 | :--- | :--- | :--- |
-| **Recommended Lot Size** | **`0.02 lots`** | Granular nano-lot execution |
-| **Dollar Risk ($)** | **`$1.21`** | **1.21%** of $100 equity |
-| **Required Margin** | `$0.08` | Leverage 1:1000 |
-| **Entry Zone** | **`3828.12 - 3836.16`** | Structural ATR-calibrated entry band |
-| **Stop Loss (SL)** | **`3868.31`** | 40.19 points distance |
-| **Take Profit 1 (TP1)** | **`3727.64`** | Planned R:R: **1:2.5** |
-| **Take Profit 2 (TP2)** | **`3689.21`** | Major liquidity pool |
-| **Cover-Risk-to-Zero** | **`3787.93 (+1.0R displacement)`** | Ratchet SL to Break-Even at $+1.0R$ |
-| **Estimated Hold Time** | **1.7 hours (2 bars)** | Based on $\text{ATR}_{14}$ velocity |
+| **Recommended Lot Size** | **`0.0 lots`** | Granular nano-lot execution |
+| **Dollar Risk ($)** | **`$0.00`** | **0.0%** of $100 equity |
+| **Required Margin** | `$0.00` | Leverage 1:1000 |
+| **Entry Zone** | **`STANDBY @ 7423.50 (Awaiting H4 Confluence)`** | Structural ATR-calibrated entry band |
+| **Stop Loss (SL)** | **`N/A (Standby)`** | 0.00 points distance |
+| **Take Profit 1 (TP1)** | **`N/A (Standby)`** | Planned R:R: **N/A (No Active Setup)** |
+| **Take Profit 2 (TP2)** | **`N/A (Standby)`** | Major liquidity pool |
+| **Cover-Risk-to-Zero** | **`N/A (Standby)`** | Ratchet SL to Break-Even at $+1.0R$ |
+| **Estimated Hold Time** | **N/A (Awaiting Valid Entry)** | Based on $\text{ATR}_{14}$ velocity |
 
 ---
 
 ## 🔍 4. CONFLUENCE SIGNALS
-- Liquidity: P4HH swept at 3814.42 (3-candle hold)
-- Inducement Warning: Unswept IDM at 3689.21 resting in front of Bullish POI
-- POI: H4 BEARISH_IFVG [3795.25-3869.04] (NO_IDM_NEEDED)
-- k-NN Analogs (k=20): 50.0% win rate, +0.75R avg
+- VOLATILITY_SHOCK_PAUSE (2 H1 bars): Single-candle range spike 4.78x > 3.0x ATR_14
 
 ---
 
@@ -53,6 +50,7 @@
 
 
 ### Why Other Indices Were Disqualified on $100 Capital
-- **JD25**: DISQUALIFIED_ON_$100: Minimum lot 0.01 on JD25 with 505.70 pt SL (x1.50 Jump gap buffer=758.55 pt) risks $7.59 (7.6%), exceeding $2.00 hard cap.
-- **BOOM1000**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on BOOM1000 with 31.15 pt SL risks $6.23 (6.2%), exceeding $2.00 hard cap.
+- **1HZ10V**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ10V with 21.36 pt SL risks $4.27 (4.3%), exceeding $2.00 hard cap.
+- **1HZ100V**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ100V with 13.38 pt SL risks $2.68 (2.7%), exceeding $2.00 hard cap.
+- **BOOM1000**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on BOOM1000 with 29.67 pt SL risks $5.93 (5.9%), exceeding $2.00 hard cap.
 
