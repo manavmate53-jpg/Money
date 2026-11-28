@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-28T16:02:41.241911+00:00",
+  "updated_at": "2026-11-28T21:02:37.780959+00:00",
   "min_sweep_confirmation_candles": 2,
   "max_pending_hours": 4,
   "revenge_cooldown_hours": 2.0,
@@ -27,9 +27,25 @@
     "JD100": {
       "min_sweep_confirmation_candles": 2,
       "min_rr_ratio": 2.0
+    },
+    "JD75": {
+      "min_sweep_confirmation_candles": 2,
+      "min_rr_ratio": 2.0
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-28T21:02:37.780959+00:00",
+      "trade_id": "TRD-20261128170222-JD75",
+      "symbol": "JD75",
+      "outcome": "LOSS",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 1,
+      "edge_class": "PRE_IDM_UNCONFIRMED",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75."
+    },
     {
       "timestamp": "2026-11-28T16:02:41.241911+00:00",
       "trade_id": "TRD-20261128130230-JD10",
@@ -74,6 +90,18 @@
       "last_mutated_at": null
     },
     "JD100": {
+      "trades_since_mutation": 1,
+      "losses_in_batch": 1,
+      "pending_recommendations": [
+        {
+          "recommended_min_sweep_candles": 2,
+          "recommended_min_rr": 2.0,
+          "flaw": "PRE_INDUCEMENT_TRAP"
+        }
+      ],
+      "last_mutated_at": null
+    },
+    "JD75": {
       "trades_since_mutation": 1,
       "losses_in_batch": 1,
       "pending_recommendations": [
