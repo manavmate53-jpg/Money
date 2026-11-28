@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "updated_at": "2026-11-25T10:20:00+00:00",
+  "updated_at": "2026-11-28T16:02:41.241911+00:00",
   "min_sweep_confirmation_candles": 2,
   "max_pending_hours": 4,
   "revenge_cooldown_hours": 2.0,
@@ -23,13 +23,67 @@
     "1HZ75V": {
       "min_sweep_confirmation_candles": 2,
       "min_rr_ratio": 2.2
+    },
+    "JD100": {
+      "min_sweep_confirmation_candles": 2,
+      "min_rr_ratio": 2.0
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-28T16:02:41.241911+00:00",
+      "trade_id": "TRD-20261128130230-JD10",
+      "symbol": "JD100",
+      "outcome": "LOSS",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 1,
+      "edge_class": "PRE_IDM_UNCONFIRMED",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100."
+    },
+    {
+      "timestamp": "2026-11-28T16:02:19.977317+00:00",
+      "trade_id": "TRD-20261128150236-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "LOSS",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 1,
+      "edge_class": "PRE_IDM_UNCONFIRMED",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V."
+    },
     {
       "trade_id": "TRD-20261122160735-1HZ7",
       "symbol": "1HZ75V",
       "rule": "Require minimum 2-candle confirmation after liquidity sweep, enforce IDM sweep prior to POI entry, and apply 2h anti-revenge cooldown after any loss."
     }
-  ]
+  ],
+  "filter_mutation_state": {
+    "1HZ75V": {
+      "trades_since_mutation": 1,
+      "losses_in_batch": 1,
+      "pending_recommendations": [
+        {
+          "recommended_min_sweep_candles": 2,
+          "recommended_min_rr": 2.0,
+          "flaw": "PRE_INDUCEMENT_TRAP"
+        }
+      ],
+      "last_mutated_at": null
+    },
+    "JD100": {
+      "trades_since_mutation": 1,
+      "losses_in_batch": 1,
+      "pending_recommendations": [
+        {
+          "recommended_min_sweep_candles": 2,
+          "recommended_min_rr": 2.0,
+          "flaw": "PRE_INDUCEMENT_TRAP"
+        }
+      ],
+      "last_mutated_at": null
+    }
+  }
 }

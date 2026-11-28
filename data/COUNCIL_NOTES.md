@@ -91,3 +91,19 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Increase the minimum confirmation candles required after an SSL sweep to ensure stronger validation of a potential reversal. Specifically, require at least 2 bullish confirmation candles on the entry timeframe after a sweep before initiating a long position.
 
 ---
+
+### [2026-11-28 16:02:19 UTC] 1HZ75V — LOSS ($+0.00 / +0.00R) · `heuristic_fallback`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Structural invalidation: Price wicked into unmitigated pool before reversing on 1HZ75V.
+- **Risk Critic**: Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.
+- **Council Strategist Rule Mutation**: Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V.
+
+---
+
+### [2026-11-28 16:02:41 UTC] JD100 — LOSS ($+0.00 / +0.00R) · `heuristic_fallback`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Structural invalidation: Price wicked into unmitigated pool before reversing on JD100.
+- **Risk Critic**: Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.
+- **Council Strategist Rule Mutation**: Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.
+
+---
