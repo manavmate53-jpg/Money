@@ -19,6 +19,10 @@ from src.database.db_manager import DatabaseManager
 from src.risk.bankroll_manager import BankrollManager, get_asset_bucket
 from src.risk.pip_calculator import PipCalculator
 from src.risk.position_sizer import PositionSizer
+from src.risk.contract_guards import (
+    check_macro_invalidation_violation,
+    resolve_df_data_source,
+)
 from src.browser.screenshot_manager import ScreenshotManager
 from src.technicals.confluence_engine import TradingTip
 
@@ -60,6 +64,56 @@ class PaperTrader:
     def _get_max_pending_hours(self) -> float:
         return self._get_filter_float("max_pending_hours", 4.0)
 
+    def reconcile_macro_invalidations(
+        self,
+        macro_instruments: Dict[str, Any],
+        current_prices: Optional[Dict[str, float]] = None,
+    ) -> List[Dict[str, Any]]:
+        """
+        Startup invariant reconciliation: cancels any active PENDING_ENTRY order whose
+        direction, entry zone, SL, or live price violates authoritative H4 macro state
+        in config/macro_bias.json, tagging status as CANCELLED_MACRO_INVALIDATED.
+        """
+        cancelled: List[Dict[str, Any]] = []
+        if not macro_instruments:
+            return cancelled
+
+        for trade in self.db.get_active_trades():
+            if str(trade.get("status", "")).upper() != "PENDING_ENTRY":
+                continue
+            sym = str(trade.get("symbol", "")).upper()
+            macro_entry = macro_instruments.get(sym)
+            if not macro_entry:
+                continue
+            spot = (current_prices or {}).get(sym)
+            violation = check_macro_invalidation_violation(
+                direction=str(trade.get("direction", "")),
+                entry_min=float(trade.get("entry_min", 0.0)),
+                entry_max=float(trade.get("entry_max", 0.0)),
+                sl_price=float(trade.get("sl_price", 0.0)),
+                macro_entry=macro_entry,
+                current_price=spot,
+                require_direction_match=True,
+            )
+            if violation:
+                t_id = str(trade["trade_id"])
+                self.db.mark_trade_expired(
+                    t_id,
+                    reason=violation,
+                    status="CANCELLED_MACRO_INVALIDATED",
+                )
+                logger.warning(f"Auto-cancelled {t_id} on {sym} -> CANCELLED_MACRO_INVALIDATED: {violation}")
+                cancelled.append({
+                    "trade_id": t_id,
+                    "symbol": sym,
+                    "outcome": "CANCELLED_MACRO_INVALIDATED",
+                    "status": "CANCELLED_MACRO_INVALIDATED",
+                    "reason": violation,
+                    "realized_pnl": 0.0,
+                    "realized_r": 0.0,
+                })
+        return cancelled
+
     def submit_tip(
         self,
         tip: TradingTip,
@@ -68,15 +122,43 @@ class PaperTrader:
         margin_req: float,
         scraper: Any = None,
         h1_atr: Optional[float] = None,
+        macro_entry: Optional[Dict[str, Any]] = None,
+        data_source: Optional[str] = None,
+        m15_bar_epoch: Optional[int] = None,
     ) -> Optional[str]:
         """
-        Validates Anti-Revenge cooldown, 12h expired/stopped zone deduplication,
+        Validates provenance (blocks synthetic candles), macro invalidation boundary,
+        M15-bar idempotency, Anti-Revenge cooldown, 12h expired/stopped zone deduplication,
         3-bucket uncorrelated training limits (<= $4.50 total heat) / live 1-trade cap,
         and $100 viability gate (incl. Jump gap slippage). Supports immediate
         MARKET_CONFIRMATION fills and 4h TTL LIMIT_PULLBACK pending orders.
         """
         if tip.direction == "NEUTRAL_NO_TRADE":
             return None
+
+        if str(data_source or "").lower() == "synthetic":
+            logger.warning(f"PaperTrader blocked order on {tip.symbol}: synthetic data_source prohibited")
+            return None
+
+        if macro_entry is not None:
+            inval_err = check_macro_invalidation_violation(
+                direction=tip.direction,
+                entry_min=tip.entry_min,
+                entry_max=tip.entry_max,
+                sl_price=tip.stop_loss,
+                macro_entry=macro_entry,
+                current_price=tip.current_price,
+                require_direction_match=True,
+            )
+            if inval_err:
+                logger.warning(f"PaperTrader blocked order on {tip.symbol}: {inval_err}")
+                return None
+
+        if m15_bar_epoch is not None:
+            prev_bar = self.db.get_kv(f"last_submitted_m15_epoch:{tip.symbol}")
+            if prev_bar is not None and int(prev_bar) == int(m15_bar_epoch):
+                logger.info(f"PaperTrader idempotency skip on {tip.symbol}: already processed M15 bar {m15_bar_epoch}")
+                return None
 
         # Anti-Revenge Shield: block re-entry within cooldown_hours after SL hit on same symbol
         cooldown_hours = self._get_filter_float("revenge_cooldown_hours", 2.0)
@@ -130,6 +212,12 @@ class PaperTrader:
         if len(active_trades) >= max_concurrent:
             logger.warning(
                 f"PaperTrader blocked order on {tip.symbol}: max concurrent positions ({max_concurrent}) reached"
+            )
+            return None
+
+        if any(t.get("symbol") == tip.symbol for t in active_trades):
+            logger.warning(
+                f"PaperTrader blocked duplicate active trade on {tip.symbol}"
             )
             return None
 
@@ -230,6 +318,8 @@ class PaperTrader:
         }
 
         self.db.record_active_trade(trade_record)
+        if m15_bar_epoch is not None:
+            self.db.set_kv(f"last_submitted_m15_epoch:{tip.symbol}", int(m15_bar_epoch))
         if getattr(tip, "feature_vector", None):
             self.db.set_kv(f"trade_features:{trade_id}", list(tip.feature_vector))
 
@@ -279,6 +369,10 @@ class PaperTrader:
 
         eval_df = m15_df if (m15_df is not None and len(m15_df) > 0) else current_df
         if not trades or eval_df is None or len(eval_df) == 0:
+            return resolved_trades
+
+        if resolve_df_data_source(df=eval_df, symbol=symbol) == "synthetic":
+            logger.warning(f"PaperTrader skipping update_open_positions on {symbol}: synthetic candle data blocked")
             return resolved_trades
 
         eval_df = eval_df.copy()

@@ -11,6 +11,11 @@ from typing import Dict, Any, Optional, List
 from src.database.db_manager import DatabaseManager
 from src.council.gemini_council import GeminiCouncil
 from src.risk.quant_engine import QuantEngine
+from src.risk.contract_guards import (
+    SOFT_PARAM_BOUNDS,
+    IMMUTABLE_CONTRACT_FIELDS,
+    validate_and_clamp_tuning_payload,
+)
 
 
 class PostMortemManager:
@@ -138,42 +143,86 @@ class PostMortemManager:
 
         return council_review
 
-    def _update_active_filters(self, symbol: str, trade_id: str, outcome: str, review: Dict[str, Any]) -> bool:
-        """
-        Two-Speed Learning — Speed 2:
-        Accumulates resolved trade telemetry per symbol and mutates hard entry filters in
-        config/active_filters.json ONLY once `n >= filter_mutation_batch_size` (default 5) trades
-        have accrued since the last filter update, preventing CSPRNG noise overfitting.
-        """
-        if not self.filters_path:
-            return False
-        os.makedirs(os.path.dirname(os.path.abspath(self.filters_path)), exist_ok=True)
-
+    def _load_filters_doc(self) -> Dict[str, Any]:
         data: Dict[str, Any] = {
             "version": "2.0.0",
             "min_sweep_confirmation_candles": 2,
             "max_pending_hours": 4,
             "min_rr_ratio": 2.0,
             "atr_sl_buffer_multiplier": 0.5,
-            "entry_zone_m15_atr_width": 0.30,
+            "entry_zone_m15_atr_width": 0.35,
+            "knn_min_win_rate": 0.42,
+            "revenge_cooldown_hours": 2.0,
             "require_macro_bias_alignment": True,
+            "block_synthetic_candles": True,
             "blocked_regimes_by_symbol": {},
             "symbol_overrides": {},
             "filter_mutation_state": {},
-            "recent_mutations": []
+            "recent_mutations": [],
+            "council_mutation_audit": [],
         }
-        if os.path.exists(self.filters_path):
+        if self.filters_path and os.path.exists(self.filters_path):
             try:
                 with open(self.filters_path, "r") as f:
-                    data = json.load(f)
+                    loaded = json.load(f)
+                if isinstance(loaded, dict):
+                    data.update(loaded)
             except Exception:
                 pass
+        return data
 
+    def apply_council_soft_tuning(
+        self,
+        requested_updates: Dict[str, Any],
+        trade_id: str = "COUNCIL_DRY_RUN",
+        symbol: str = "GLOBAL",
+        target_symbol_override: bool = False,
+    ) -> Dict[str, Any]:
+        """
+        Schema-clamped Council self-tuning sandbox.
+        Allows bounded tuning ONLY for SOFT_PARAM_BOUNDS and blocks/logs attempts
+        to touch IMMUTABLE_CONTRACT_FIELDS or out-of-schema keys.
+        """
+        if not self.filters_path:
+            return {"applied": [], "rejected": []}
+        os.makedirs(os.path.dirname(os.path.abspath(self.filters_path)), exist_ok=True)
+        data = self._load_filters_doc()
+        data["updated_at"] = datetime.now(timezone.utc).isoformat()
+        data, records = validate_and_clamp_tuning_payload(
+            data,
+            requested_updates=requested_updates,
+            trade_id=trade_id,
+            symbol=symbol,
+            target_symbol_override=target_symbol_override,
+        )
+        with open(self.filters_path, "w") as f:
+            json.dump(data, f, indent=2)
+        return {
+            "applied": [r for r in records if r["status"] == "APPLIED"],
+            "rejected": [r for r in records if r["status"] != "APPLIED"],
+            "audit_records": records,
+        }
+
+    def _update_active_filters(self, symbol: str, trade_id: str, outcome: str, review: Dict[str, Any]) -> bool:
+        """
+        Two-Speed Learning — Speed 2:
+        Accumulates resolved trade telemetry per symbol and mutates hard entry filters in
+        config/active_filters.json ONLY once `n >= filter_mutation_batch_size` (default 5) trades
+        have accrued since the last filter update, enforcing strict SOFT_PARAM_BOUNDS clamping
+        and immutable lock protection.
+        """
+        if not self.filters_path:
+            return False
+        os.makedirs(os.path.dirname(os.path.abspath(self.filters_path)), exist_ok=True)
+
+        data = self._load_filters_doc()
         data["updated_at"] = datetime.now(timezone.utc).isoformat()
         overrides = data.setdefault("symbol_overrides", {})
         sym_cfg = overrides.setdefault(symbol, {})
         base_candles = int(data.get("min_sweep_confirmation_candles", 2))
         base_rr = float(data.get("min_rr_ratio", 2.0))
+        base_pb = float(data.get("entry_zone_m15_atr_width", 0.35))
+        base_knn_wr = float(data.get("knn_min_win_rate", 0.42))
         sym_cfg.setdefault("min_sweep_confirmation_candles", base_candles)
         sym_cfg.setdefault("min_rr_ratio", base_rr)
 
@@ -188,7 +237,20 @@ class PostMortemManager:
 
         rec_candles = int(review.get("recommended_min_sweep_candles", 2))
         rec_rr = float(review.get("recommended_min_rr", 2.0))
+        rec_pb = float(review.get("recommended_pullback_atr_width", base_pb))
+        rec_knn_wr = float(review.get("recommended_knn_min_win_rate", base_knn_wr))
         flaw = str(review.get("primefx_flaw_detected", "NONE")).upper()
+
+        # Immediately validate & audit any explicit requested_filter_updates while blocking immutables
+        explicit_updates = review.get("requested_filter_updates")
+        if isinstance(explicit_updates, dict) and explicit_updates:
+            data, _ = validate_and_clamp_tuning_payload(
+                data,
+                explicit_updates,
+                trade_id=trade_id,
+                symbol=symbol,
+                target_symbol_override=False,
+            )
 
         if outcome in ("LOSS", "TIME_DECAY_EXIT"):
             sym_state["losses_in_batch"] = int(sym_state.get("losses_in_batch", 0)) + 1
@@ -196,6 +258,8 @@ class PostMortemManager:
             pending_recs.append({
                 "recommended_min_sweep_candles": rec_candles,
                 "recommended_min_rr": rec_rr,
+                "recommended_pullback_atr_width": rec_pb,
+                "recommended_knn_min_win_rate": rec_knn_wr,
                 "flaw": flaw,
             })
 
@@ -207,8 +271,14 @@ class PostMortemManager:
             if sym_state.get("losses_in_batch", 0) > 0 and pending_recs:
                 max_rec_candles = max(int(r.get("recommended_min_sweep_candles", base_candles)) for r in pending_recs)
                 max_rec_rr = max(float(r.get("recommended_min_rr", base_rr)) for r in pending_recs)
-                sym_cfg["min_sweep_confirmation_candles"] = max(2, min(4, max_rec_candles))
-                sym_cfg["min_rr_ratio"] = round(max(2.0, min(3.5, max_rec_rr)), 2)
+                avg_rec_pb = sum(float(r.get("recommended_pullback_atr_width", base_pb)) for r in pending_recs) / len(pending_recs)
+                max_rec_knn = max(float(r.get("recommended_knn_min_win_rate", base_knn_wr)) for r in pending_recs)
+
+                sym_updates: Dict[str, Any] = {
+                    "min_sweep_confirmation_candles": max_rec_candles,
+                    "min_rr_ratio": max_rec_rr,
+                    "entry_zone_m15_atr_width": round(avg_rec_pb, 3),
+                }
 
                 blocked = data.setdefault("blocked_regimes_by_symbol", {})
                 sym_blocked = blocked.setdefault(symbol, [])
@@ -216,12 +286,22 @@ class PostMortemManager:
                     sym_blocked.append("RANDOM_WALK_CHOP")
 
                 batch_flaws = {str(r.get("flaw", "NONE")).upper() for r in pending_recs}
+                global_updates: Dict[str, Any] = {
+                    "knn_min_win_rate": round(max_rec_knn, 3),
+                }
                 if "PRE_INDUCEMENT_TRAP" in batch_flaws:
                     data["require_inducement_sweep"] = True
                 if "REVENGE_REENTRY" in batch_flaws:
-                    data["revenge_cooldown_hours"] = round(max(2.0, float(data.get("revenge_cooldown_hours", 2.0))), 1)
+                    global_updates["revenge_cooldown_hours"] = round(max(2.0, float(data.get("revenge_cooldown_hours", 2.0))), 1)
                 if "JUMP_SPIKE_STOPOUT" in batch_flaws:
-                    sym_cfg["atr_sl_buffer_multiplier"] = round(max(0.75, float(sym_cfg.get("atr_sl_buffer_multiplier", 0.5)) + 0.15), 2)
+                    sym_updates["atr_sl_buffer_multiplier"] = round(float(sym_cfg.get("atr_sl_buffer_multiplier", 0.5)) + 0.15, 2)
+
+                data, _ = validate_and_clamp_tuning_payload(
+                    data, sym_updates, trade_id=trade_id, symbol=symbol, target_symbol_override=True
+                )
+                data, _ = validate_and_clamp_tuning_payload(
+                    data, global_updates, trade_id=trade_id, symbol=symbol, target_symbol_override=False
+                )
                 hard_mutated = True
 
             # Reset Speed-2 counter for next batch window

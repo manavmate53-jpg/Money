@@ -586,7 +586,12 @@ class DatabaseManager:
             "status": "ACTIVE"
         }
 
-    def mark_trade_expired(self, trade_id: str, reason: str = "EXPIRED_STALE") -> bool:
+    def mark_trade_expired(
+        self,
+        trade_id: str,
+        reason: str = "EXPIRED_STALE",
+        status: str = "EXPIRED_STALE",
+    ) -> bool:
         """
         Cancels a stale or pre-entry invalidated PENDING_ENTRY order cleanly without
         recording a realized PnL loss, and syncs active_trades & paper_trades.
@@ -600,12 +605,12 @@ class DatabaseManager:
             if row:
                 cursor.execute("""
                 UPDATE paper_trades
-                SET status = 'EXPIRED_STALE', closed_at = ?, notes = COALESCE(notes, '') || ' | ' || ?
+                SET status = ?, closed_at = ?, notes = COALESCE(notes, '') || ' | ' || ?
                 WHERE trade_id = (
                     SELECT MAX(trade_id) FROM paper_trades
                     WHERE symbol = ? AND status IN ('PENDING_ENTRY', 'OPEN', 'BREAK_EVEN')
                 )
-                """, (now_iso, reason, row["symbol"]))
+                """, (status, now_iso, reason, row["symbol"]))
             conn.commit()
             return bool(row)
 

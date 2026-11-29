@@ -160,7 +160,8 @@ class PatternMemoryEngine:
             pause_key = f"shock_pause:{symbol}"
             if candles_remaining > 0:
                 pause_until_epoch = latest_epoch + (candles_remaining * 3600)
-                self.db.set_kv(pause_key, {"until_epoch": pause_until_epoch, "reason": shock_trigger})
+                if not getattr(self.db, "read_only", False):
+                    self.db.set_kv(pause_key, {"until_epoch": pause_until_epoch, "reason": shock_trigger})
             else:
                 saved = self.db.get_kv(pause_key)
                 if isinstance(saved, dict) and int(saved.get("until_epoch", 0)) > latest_epoch:
@@ -244,6 +245,7 @@ class PatternMemoryEngine:
         feature_vector: Sequence[float],
         analogs: Optional[List[Dict[str, Any]]] = None,
         symbol: Optional[str] = None,
+        min_win_rate_override: Optional[float] = None,
     ) -> Dict[str, Any]:
         """
         Queries k=20 nearest historical analogs using standardized Euclidean distance:
@@ -285,13 +287,14 @@ class PatternMemoryEngine:
         avg_r = float(np.mean(outcomes_r[nn_idx]))
         mean_dist = float(np.mean(distances[nn_idx]))
 
-        passed = (win_rate >= self.min_win_rate) and (avg_r > self.min_avg_r)
+        eff_min_wr = float(min_win_rate_override) if min_win_rate_override is not None else self.min_win_rate
+        passed = (win_rate >= eff_min_wr) and (avg_r > self.min_avg_r)
         reason = None
         if not passed:
             sym_tag = f" on {symbol}" if symbol else ""
             reason = (
                 f"k-NN Analog Gate{sym_tag}: blocked setup (k={k_eff} win_rate={win_rate * 100:.1f}% < "
-                f"{self.min_win_rate * 100:.0f}% or avg_r={avg_r:+.2f}R <= +{self.min_avg_r:.2f}R)"
+                f"{eff_min_wr * 100:.0f}% or avg_r={avg_r:+.2f}R <= +{self.min_avg_r:.2f}R)"
             )
 
         return {

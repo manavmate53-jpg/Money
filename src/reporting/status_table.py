@@ -24,11 +24,14 @@ class StatusTableReporter:
 
     REPO_SLUG = "manavmate53-jpg/Money"
     WORKFLOW_NAMES = (
-        "1. Execution & Risk Desk (Hourly)",
+        "1. Execution & Risk Desk (5m)",
         "2. Macro & Regime Desk (4-Hour)",
         "3. Investment Council & Vault (Daily)",
         "4. On-Demand Capital Advisor (Manual)",
     )
+    WORKFLOW_ALIASES = {
+        "1. Execution & Risk Desk (Hourly)": "1. Execution & Risk Desk (5m)",
+    }
 
     def __init__(
         self,
@@ -223,7 +226,7 @@ class StatusTableReporter:
             else:
                 dur_h = 0.0
 
-            if status in ("EXPIRED_STALE", "TIME_DECAY_EXIT"):
+            if status in ("EXPIRED_STALE", "TIME_DECAY_EXIT", "CANCELLED_MACRO_INVALIDATED"):
                 outcome_str = f"{status} ({dur_h:.1f}h)"
             elif p.get("realized_r") is not None and p.get("realized_pnl") is not None:
                 outcome_str = f"{float(p['realized_r']):+.2f}R (${float(p['realized_pnl']):+.2f})"
@@ -428,7 +431,7 @@ class StatusTableReporter:
         # 1. Try gh CLI first (fast local subprocess with short timeout)
         try:
             proc = subprocess.run(
-                ["gh", "run", "list", "--limit", "10", "--json", "workflowName,createdAt,conclusion,headSha"],
+                ["gh", "run", "list", "--limit", "30", "--json", "workflowName,createdAt,conclusion,headSha"],
                 capture_output=True,
                 text=True,
                 timeout=4,
@@ -444,7 +447,7 @@ class StatusTableReporter:
         if not runs and self.fetch_remote_ci:
             try:
                 req = urllib.request.Request(
-                    f"https://api.github.com/repos/{self.REPO_SLUG}/actions/runs?per_page=10",
+                    f"https://api.github.com/repos/{self.REPO_SLUG}/actions/runs?per_page=30",
                     headers={"User-Agent": "Money-Bot-Status/1.0"},
                 )
                 with urllib.request.urlopen(req, timeout=3) as resp:
@@ -470,7 +473,8 @@ class StatusTableReporter:
                 )
                 if proc.returncode == 0:
                     msg_map = {
-                        "hourly execution cycle": "1. Execution & Risk Desk (Hourly)",
+                        "execution cycle": "1. Execution & Risk Desk (5m)",
+                        "hourly execution cycle": "1. Execution & Risk Desk (5m)",
                         "4-hour macro regime update": "2. Macro & Regime Desk (4-Hour)",
                         "daily investment council": "3. Investment Council & Vault (Daily)",
                     }
@@ -494,7 +498,7 @@ class StatusTableReporter:
 
         latest_by_wf: Dict[str, Dict[str, Any]] = {}
         for r in runs:
-            wf = r.get("workflowName", "")
+            wf = self.WORKFLOW_ALIASES.get(r.get("workflowName", ""), r.get("workflowName", ""))
             if wf and wf not in latest_by_wf:
                 latest_by_wf[wf] = r
 

@@ -57,7 +57,24 @@ class DerivWsInterceptor:
     def __init__(self, db: Optional[DatabaseManager] = None):
         self.db = db
         self.last_source = "UNKNOWN"
-        self._candle_cache: Dict[tuple, tuple[float, pd.DataFrame]] = {}
+        self.last_data_source = "unknown"
+        self.source_history: Dict[tuple, str] = {}
+        self._candle_cache: Dict[tuple, tuple] = {}
+
+    def get_data_source(self, symbol: str, timeframe: str = "H1") -> str:
+        """Returns canonical provenance ('live_ws' | 'sqlite_cache' | 'synthetic') for symbol/timeframe."""
+        key = (symbol.upper(), timeframe.upper())
+        if key in self.source_history:
+            return self.source_history[key]
+        if self.last_data_source in ("live_ws", "sqlite_cache", "synthetic"):
+            return self.last_data_source
+        if self.last_source == "SYNTHETIC_FALLBACK":
+            return "synthetic"
+        if self.last_source == "SQLITE_CACHE_FALLBACK":
+            return "sqlite_cache"
+        if isinstance(self.last_source, str) and self.last_source.startswith("wss://"):
+            return "live_ws"
+        return "synthetic"
 
     def resolve_ws_symbol(self, symbol: str) -> str:
         return self.WS_SYMBOL_MAP.get(symbol.upper(), symbol)
@@ -123,6 +140,11 @@ class DerivWsInterceptor:
                         df["datetime"] = pd.to_datetime(df["epoch"], unit="s")
                         df = df.sort_values("epoch").reset_index(drop=True)
                         self.last_source = url
+                        self.last_data_source = "live_ws"
+                        self.source_history[(symbol.upper(), timeframe.upper())] = "live_ws"
+                        df.attrs["data_source"] = "live_ws"
+                        df.attrs["symbol"] = symbol.upper()
+                        df.attrs["timeframe"] = timeframe.upper()
 
                         if self.db and not getattr(self.db, "read_only", False):
                             self._save_candles_to_db(symbol, timeframe, records)
@@ -207,20 +229,35 @@ class DerivWsInterceptor:
             curr_price = c_close
 
         self.last_source = "SYNTHETIC_FALLBACK"
+        self.last_data_source = "synthetic"
+        self.source_history[(symbol.upper(), timeframe.upper())] = "synthetic"
         df = pd.DataFrame(records)
         df["datetime"] = pd.to_datetime(df["epoch"], unit="s")
+        df.attrs["data_source"] = "synthetic"
+        df.attrs["symbol"] = symbol.upper()
+        df.attrs["timeframe"] = timeframe.upper()
         return df
 
     def get_candles(self, symbol: str, timeframe: str = "H1", count: int = 150) -> pd.DataFrame:
         """
         Attempts live Deriv WebSocket fetch first (with 120s in-memory cache per run);
-        falls back gracefully to calibrated synthetic feed.
+        falls back gracefully to SQLite cache or calibrated synthetic feed while recording provenance.
         """
-        cache_key = (self.resolve_ws_symbol(symbol), timeframe.upper(), count)
+        sym_u = symbol.upper()
+        tf_u = timeframe.upper()
+        cache_key = (self.resolve_ws_symbol(symbol), tf_u, count)
         now_ts = time.time()
         cached = self._candle_cache.get(cache_key)
         if cached and (now_ts - cached[0]) < 120.0:
-            return cached[1].copy()
+            src_url = cached[2] if len(cached) > 2 else self.PRIMARY_WS_URL
+            self.last_source = src_url
+            self.last_data_source = "live_ws"
+            self.source_history[(sym_u, tf_u)] = "live_ws"
+            out = cached[1].copy()
+            out.attrs["data_source"] = "live_ws"
+            out.attrs["symbol"] = sym_u
+            out.attrs["timeframe"] = tf_u
+            return out
 
         try:
             df = asyncio.run(self.fetch_candles_ws(symbol, timeframe, count))
@@ -229,8 +266,14 @@ class DerivWsInterceptor:
             df = None
 
         if df is not None and len(df) >= 30:
-            self._candle_cache[cache_key] = (now_ts, df)
-            return df.copy()
+            self._candle_cache[cache_key] = (now_ts, df, self.last_source)
+            self.last_data_source = "live_ws"
+            self.source_history[(sym_u, tf_u)] = "live_ws"
+            out = df.copy()
+            out.attrs["data_source"] = "live_ws"
+            out.attrs["symbol"] = sym_u
+            out.attrs["timeframe"] = tf_u
+            return out
         if self.db is not None:
             try:
                 with self.db.get_connection() as conn:
@@ -238,16 +281,32 @@ class DerivWsInterceptor:
                         "SELECT epoch, open, high, low, close, volume FROM candles "
                         "WHERE symbol = ? AND timeframe = ? ORDER BY epoch DESC LIMIT ?",
                         conn,
-                        params=(symbol.upper(), timeframe.upper(), count),
+                        params=(sym_u, tf_u, count),
                     )
                 if len(cached_df) >= 30:
                     cached_df = cached_df.sort_values("epoch").reset_index(drop=True)
                     cached_df["datetime"] = pd.to_datetime(cached_df["epoch"], unit="s")
                     self.last_source = "SQLITE_CACHE_FALLBACK"
+                    self.last_data_source = "sqlite_cache"
+                    self.source_history[(sym_u, tf_u)] = "sqlite_cache"
+                    cached_df.attrs["data_source"] = "sqlite_cache"
+                    cached_df.attrs["symbol"] = sym_u
+                    cached_df.attrs["timeframe"] = tf_u
                     return cached_df
             except Exception:
                 pass
         return self.generate_synthetic_candles(symbol, timeframe, count)
+
+    def get_candles_with_provenance(
+        self,
+        symbol: str,
+        timeframe: str = "H1",
+        count: int = 150,
+    ) -> tuple[pd.DataFrame, str]:
+        """Returns (candles_df, data_source) where data_source is 'live_ws' | 'sqlite_cache' | 'synthetic'."""
+        df = self.get_candles(symbol, timeframe=timeframe, count=count)
+        src = df.attrs.get("data_source") or self.get_data_source(symbol, timeframe)
+        return df, str(src)
 
     async def fetch_historical_candles_days(
         self,

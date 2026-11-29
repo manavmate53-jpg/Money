@@ -22,6 +22,10 @@ from src.technicals.liquidity_engine import LiquidityEngine
 from src.technicals.poi_price_action import PoiPriceActionEngine
 from src.technicals.pattern_memory import PatternMemoryEngine
 from src.simulator.hold_time_estimator import HoldTimeEstimator
+from src.risk.contract_guards import (
+    clamp_soft_param,
+    check_macro_invalidation_violation,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -214,11 +218,14 @@ class ConfluenceEngine:
         h4_mss_confirmed: bool = False,
         hours_since_last_loss: Optional[float] = None,
         recent_expired_or_stopped: Optional[List[Dict[str, Any]]] = None,
+        macro_invalidation: Optional[float] = None,
+        data_source: Optional[str] = None,
     ) -> TradingTip:
         """
         Pure Price-Action & PrimeFX Liquidity/POI Setup Generator.
-        Enforces Hurst/ADX/ER regime gating, Inducement clearing, Liquidity Sweep confirmation,
-        Dual-Mode Entry (MARKET_CONFIRMATION vs 50%-eq LIMIT_PULLBACK), and 12h Zone Deduplication.
+        Enforces synthetic provenance blocking, Hurst/ADX/ER regime gating, Inducement clearing,
+        Liquidity Sweep confirmation, Dual-Mode Entry (MARKET_CONFIRMATION vs LIMIT_PULLBACK),
+        H4 key_invalidation_level integrity, and 12h Zone Deduplication.
         """
         self.reload_filters()
         current_price = float(df["close"].iloc[-1])
@@ -231,6 +238,15 @@ class ConfluenceEngine:
         m15_atr = atr_14 * 0.5
         if m15_df is not None and len(m15_df) >= 10:
             m15_atr = float(self.pa.calculate_atr(m15_df).iloc[-1]) or m15_atr
+
+        # Rule -1: Hard-block synthetic fallback candles from generating actionable signals
+        eff_h1_src = data_source or (df.attrs.get("data_source") if hasattr(df, "attrs") else None)
+        eff_m15_src = data_source or (m15_df.attrs.get("data_source") if (m15_df is not None and hasattr(m15_df, "attrs")) else None)
+        if eff_h1_src == "synthetic" or eff_m15_src == "synthetic":
+            return self._neutral_tip(
+                symbol, regime, current_price, atr_14,
+                ["CACHE_FALLBACK_ONLY: Hard-blocked synthetic fallback candles per System Contract"]
+            )
 
         # Rule 0: Unpredictable Move Volatility Circuit Breaker (VOLATILITY_SHOCK_PAUSE for 2 H1 bars)
         shock = self.pattern_memory.check_volatility_circuit_breaker(symbol, df)
@@ -272,14 +288,19 @@ class ConfluenceEngine:
         m15_smc = self.smc.analyze(m15_df) if (m15_df is not None and len(m15_df) >= 20) else None
 
         weights = self.get_instrument_weights(symbol, regime)
-        min_confirm = int(self._get_symbol_filter_val(symbol, "min_sweep_confirmation_candles", 2))
-        min_rr = float(self._get_symbol_filter_val(symbol, "min_rr_ratio", 2.0))
-        sl_buf_mult = float(self._get_symbol_filter_val(symbol, "atr_sl_buffer_multiplier", 0.5))
-        zone_m15_mult = float(self._get_symbol_filter_val(symbol, "entry_zone_m15_atr_width", 0.25))
+        min_confirm = clamp_soft_param("min_sweep_confirmation_candles", self._get_symbol_filter_val(symbol, "min_sweep_confirmation_candles", 2))
+        min_rr = clamp_soft_param("min_rr_ratio", self._get_symbol_filter_val(symbol, "min_rr_ratio", 2.0))
+        sl_buf_mult = clamp_soft_param("atr_sl_buffer_multiplier", self._get_symbol_filter_val(symbol, "atr_sl_buffer_multiplier", 0.5))
+        zone_m15_mult = clamp_soft_param("entry_zone_m15_atr_width", self._get_symbol_filter_val(symbol, "entry_zone_m15_atr_width", 0.35))
+        knn_min_wr = (
+            clamp_soft_param("knn_min_win_rate", self.active_filters["knn_min_win_rate"])
+            if "knn_min_win_rate" in self.active_filters
+            else None
+        )
         require_macro = bool(self.active_filters.get("require_macro_bias_alignment", True))
         require_idm = bool(self.active_filters.get("require_inducement_sweep", True))
         is_jump = symbol.upper().startswith("JD")
-        jump_sl_mult = float(self.active_filters.get("jump_index_min_sl_atr_mult", 1.5))
+        jump_sl_mult = 1.5  # Immutable contract constant (1.50x Jump gap buffer)
 
         bullish_score = 0.0
         bearish_score = 0.0
@@ -438,8 +459,8 @@ class ConfluenceEngine:
                 reasons.append(f"Macro Gate: Rejected counter-macro {candidate_dir} setup (H4 bias is {mb})")
                 return self._neutral_tip(symbol, regime, current_price, atr_14, reasons)
 
-        # Entry zone calibration: max 0.30 * ATR_14(M15) around 50% equilibrium OR tight band for MARKET_CONFIRMATION
-        zone_m15_mult = float(self._get_symbol_filter_val(symbol, "entry_zone_m15_atr_width", 0.30))
+        # Entry zone calibration: clamped [0.25, 1.00] * ATR_14(M15) around proximate POI / equilibrium OR tight MARKET_CONFIRMATION band
+        zone_m15_mult = clamp_soft_param("entry_zone_m15_atr_width", self._get_symbol_filter_val(symbol, "entry_zone_m15_atr_width", 0.35))
         atr_band_width = max(round(zone_m15_mult * m15_atr, 2), 0.10)
         pools = liq_res["pools"]
         eff_macro_conf = float(macro_confidence) if macro_confidence is not None else quant_conf
@@ -475,23 +496,37 @@ class ConfluenceEngine:
                 and (m15_pb_zone is not None or bool(m15_smc and (m15_smc.get("unmitigated_fvgs") or m15_smc.get("unmitigated_obs"))) or dir_poi is not None)
             )
             macro_aligned = (macro_bias is None or macro_bias.upper() == direction)
+            htf_h1_m15_aligned = bool(macro_aligned and (smc_trend == direction) and has_m15_disp)
 
-            if dir_sweep is not None and has_m15_disp and dist_to_zone <= (0.75 * m15_atr) and macro_aligned and eff_macro_conf >= 0.72:
+            sweep_confirm = bool(
+                dir_sweep is not None and has_m15_disp and dist_to_zone <= (0.75 * m15_atr) and macro_aligned and eff_macro_conf >= 0.72
+            )
+            tight_mtf_confirm = bool(
+                htf_h1_m15_aligned and dist_to_zone <= (0.50 * m15_atr) and eff_macro_conf >= 0.70
+            )
+
+            if sweep_confirm or tight_mtf_confirm:
                 entry_mode = "MARKET_CONFIRMATION"
-                half_band = max(round(0.15 * m15_atr, 2), 0.05)
+                half_band = max(round(0.20 * m15_atr, 2), 0.05)
                 entry_min = round(current_price - half_band, 2)
                 entry_max = round(current_price + half_band, 2)
                 entry_ref = round(current_price, 2)
+                trigger_tag = "sweep + M15 MSS" if sweep_confirm else "H4+H1+M15 aligned band <= 0.50*M15_ATR"
                 reasons.append(
-                    f"Entry Mode: MARKET_CONFIRMATION (sweep + M15 MSS {m15_recent_mss['bars_ago']}b ago, "
-                    f"dist={dist_to_zone:.2f} <= 0.75*M15_ATR, H4 conf={eff_macro_conf:.2f})"
+                    f"Entry Mode: MARKET_CONFIRMATION ({trigger_tag}, "
+                    f"dist={dist_to_zone:.2f}, H4 conf={eff_macro_conf:.2f})"
                 )
             else:
                 entry_mode = "LIMIT_PULLBACK"
                 if anchor_zone:
-                    eq_mid = (float(anchor_zone["zone_bottom"]) + float(anchor_zone["zone_top"])) / 2.0
-                    entry_min = round(eq_mid - (0.5 * atr_band_width), 2)
-                    entry_max = round(eq_mid + (0.5 * atr_band_width), 2)
+                    z_bot = float(anchor_zone["zone_bottom"])
+                    z_top = float(anchor_zone["zone_top"])
+                    eq_mid = (z_bot + z_top) / 2.0
+                    # When price is further than 0.50*ATR, blend center toward the proximate edge to cut EXPIRED_STALE misses
+                    proximate = z_top if direction == "BULLISH" else z_bot
+                    center = ((0.5 * eq_mid) + (0.5 * proximate)) if dist_to_zone > (0.50 * m15_atr) else eq_mid
+                    entry_min = round(center - (0.5 * atr_band_width), 2)
+                    entry_max = round(center + (0.5 * atr_band_width), 2)
                 else:
                     if direction == "BULLISH":
                         entry_max = round(current_price, 2)
@@ -504,17 +539,15 @@ class ConfluenceEngine:
             # Use M15 execution ATR when M15 candles are available (avoid wide H4/H1 SL sizing)
             exec_atr = m15_atr if (m15_df is not None and len(m15_df) >= 10) else atr_14
 
+            # Enforce institutional minimum 1.5 * exec_atr SL floor across all setups (matching Table 4 & $100 viability parity)
+            min_sl_dist = (jump_sl_mult if is_jump else 1.5) * exec_atr
             if direction == "BULLISH":
-                raw_sl = (entry_min - (sl_buf_mult * exec_atr)) if anchor_zone else (entry_max - (1.5 * exec_atr))
+                raw_sl = (entry_min - (sl_buf_mult * exec_atr)) if anchor_zone else (entry_ref - min_sl_dist)
                 sweep_ext = bull_sweep["wick_extreme"] if bull_sweep else None
-                if is_jump or sweep_ext is not None:
-                    min_jump_dist = (jump_sl_mult if is_jump else 1.5) * exec_atr
-                    floor_candidates = [raw_sl, entry_ref - min_jump_dist]
-                    if sweep_ext is not None:
-                        floor_candidates.append(max(entry_ref - (2.5 * exec_atr), sweep_ext - (0.35 * exec_atr)))
-                    sl = round(min(floor_candidates), 2)
-                else:
-                    sl = round(raw_sl, 2)
+                floor_candidates = [raw_sl, entry_ref - min_sl_dist]
+                if sweep_ext is not None:
+                    floor_candidates.append(max(entry_ref - (2.5 * exec_atr), sweep_ext - (0.35 * exec_atr)))
+                sl = round(min(floor_candidates), 2)
 
                 sl_dist = abs(entry_ref - sl)
                 rr_target = max(2.5, min_rr)
@@ -524,16 +557,12 @@ class ConfluenceEngine:
                 tp2 = round(min(ext_targets), 2) if ext_targets else round(entry_ref + (max(4.0, rr_target + 1.5) * sl_dist), 2)
                 be_trigger = round(entry_ref + (1.0 * sl_dist), 2)
             else:
-                raw_sl = (entry_max + (sl_buf_mult * exec_atr)) if anchor_zone else (entry_min + (1.5 * exec_atr))
+                raw_sl = (entry_max + (sl_buf_mult * exec_atr)) if anchor_zone else (entry_ref + min_sl_dist)
                 sweep_ext = bear_sweep["wick_extreme"] if bear_sweep else None
-                if is_jump or sweep_ext is not None:
-                    min_jump_dist = (jump_sl_mult if is_jump else 1.5) * exec_atr
-                    ceil_candidates = [raw_sl, entry_ref + min_jump_dist]
-                    if sweep_ext is not None:
-                        ceil_candidates.append(min(entry_ref + (2.5 * exec_atr), sweep_ext + (0.35 * exec_atr)))
-                    sl = round(max(ceil_candidates), 2)
-                else:
-                    sl = round(raw_sl, 2)
+                ceil_candidates = [raw_sl, entry_ref + min_sl_dist]
+                if sweep_ext is not None:
+                    ceil_candidates.append(min(entry_ref + (2.5 * exec_atr), sweep_ext + (0.35 * exec_atr)))
+                sl = round(max(ceil_candidates), 2)
 
                 sl_dist = abs(sl - entry_ref)
                 rr_target = max(2.5, min_rr)
@@ -567,6 +596,24 @@ class ConfluenceEngine:
         tp1_points = abs(tp1 - entry_ref)
         rr = round(tp1_points / sl_points, 2) if sl_points > 0 else 0.0
 
+        # Reject candidate setup immediately if entry zone or SL crosses authoritative H4 macro invalidation
+        if macro_invalidation is not None:
+            inval_err = check_macro_invalidation_violation(
+                direction=direction,
+                entry_min=entry_min,
+                entry_max=entry_max,
+                sl_price=sl,
+                macro_entry={
+                    "macro_bias": macro_bias or direction,
+                    "key_invalidation_level": macro_invalidation,
+                },
+                current_price=current_price,
+                require_direction_match=False,
+            )
+            if inval_err:
+                reasons.append(inval_err)
+                return self._neutral_tip(symbol, regime, current_price, atr_14, reasons)
+
         min_eff_rr = max(2.0, min_rr) if entry_mode == "MARKET_CONFIRMATION" else min_rr
         if rr < min_eff_rr:
             reasons.append(f"Filter: Planned R:R {rr:.2f} below required {min_eff_rr:.2f} ({entry_mode})")
@@ -583,7 +630,11 @@ class ConfluenceEngine:
             poi_info=chosen_poi,
             planned_rr=rr,
         )
-        sim_eval = self.pattern_memory.evaluate_similarity(f_vec, symbol=symbol)
+        sim_eval = self.pattern_memory.evaluate_similarity(
+            f_vec,
+            symbol=symbol,
+            min_win_rate_override=knn_min_wr,
+        )
         if not sim_eval["passed"]:
             reasons.append(str(sim_eval["reason"]))
             return self._neutral_tip(symbol, regime, current_price, atr_14, reasons)

@@ -19,6 +19,7 @@ import urllib.request
 DEFAULT_REPO = "manavmate53-jpg/Money"
 VALID_EVENTS = ("run-hourly-desk", "run-macro-desk", "run-council-desk")
 DESK_TO_EVENT = {
+    "execute": "run-hourly-desk",
     "hourly": "run-hourly-desk",
     "macro": "run-macro-desk",
     "council": "run-council-desk",
@@ -98,7 +99,7 @@ def emit_launchd_plist(repo: str = DEFAULT_REPO) -> str:
 def main():
     parser = argparse.ArgumentParser(description="Fire GitHub Actions repository_dispatch events")
     parser.add_argument("--event", choices=list(VALID_EVENTS), default=None)
-    parser.add_argument("--desk", choices=list(DESK_TO_EVENT.keys()), default=None, help="Alias: hourly | macro | council")
+    parser.add_argument("--desk", choices=list(DESK_TO_EVENT.keys()), default=None, help="Alias: execute | hourly | macro | council")
     parser.add_argument("--repo", default=DEFAULT_REPO)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--emit-launchd", "--print-launchd-plist", dest="emit_launchd", action="store_true", help="Print macOS launchd plist and exit")

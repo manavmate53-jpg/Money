@@ -13,6 +13,10 @@ from src.database.db_manager import DatabaseManager
 from src.risk.pip_calculator import PipCalculator
 from src.risk.position_sizer import PositionSizer
 from src.risk.bankroll_manager import BankrollManager, get_asset_bucket
+from src.risk.contract_guards import (
+    check_macro_invalidation_violation,
+    resolve_df_data_source,
+)
 from src.technicals.confluence_engine import ConfluenceEngine, TradingTip
 from src.technicals.pattern_memory import PatternMemoryEngine
 from src.browser.ws_interceptor import DerivWsInterceptor
@@ -145,18 +149,44 @@ class CapitalAdvisor:
         macro_map = self._load_macro_bias_map()
         candidates: List[Dict[str, Any]] = []
         disqualified: List[Dict[str, Any]] = []
+        blockers_by_symbol: Dict[str, str] = {}
 
         for symbol in self.SYNTHETIC_INSTRUMENTS:
             df_h1 = self.ws.get_candles(symbol, timeframe="H1", count=150)
-            if df_h1 is None or len(df_h1) < 30:
+            h1_src = resolve_df_data_source(self.ws, df_h1, symbol, "H1")
+            if df_h1 is None or len(df_h1) < 30 or h1_src == "synthetic":
+                blockers_by_symbol[symbol] = "CACHE_FALLBACK_ONLY"
+                disqualified.append({
+                    "symbol": symbol,
+                    "blocker_code": "CACHE_FALLBACK_ONLY",
+                    "reason": f"CACHE_FALLBACK_ONLY: {symbol} H1 data unavailable or synthetic fallback (blocked by System Contract)",
+                    "min_lot_risk": 0.0,
+                })
                 continue
+
             df_m15 = self.ws.get_candles(symbol, timeframe="M15", count=150)
+            m15_src = resolve_df_data_source(self.ws, df_m15, symbol, "M15")
+            if df_m15 is not None and len(df_m15) < 10:
+                df_m15 = None
+            if m15_src == "synthetic":
+                blockers_by_symbol[symbol] = "CACHE_FALLBACK_ONLY"
+                disqualified.append({
+                    "symbol": symbol,
+                    "blocker_code": "CACHE_FALLBACK_ONLY",
+                    "reason": f"CACHE_FALLBACK_ONLY: {symbol} M15 candles came from synthetic fallback (blocked by System Contract)",
+                    "min_lot_risk": 0.0,
+                })
+                continue
+
             df_h4 = self.ws.get_candles(symbol, timeframe="H4", count=100)
             hours_loss = self.db.get_hours_since_last_loss(symbol)
 
             macro_info = macro_map.get(symbol, {})
             macro_bias = macro_info.get("macro_bias") if isinstance(macro_info, dict) else macro_info
             macro_conf = macro_info.get("confidence_score") if isinstance(macro_info, dict) else None
+            macro_inval = macro_info.get("key_invalidation_level") if isinstance(macro_info, dict) else None
+            eff_src = "sqlite_cache" if ("sqlite_cache" in (h1_src, m15_src)) else "live_ws"
+
             tip = self.confluence.generate_tip(
                 symbol,
                 df_h1,
@@ -165,8 +195,47 @@ class CapitalAdvisor:
                 macro_bias=macro_bias,
                 macro_confidence=macro_conf,
                 hours_since_last_loss=hours_loss,
+                macro_invalidation=macro_inval,
+                data_source=eff_src,
             )
             if tip.direction == "NEUTRAL_NO_TRADE":
+                r_joined = "; ".join(tip.confluence_reasons or ["No MTF alignment"])
+                if "CACHE_FALLBACK_ONLY" in r_joined:
+                    b_code = "CACHE_FALLBACK_ONLY"
+                elif "MACRO_INVALIDATED" in r_joined:
+                    b_code = "MACRO_INVALIDATED"
+                else:
+                    b_code = "H1_M15_UNALIGNED"
+                blockers_by_symbol[symbol] = b_code
+                disqualified.append({
+                    "symbol": symbol,
+                    "blocker_code": b_code,
+                    "reason": f"{b_code}: {r_joined}",
+                    "min_lot_risk": 0.0,
+                })
+                continue
+
+            inval_err = (
+                check_macro_invalidation_violation(
+                    tip.direction,
+                    tip.entry_min,
+                    tip.entry_max,
+                    tip.stop_loss,
+                    macro_info if isinstance(macro_info, dict) else None,
+                    current_price=tip.current_price,
+                    require_direction_match=False,
+                )
+                if isinstance(macro_info, dict)
+                else None
+            )
+            if inval_err:
+                blockers_by_symbol[symbol] = "MACRO_INVALIDATED"
+                disqualified.append({
+                    "symbol": symbol,
+                    "blocker_code": "MACRO_INVALIDATED",
+                    "reason": inval_err,
+                    "min_lot_risk": 0.0,
+                })
                 continue
 
             entry_price = (
@@ -185,14 +254,17 @@ class CapitalAdvisor:
             actual_or_min_risk = float(
                 viability.get("min_lot_dollar_risk", viability.get("actual_dollar_risk", 0.0))
             )
-            if not viability["viable"] or float(viability.get("actual_dollar_risk", actual_or_min_risk)) > (max_live_risk_dollars + 1e-6):
+            rec_lot = float(viability.get("recommended_lot", 0.0) or 0.0)
+            if not viability["viable"] or rec_lot <= 0.0 or float(viability.get("actual_dollar_risk", actual_or_min_risk)) > (max_live_risk_dollars + 1e-6):
                 reason_msg = viability["rejection_reason"] or (
-                    f"DISQUALIFIED_ON_${capital:.0f}: Risk ${float(viability.get('actual_dollar_risk', actual_or_min_risk)):.2f} "
+                    f"RISK_CAP_EXCEEDED: Risk ${float(viability.get('actual_dollar_risk', actual_or_min_risk)):.2f} "
                     f"exceeds live advisor ${max_live_risk_dollars:.2f} (1.5%) ceiling"
                 )
+                blockers_by_symbol[symbol] = "RISK_CAP_EXCEEDED"
                 disqualified.append({
                     "symbol": symbol,
-                    "reason": reason_msg,
+                    "blocker_code": "RISK_CAP_EXCEEDED",
+                    "reason": f"RISK_CAP_EXCEEDED: {reason_msg}" if "RISK_CAP_EXCEEDED" not in reason_msg else reason_msg,
                     "min_lot_risk": actual_or_min_risk,
                 })
             else:
@@ -206,10 +278,18 @@ class CapitalAdvisor:
                     "bucket": get_asset_bucket(symbol),
                     "tip": tip,
                     "viability": viability,
-                    "score": round(score, 3)
+                    "data_source": eff_src,
+                    "score": round(score, 3),
                 })
 
-        candidates.sort(key=lambda x: x["score"], reverse=True)
+        # Hard invariant: actionable setups (direction != NEUTRAL_NO_TRADE & lot > 0) always outrank non-actionable
+        candidates.sort(
+            key=lambda x: (
+                1 if (x["tip"].direction in ("BULLISH", "BEARISH") and float(x["viability"].get("recommended_lot", 0.0)) > 0) else 0,
+                x["score"],
+            ),
+            reverse=True,
+        )
 
         latest_council_note = ""
         with self.db.get_connection() as conn:
@@ -227,25 +307,35 @@ class CapitalAdvisor:
             latest_council_note = "Enforce 2-candle sweep confirmation and break-even ratchet (+1.0R) upon displacement."
 
         if not candidates:
-            symbol = "STEPINDEX"
-            df_h1 = self.ws.get_candles(symbol, timeframe="H1", count=150)
-            df_m15 = self.ws.get_candles(symbol, timeframe="M15", count=150)
-            df_h4 = self.ws.get_candles(symbol, timeframe="H4", count=100)
-            probe_tip = self.confluence.generate_tip(
-                symbol, df_h1, m15_df=df_m15, h4_df=df_h4,
-                hours_since_last_loss=self.db.get_hours_since_last_loss(symbol)
+            blocker_summary = [f"{d['symbol']}: {d['reason']}" for d in disqualified[:5]] or [
+                "0/15 instruments passed H4/H1/M15 confluence & live $100 risk checks."
+            ]
+            standby_tip = TradingTip(
+                symbol="STANDBY",
+                direction="NEUTRAL_NO_TRADE",
+                entry_mode="NONE",
+                confidence_score=0.0,
+                primary_strategy="NONE",
+                market_regime="STANDBY_NO_ACTIONABLE_SETUP",
+                current_price=0.0,
+                entry_min=0.0,
+                entry_max=0.0,
+                stop_loss=0.0,
+                take_profit_1=0.0,
+                take_profit_2=0.0,
+                sl_points=0.0,
+                tp1_points=0.0,
+                risk_reward_ratio=0.0,
+                break_even_trigger_price=0.0,
+                estimated_hold_hours=0.0,
+                estimated_hold_candles=0,
+                confluence_reasons=blocker_summary,
             )
-            standby_tip = probe_tip.model_copy(update={
-                "direction": "NEUTRAL_NO_TRADE",
-                "entry_mode": "NONE",
-                "primary_strategy": "NONE",
-                "risk_reward_ratio": 0.0,
-            })
             top_candidate = {
-                "symbol": symbol,
+                "symbol": "STANDBY",
                 "tip": standby_tip,
                 "viability": {"viable": False, "recommended_lot": 0.0, "actual_dollar_risk": 0.0, "risk_percent": 0.0, "margin_required": 0.0},
-                "score": 0.0
+                "score": 0.0,
             }
         else:
             top_candidate = candidates[0]
@@ -292,7 +382,7 @@ class CapitalAdvisor:
             "dollar_risk": 0.0 if is_standby else best_viab.get("actual_dollar_risk", round(capital * 0.015, 2)),
             "risk_percent": 0.0 if is_standby else best_viab.get("risk_percent", 1.5),
             "margin_required": 0.0 if is_standby else best_viab.get("margin_required", 0.0),
-            "entry_zone": f"STANDBY @ {best_tip.current_price:.2f} (Awaiting H4 Confluence)" if is_standby else f"{min(best_tip.entry_min, best_tip.entry_max):.2f} - {max(best_tip.entry_min, best_tip.entry_max):.2f}",
+            "entry_zone": "STANDBY (0/15 Actionable Setups)" if is_standby else f"{min(best_tip.entry_min, best_tip.entry_max):.2f} - {max(best_tip.entry_min, best_tip.entry_max):.2f}",
             "stop_loss": "N/A (Standby)" if is_standby else f"{best_tip.stop_loss:.2f}",
             "sl_points": "0.00" if is_standby else f"{best_tip.sl_points if best_tip.sl_points > 0 else sl_dist:.2f}",
             "take_profit_1": "N/A (Standby)" if is_standby else f"{best_tip.take_profit_1:.2f}",
@@ -303,6 +393,8 @@ class CapitalAdvisor:
             "confluence_reasons": best_tip.confluence_reasons or ["Awaiting H4 macro alignment & 2-candle confirmation"],
             "council_edge_note": latest_council_note,
             "backup_setup": backup_setup,
+            "candidate_count": len(candidates),
+            "blockers_by_symbol": blockers_by_symbol,
             "disqualified_instruments": disqualified,
         }
 
@@ -336,8 +428,13 @@ class CapitalAdvisor:
                 f"| `{b['symbol']}` | {b['direction']} | `{b['entry_mode']}` | {b['lot_size']} | ${b['dollar_risk']:.2f} | {b['entry_zone']} | {b['stop_loss']} | {b['take_profit_1']} | {b['risk_reward_ratio']} |\n"
             )
 
+        rank_note = (
+            f"*(0/15 instruments passed all ${data['capital_analyzed']:.0f} execution gates)*"
+            if data["recommended_instrument"] == "STANDBY"
+            else f"*(Ranked #1 for ${data['capital_analyzed']:.0f} capital)*"
+        )
         return rf"""# 🏛 CAPITAL ADVISOR — ${data['capital_analyzed']:.0f} LIVE EXECUTION BLUEPRINT
-*Auto-updated every hour by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
+*Auto-updated every 5m by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
 *Last Refresh: **{now}***
 
 ---
@@ -355,7 +452,7 @@ class CapitalAdvisor:
 ---
 
 ## 🎯 2. #1 RECOMMENDED INSTRUMENT
-- **Instrument**: **`{data['recommended_instrument']}`** *(Ranked #1 for ${data['capital_analyzed']:.0f} capital)*
+- **Instrument**: **`{data['recommended_instrument']}`** {rank_note}
 - **Directional Bias**: **{data['direction']}**
 - **Market Regime**: `{data['market_regime']}`
 - **Primary Strategy**: `{data['primary_strategy']}`

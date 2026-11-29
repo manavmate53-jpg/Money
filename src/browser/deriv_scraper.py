@@ -48,10 +48,15 @@ class DerivScraper:
         "D1": {"data_value": "1440", "display": "24h", "smartchart": "1d"},
     }
 
-    def __init__(self, screenshots_dir: str = "data/screenshots"):
+    def __init__(
+        self,
+        screenshots_dir: str = "data/screenshots",
+        db: Optional[Any] = None,
+        ws_interceptor: Optional[DerivWsInterceptor] = None,
+    ):
         self.screenshots_dir = screenshots_dir
         os.makedirs(screenshots_dir, exist_ok=True)
-        self.ws_interceptor = DerivWsInterceptor()
+        self.ws_interceptor = ws_interceptor or DerivWsInterceptor(db=db)
 
     @classmethod
     def get_ui_spec(cls, symbol: str) -> Dict[str, str]:

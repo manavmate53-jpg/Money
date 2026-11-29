@@ -33,6 +33,7 @@ from src.database.db_manager import DatabaseManager
 from src.risk.pip_calculator import PipCalculator
 from src.risk.position_sizer import PositionSizer
 from src.risk.bankroll_manager import BankrollManager, get_asset_bucket
+from src.risk.contract_guards import resolve_df_data_source
 from src.technicals.confluence_engine import ConfluenceEngine
 from src.technicals.smc_ict import SmcIctEngine
 from src.technicals.supply_demand import SupplyDemandEngine
@@ -64,16 +65,16 @@ def load_environment():
                         os.environ[k.strip()] = v.strip().strip("'\"")
 
 
-def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
+def cycle_execute(dry_run: bool = False, capital: float = 100.0) -> dict:
     """
-    Cadence 1: Execution & Risk Desk (Every 1 Hour - 0 * * * * UTC)
-    - Parses charts + live WebSocket OHLCV (H1 & M15).
-    - Expires stale PENDING_ENTRY orders (>= 6h TTL or pre-entry SL invalidation).
-    - Resolves open paper trades against intrabar price paths and ratchets SL to Break-Even (+1.0R).
-    - Aligns precision entries strictly with config/macro_bias.json & small-account viability gates.
-    - Regenerates reports/LATEST_ADVICE.md.
+    Cadence 1: Execution & Risk Desk (5-Minute Cron - */5 * * * * UTC)
+    - Reconciles ALL PENDING_ENTRY orders against config/macro_bias.json at startup (CANCELLED_MACRO_INVALIDATED).
+    - Parses live WebSocket OHLCV (H1 & M15), hard-blocking synthetic fallback data.
+    - Resolves fills, SL/TP hits, Break-Even (+1.0R), 4h TTL expiries, and 16h stagnation exits on every 5m wakeup.
+    - Enforces idempotent M15-bar evaluation deduplication before scanning new entries.
+    - Regenerates reports/LATEST_ADVICE.md cleanly.
     """
-    console.print("[bold cyan]══════ EXECUTION & RISK DESK (1-HOUR CYCLE) ══════[/bold cyan]")
+    console.print("[bold cyan]══════ EXECUTION & RISK DESK (5-MINUTE CYCLE) ══════[/bold cyan]")
     load_environment()
     db = DatabaseManager()
     pip_calc = PipCalculator()
@@ -85,9 +86,9 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
     confluence = ConfluenceEngine(pattern_memory=pattern_memory)
     paper_trader = PaperTrader(db, bankroll, pip_calc, position_sizer=position_sizer, readiness_gate=gate)
     post_mortem = PostMortemManager(db, pattern_memory=pattern_memory)
-    scraper = DerivScraper()
     ws = DerivWsInterceptor(db)
-    advisor = CapitalAdvisor(db)
+    scraper = DerivScraper(db=db, ws_interceptor=ws)
+    advisor = CapitalAdvisor(db, ws_interceptor=ws)
     council = GeminiCouncil()
 
     macro_bias_file = "config/macro_bias.json"
@@ -99,10 +100,18 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
         except Exception:
             macro_data = {}
 
-    symbols = ["STEPINDEX", "JD75", "JD100", "1HZ25V", "1HZ50V", "1HZ10V", "1HZ75V", "R_75"]
-    results = {"resolved_trades": 0, "expired_trades": 0, "new_trades": 0}
+    symbols = list(CapitalAdvisor.SYNTHETIC_INSTRUMENTS)
+    results = {"resolved_trades": 0, "expired_trades": 0, "cancelled_macro": 0, "new_trades": 0}
 
-    # First resolve/expire ALL open positions across all active symbols BEFORE scanning new entries
+    # 1. Startup invariant reconciliation: auto-cancel PENDING_ENTRY orders crossing H4 invalidation
+    if not dry_run:
+        cancelled_macro = paper_trader.reconcile_macro_invalidations(macro_data)
+        for cm in cancelled_macro:
+            results["cancelled_macro"] += 1
+            results["expired_trades"] += 1
+            console.print(f"[yellow]✕ Auto-Cancelled {cm['trade_id']} on {cm['symbol']}: {escape(cm['reason'])}[/yellow]")
+
+    # 2. Resolve/expire ALL open & pending positions across active symbols BEFORE scanning new entries
     active_trades_all = db.get_active_trades()
     active_symbols = {t["symbol"] for t in active_trades_all}
     for act_sym in sorted(active_symbols):
@@ -120,6 +129,19 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
         m15_bars_needed = min(1000, max(150, int(max_age_h * 4) + 16))
         df_act = ws.get_candles(act_sym, timeframe="H1", count=150)
         df_act_m15 = ws.get_candles(act_sym, timeframe="M15", count=m15_bars_needed)
+        act_src = resolve_df_data_source(ws, df_act_m15, act_sym, "M15")
+        if act_src == "synthetic" or df_act_m15 is None or len(df_act_m15) == 0:
+            console.print(f"[yellow]⚠ Skipping open-position tick update on {act_sym}: provenance={act_src}[/yellow]")
+            continue
+
+        # Also check live spot against H4 macro invalidation for PENDING_ENTRY
+        if not dry_run:
+            spot_act = float(df_act_m15["close"].iloc[-1])
+            for cm in paper_trader.reconcile_macro_invalidations(macro_data, current_prices={act_sym: spot_act}):
+                results["cancelled_macro"] += 1
+                results["expired_trades"] += 1
+                console.print(f"[yellow]✕ Spot-Cancelled {cm['trade_id']} on {cm['symbol']}: {escape(cm['reason'])}[/yellow]")
+
         resolved_act = paper_trader.update_open_positions(act_sym, df_act, scraper=scraper, m15_df=df_act_m15)
         for res in resolved_act:
             if res["outcome"] == "EXPIRED_STALE":
@@ -134,7 +156,7 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
                     after_screenshots=res.get("after_screenshots")
                 )
 
-    # Enforce 3-bucket uncorrelated paper training (<= $4.50 combined heat) during TRAINING_CALIBRATION, or 1 live slot
+    # 3. Enforce 3-bucket uncorrelated paper training (<= $4.50 combined heat) during TRAINING_CALIBRATION, or 1 live slot
     equity_status = bankroll.get_status()
     is_live_ready = bool(gate.evaluate_metrics(write_report=False).get("is_live_ready", False))
     if bankroll.is_drawdown_breaker_active() or equity_status["active_bankroll"] <= bankroll.get_equity_floor():
@@ -168,17 +190,32 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
                 break
 
             df_h1 = ws.get_candles(sym, timeframe="H1", count=150)
+            h1_src = resolve_df_data_source(ws, df_h1, sym, "H1")
             df_m15 = ws.get_candles(sym, timeframe="M15", count=150)
+            m15_src = resolve_df_data_source(ws, df_m15, sym, "M15")
             df_h4 = ws.get_candles(sym, timeframe="H4", count=100)
-            if df_h1 is None or len(df_h1) < 30:
+
+            if df_h1 is None or len(df_h1) < 30 or df_m15 is None or len(df_m15) < 10:
+                continue
+            if h1_src == "synthetic" or m15_src == "synthetic":
+                console.print(f"  [dim yellow]Provenance Block: {sym} uses synthetic fallback candles ({h1_src}/{m15_src}); skipping.[/dim yellow]")
                 continue
 
+            # Idempotent M15-bar evaluation deduplication on 5m wakeups
+            m15_bar_epoch = int(df_m15["epoch"].iloc[-1]) if "epoch" in df_m15.columns else None
+            if m15_bar_epoch is not None and not dry_run:
+                prev_eval_ep = db.get_kv(f"last_eval_m15_epoch:{sym}")
+                if prev_eval_ep is not None and int(prev_eval_ep) == m15_bar_epoch:
+                    continue
+
+            eff_src = "sqlite_cache" if ("sqlite_cache" in (h1_src, m15_src)) else "live_ws"
             h1_atr = float(pa.calculate_atr(df_h1).iloc[-1])
 
-            # Check Macro Alignment, Anti-Revenge Cooldown, 12h Dedup & Tactical Sniper Entry
+            # Check Macro Alignment, Invalidation Boundary, Anti-Revenge Cooldown, 12h Dedup & Tactical Sniper Entry
             macro_info = macro_data.get(sym, {})
             macro_bias = macro_info.get("macro_bias", "NEUTRAL")
             macro_conf = macro_info.get("confidence_score")
+            macro_inval = macro_info.get("key_invalidation_level")
             hours_since_loss = db.get_hours_since_last_loss(sym)
             recent_zones = [
                 {**z, "direction": "BULLISH"} for z in db.get_recent_expired_or_stopped_zones(sym, "BULLISH", hours=12.0)
@@ -195,7 +232,12 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
                 macro_confidence=macro_conf,
                 hours_since_last_loss=hours_since_loss,
                 recent_expired_or_stopped=recent_zones,
+                macro_invalidation=macro_inval,
+                data_source=eff_src,
             )
+            if m15_bar_epoch is not None and not dry_run:
+                db.set_kv(f"last_eval_m15_epoch:{sym}", m15_bar_epoch)
+
             if tip.direction != "NEUTRAL_NO_TRADE":
                 equity = bankroll.get_status()["active_bankroll"]
                 entry_p = tip.current_price if tip.entry_mode == "MARKET_CONFIRMATION" else (tip.entry_max if tip.direction == "BULLISH" else tip.entry_min)
@@ -230,6 +272,9 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
                             margin_req=viab["margin_required"],
                             scraper=scraper,
                             h1_atr=h1_atr,
+                            macro_entry=macro_info,
+                            data_source=eff_src,
+                            m15_bar_epoch=m15_bar_epoch,
                         )
                         if trade_id:
                             results["new_trades"] += 1
@@ -237,10 +282,13 @@ def cycle_hourly(dry_run: bool = False, capital: float = 100.0) -> dict:
                     else:
                         console.print(f"  [yellow]★ DRY-RUN Sniper ({tip.entry_mode}): {sym} {tip.direction} | Lot: {scaled_lot}[/yellow]")
 
-    # Refresh reports/LATEST_ADVICE.md
+    # Refresh reports/LATEST_ADVICE.md reusing cached live WS data
     advice_res = advisor.advise(capital=capital)
     console.print(f"[bold green]✓ Updated reports/LATEST_ADVICE.md (#1 Pick: {advice_res['recommended_instrument']})[/bold green]")
     return results
+
+
+cycle_hourly = cycle_execute
 
 
 def cycle_macro(symbols_list: list = None) -> dict:
@@ -253,12 +301,21 @@ def cycle_macro(symbols_list: list = None) -> dict:
     console.print("[bold magenta]══════ MACRO & REGIME DESK (4-HOUR CYCLE) ══════[/bold magenta]")
     load_environment()
     db = DatabaseManager()
-    scraper = DerivScraper()
+    scraper = DerivScraper(db=db)
     council = GeminiCouncil()
     smc = SmcIctEngine()
     pa = PriceActionEngine()
     liq_engine = LiquidityEngine()
     poi_engine = PoiPriceActionEngine()
+
+    bias_path = "config/macro_bias.json"
+    prev_instruments = {}
+    if os.path.exists(bias_path):
+        try:
+            with open(bias_path, "r") as pf:
+                prev_instruments = json.load(pf).get("instruments", {})
+        except Exception:
+            prev_instruments = {}
 
     symbols = symbols_list or [
         "STEPINDEX", "JD75", "JD100", "1HZ25V", "1HZ50V", "1HZ75V",
@@ -267,18 +324,29 @@ def cycle_macro(symbols_list: list = None) -> dict:
     macro_map = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "generated_by": "Macro & Regime Desk (Gemini Multimodal Vision + PrimeFX Pure Liquidity/POI Telemetry)",
-        "instruments": {}
+        "instruments": dict(prev_instruments) if symbols_list else {},
     }
 
     for idx, sym in enumerate(symbols):
         if idx > 0:
-            time.sleep(1.5)
+            time.sleep(1.0)
 
         console.print(f"[cyan]Scanning Macro Structure for {sym}...[/cyan]")
         h1_data = scraper.capture_chart(sym, timeframe="H1", headless=True)
         df_h1 = h1_data["candles_df"]
+        h1_src = resolve_df_data_source(scraper.ws_interceptor, df_h1, sym, "H1")
         df_m15 = scraper.ws_interceptor.get_candles(sym, timeframe="M15", count=100)
+        m15_src = resolve_df_data_source(scraper.ws_interceptor, df_m15, sym, "M15")
         df_h4 = scraper.ws_interceptor.get_candles(sym, timeframe="H4", count=100)
+        eff_src = "synthetic" if "synthetic" in (h1_src, m15_src) else ("sqlite_cache" if "sqlite_cache" in (h1_src, m15_src) else "live_ws")
+
+        if eff_src == "synthetic" and sym in prev_instruments and prev_instruments[sym].get("data_source", "live_ws") != "synthetic":
+            preserved = dict(prev_instruments[sym])
+            preserved["preserved_from_prior_live"] = True
+            macro_map["instruments"][sym] = preserved
+            console.print(f"  [yellow]Preserved authoritative {sym} macro levels (avoided overwriting real H4 levels with synthetic fallback).[/yellow]")
+            continue
+
         screenshot = h1_data["screenshot_path"]
 
         smc_res = smc.analyze(df_h1)
@@ -341,6 +409,7 @@ def cycle_macro(symbols_list: list = None) -> dict:
         eval_res["efficiency_ratio"] = reg_m.get("efficiency_ratio")
         eval_res["m15_atr_14"] = round(m15_atr_14, 4)
         eval_res["nano_lot_viable"] = viable_flag
+        eval_res["data_source"] = eff_src
         macro_map["instruments"][sym] = eval_res
 
         b_color = "green" if eval_res["macro_bias"] == "BULLISH" else ("red" if eval_res["macro_bias"] == "BEARISH" else "yellow")
@@ -419,9 +488,10 @@ def cycle_council() -> dict:
 
 
 def cmd_advise(capital: float = 100.0):
-    """Personalized Capital Advisor CLI Blueprint."""
+    """Personalized Capital Advisor CLI Blueprint (strict read-only on SQLite ledgers)."""
     load_environment()
-    db = DatabaseManager()
+    db_path = "data/trading_state.db"
+    db = DatabaseManager(db_path, read_only=os.path.exists(db_path))
     advisor = CapitalAdvisor(db)
     result = advisor.advise(capital=capital)
 
@@ -495,7 +565,7 @@ def cmd_status(fetch_remote_ci: bool = True):
 
 def main():
     parser = argparse.ArgumentParser(description="Autonomous Deriv Trading Bot & Hedge-Fund Multi-Cadence System")
-    parser.add_argument("--cycle", choices=["hourly", "macro", "council", "advise", "status", "full_scan"], default=None,
+    parser.add_argument("--cycle", choices=["execute", "hourly", "macro", "council", "advise", "status", "full_scan"], default=None,
                         help="Execute a specific hedge-fund cadence desk")
     parser.add_argument("--capital", type=float, default=100.0, help="Account capital in USD (default: 100)")
     parser.add_argument("--dry-run", action="store_true", help="Execute without submitting virtual orders")
@@ -515,8 +585,8 @@ def main():
     args = parser.parse_args()
 
     if args.cycle:
-        if args.cycle == "hourly":
-            cycle_hourly(dry_run=args.dry_run, capital=args.capital)
+        if args.cycle in ("execute", "hourly"):
+            cycle_execute(dry_run=args.dry_run, capital=args.capital)
         elif args.cycle == "macro":
             cycle_macro([args.symbol] if args.symbol else None)
         elif args.cycle == "council":
@@ -527,12 +597,12 @@ def main():
             cmd_status()
         elif args.cycle == "full_scan":
             cycle_macro()
-            cycle_hourly(dry_run=args.dry_run, capital=args.capital)
+            cycle_execute(dry_run=args.dry_run, capital=args.capital)
             cycle_council()
         return
 
     if args.command == "run-once":
-        cycle_hourly(dry_run=args.dry_run)
+        cycle_execute(dry_run=args.dry_run)
     elif args.command == "advise":
         cmd_advise(args.capital)
     elif args.command == "status":

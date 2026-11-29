@@ -63,8 +63,10 @@ class PostMortemSchema(BaseModel):
     primefx_edge_classification: str = Field(description="Which PrimeFX Liquidity/Inducement/POI pattern aligned (e.g. EQH_SWEEP_IDM_OB, PRE_IDM_NONE)")
     primefx_flaw_detected: str = Field(description="Which flaw contributed to loss or risk exposure (NONE, PRE_INDUCEMENT_TRAP, OVER_SIZED_RISK, REVENGE_REENTRY, COUNTER_H4_BIAS, JUMP_SPIKE_STOPOUT)")
     actionable_rule_mutation: str = Field(description="Concrete rule mutation by Council Strategist")
-    recommended_min_sweep_candles: int = Field(default=2, description="Minimum confirmation candles required after sweep (1-4)")
-    recommended_min_rr: float = Field(default=2.0, description="Minimum planned R:R threshold (1.5-4.0)")
+    recommended_min_sweep_candles: int = Field(default=2, description="Minimum confirmation candles required after sweep (2-4)")
+    recommended_min_rr: float = Field(default=2.0, description="Minimum planned R:R threshold (2.0-3.5)")
+    recommended_pullback_atr_width: float = Field(default=0.35, description="Soft M15 pullback ATR width factor (0.25-1.00)")
+    recommended_knn_min_win_rate: float = Field(default=0.42, description="Soft k-NN analog minimum win rate (0.40-0.65)")
     weight_adjustments: List[StrategyWeightDelta] = Field(description="Typed list of strategy weight adjustments")
 
 
@@ -393,6 +395,8 @@ Trade Telemetry & 5W: {json.dumps(trade_data, default=str)}
                     "actionable_rule_mutation": mutation,
                     "recommended_min_sweep_candles": int(parsed.get("recommended_min_sweep_candles", 2)),
                     "recommended_min_rr": float(parsed.get("recommended_min_rr", 2.0)),
+                    "recommended_pullback_atr_width": float(parsed.get("recommended_pullback_atr_width", 0.35)),
+                    "recommended_knn_min_win_rate": float(parsed.get("recommended_knn_min_win_rate", 0.42)),
                     "weight_adjustments": raw_deltas,
                     "weight_adjustment": weight_adj,
                     "charts_inspected_count": len(attached_paths),
@@ -430,6 +434,8 @@ Trade Telemetry & 5W: {json.dumps(trade_data, default=str)}
             "actionable_rule_mutation": mutation,
             "recommended_min_sweep_candles": 2,
             "recommended_min_rr": 2.0,
+            "recommended_pullback_atr_width": 0.35,
+            "recommended_knn_min_win_rate": 0.42,
             "weight_adjustments": [{"strategy_name": k, "delta": v, "reason": mutation} for k, v in weight_adj.items()],
             "weight_adjustment": weight_adj,
             "charts_inspected_count": 0,

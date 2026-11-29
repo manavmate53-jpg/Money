@@ -12,8 +12,11 @@
   "jump_index_min_sl_atr_mult": 1.5,
   "min_rr_ratio": 2.0,
   "atr_sl_buffer_multiplier": 0.5,
-  "entry_zone_m15_atr_width": 0.3,
+  "entry_zone_m15_atr_width": 0.35,
+  "knn_min_win_rate": 0.42,
   "require_macro_bias_alignment": true,
+  "block_synthetic_candles": true,
+  "council_mutation_audit": [],
   "blocked_regimes_by_symbol": {
     "1HZ75V": [
       "RANDOM_WALK_CHOP"
