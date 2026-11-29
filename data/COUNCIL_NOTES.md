@@ -187,3 +187,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Reinforce SMC_ICT weighting on 1HZ75V during current regime.
 
 ---
+
+### [2026-11-29 18:11:59 UTC] JD100 — WIN ($+0.63 / +0.74R) · `heuristic_fallback`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity.
+- **Risk Critic**: Risk respected: Stop loss remained protected outside ATR noise corridor.
+- **Council Strategist Rule Mutation**: Reinforce SMC_ICT weighting on JD100 during current regime.
+
+---

@@ -1,8 +1,9 @@
 # 🟢 PROFIT LEDGER (WINNING TRADES REPOSITORY)
-*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-11-29 17:36:29 UTC*
-**Total Realized Profit**: `+$0.86` across `2` winning setups
+*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-11-29 18:11:59 UTC*
+**Total Realized Profit**: `+$1.49` across `3` winning setups
 
 | Trade ID | Symbol | Dir | Lot | Entry ➔ Exit | Realized R | Net Profit | Pre-Fund | Post-Fund | Vault After | 5W Thesis |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `TRD-20261129164725-1HZ7` | **1HZ75V** | BULLISH | 0.05 | 3334.45 ➔ 3341.26 | **+0.25R** | **+$0.34** | $95.33 | $95.67 | $0.00 | *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.* |
+| `TRD-20261129180222-JD10` | **JD100** | BULLISH | 2.22 | 36.68 ➔ 36.77 | **+0.74R** | **+$0.63** | $95.67 | $96.30 | $0.00 | *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.* |
 | `TRD-20261129140228-JD10` | **JD100** | BEARISH | 1.44 | 37.32 ➔ 37.20 | **+0.75R** | **+$0.52** | $95.45 | $95.97 | $0.00 | *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.* |
