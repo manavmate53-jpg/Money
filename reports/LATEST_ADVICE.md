@@ -1,6 +1,6 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every hour by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-11-29 01:03:18 UTC***
+*Last Refresh: **2026-11-29 02:03:24 UTC***
 
 ---
 
@@ -48,4 +48,7 @@
 ## ⚠️ 5. GEMINI COUNCIL WARNING / EDGE NOTE
 > *[JD100] Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.*
 
+
+### Why Other Indices Were Disqualified on $100 Capital
+- **JD50**: DISQUALIFIED_ON_$100: Minimum lot 0.01 on JD50 with 632.75 pt SL (x1.50 Jump gap buffer=949.12 pt) risks $9.49 (9.5%), exceeding $2.00 hard cap.
 
