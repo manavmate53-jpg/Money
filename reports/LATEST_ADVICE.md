@@ -1,17 +1,17 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every hour by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-11-29 02:03:24 UTC***
+*Last Refresh: **2026-11-29 03:04:04 UTC***
 
 ---
 
 ## 📊 1. 30-DAY CALIBRATION & VAULT SCOREBOARD
 - **Readiness State**: `TRAINING_CALIBRATION (Day 8/30)`
 - **Simulation Epoch**: `#1`
-- **Resolved Sample**: `5` trades (`0W / 5L`)
+- **Resolved Sample**: `6` trades (`0W / 6L`)
 - **Rolling Win Rate**: **0.0%**
 - **Profit Factor**: **0.00** (Target: $\ge 1.50$)
-- **Max Drawdown**: **1.3%** (Target: $\le 10.0\%$)
-- **Active Bankroll**: **$98.70**
+- **Max Drawdown**: **2.2%** (Target: $\le 10.0\%$)
+- **Active Bankroll**: **$97.82**
 - **Locked Profit Vault ("Profit Brought Home")**: **$0.00**
 
 ---
@@ -50,5 +50,8 @@
 
 
 ### Why Other Indices Were Disqualified on $100 Capital
-- **JD50**: DISQUALIFIED_ON_$100: Minimum lot 0.01 on JD50 with 632.75 pt SL (x1.50 Jump gap buffer=949.12 pt) risks $9.49 (9.5%), exceeding $2.00 hard cap.
+- **1HZ25V**: DISQUALIFIED_ON_$100: Minimum lot 0.005 on 1HZ25V with 4378.04 pt SL risks $21.89 (21.9%), exceeding $2.00 hard cap.
+- **1HZ50V**: DISQUALIFIED_ON_$100: Minimum lot 0.005 on 1HZ50V with 1418.61 pt SL risks $7.09 (7.1%), exceeding $2.00 hard cap.
+- **JD10**: DISQUALIFIED_ON_$100: Minimum lot 0.01 on JD10 with 145.84 pt SL (x1.50 Jump gap buffer=218.76 pt) risks $2.19 (2.2%), exceeding $2.00 hard cap.
+- **R_75**: DISQUALIFIED_ON_$100: Risk $1.90 exceeds live advisor $1.50 (1.5%) ceiling
 
