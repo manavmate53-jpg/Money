@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 11:06:49 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 11:14:09 UTC*
+
+## Trade `TRD-20261129100413-1HZ7`: **1HZ75V** — BULLISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *1HZ75V BULLISH (LIMIT_PULLBACK) via SMC_ICT*
+- **Algorithm Delta**: `Break-even capital preservation exit (CLOSED_BE); loss post-mortem & filter tightening bypassed.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261129100413-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261129100413-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261129100413-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261129100413-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261129100413-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261129100413-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261129050216-JD10`: **JD100** — BEARISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.7 hrs`
