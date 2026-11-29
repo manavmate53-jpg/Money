@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 13:32:20 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 14:11:58 UTC*
 
 ## Trade `TRD-20261129121220-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.80 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `1.0 hrs`
@@ -11,6 +11,19 @@
 | **H4** | ![H4 Before](data/trade_charts/TRD-20261129121220-JD75/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261129121220-JD75/AFTER_H4.png) |
 | **H1** | ![H1 Before](data/trade_charts/TRD-20261129121220-JD75/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261129121220-JD75/AFTER_H1.png) |
 | **M15** | ![M15 Before](data/trade_charts/TRD-20261129121220-JD75/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261129121220-JD75/AFTER_M15.png) |
+
+---
+
+## Trade `TRD-20261129140228-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.52 / +0.75R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.*
+- **Algorithm Delta**: `Reinforce SMC_ICT weighting on JD100 during current regime.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261129140228-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261129140228-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261129140228-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261129140228-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261129140228-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261129140228-JD10/AFTER_M15.png) |
 
 ---
 

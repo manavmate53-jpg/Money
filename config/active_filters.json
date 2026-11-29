@@ -46,7 +46,7 @@
       "last_mutated_at": null
     },
     "JD100": {
-      "trades_since_mutation": 1,
+      "trades_since_mutation": 2,
       "losses_in_batch": 1,
       "pending_recommendations": [
         {
@@ -87,6 +87,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-29T14:11:58.315628+00:00",
+      "trade_id": "TRD-20261129140228-JD10",
+      "symbol": "JD100",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 2,
+      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
+      "flaw_detected": "NONE",
+      "rule": "Reinforce SMC_ICT weighting on JD100 during current regime."
+    },
     {
       "timestamp": "2026-11-29T13:32:20.782964+00:00",
       "trade_id": "TRD-20261129121220-JD75",
@@ -202,7 +214,7 @@
     }
   ],
   "council_mutation_audit": [],
-  "updated_at": "2026-11-29T13:32:20.782964+00:00",
+  "updated_at": "2026-11-29T14:11:58.315628+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
