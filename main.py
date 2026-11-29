@@ -147,6 +147,14 @@ def cycle_execute(dry_run: bool = False, capital: float = 100.0) -> dict:
             if res["outcome"] == "EXPIRED_STALE":
                 results["expired_trades"] += 1
                 console.print(f"[yellow]⏱ Expired Pending Order {res['trade_id']} on {act_sym}: {escape(res.get('reason', ''))}[/yellow]")
+            elif res["outcome"] == "CLOSED_BE":
+                results["resolved_trades"] += 1
+                console.print(f"[cyan]⚪ Closed Break-Even on {act_sym}: {res['trade_id']} (${res['realized_pnl']:+.2f} / {res['realized_r']:+.2f}R) — loss penalty skipped[/cyan]")
+                post_mortem.process_resolved_trade(
+                    res,
+                    before_screenshots=res.get("before_screenshots"),
+                    after_screenshots=res.get("after_screenshots"),
+                )
             else:
                 results["resolved_trades"] += 1
                 console.print(f"[bold green]✓ Resolved Trade on {act_sym}: {res['outcome']} (${res['realized_pnl']:+.2f} / {res['realized_r']:+.2f}R)[/bold green]")
@@ -448,7 +456,12 @@ def cycle_council() -> dict:
         cursor.execute("SELECT DISTINCT trade_id FROM council_journal WHERE trade_id IS NOT NULL AND trade_id != ''")
         audited_ids = {row["trade_id"] for row in cursor.fetchall()}
 
-    pending_audits = [t for t in resolved_trades if t["trade_id"] not in audited_ids]
+    pending_audits = [
+        t for t in resolved_trades
+        if t["trade_id"] not in audited_ids
+        and t.get("outcome") != "BREAKEVEN"
+        and (t.get("outcome") == "WIN" or float(t.get("rr_realized") or 0.0) < -0.10)
+    ]
     console.print(f"[cyan]Resolved Trades (Epoch #{current_epoch}): {len(resolved_trades)} | Pending Multimodal Council Audits: {len(pending_audits)}[/cyan]")
 
     for trade in pending_audits:

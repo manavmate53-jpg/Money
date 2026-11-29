@@ -8,6 +8,7 @@ regenerates reports/TRAINING_DASHBOARD.md cleanly.
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 from src.database.db_manager import DatabaseManager
+from src.risk.contract_guards import is_breakeven_result
 
 
 class ReadinessGate:
@@ -66,6 +67,7 @@ class ReadinessGate:
                 "total_trades": 0,
                 "wins_count": 0,
                 "losses_count": 0,
+                "breakeven_count": 0,
                 "win_rate": 0.0,
                 "profit_factor": 0.0,
                 "max_drawdown_percent": 0.0,
@@ -88,10 +90,18 @@ class ReadinessGate:
                 self.update_dashboard_markdown(res, path=target_path)
             return res
 
-        wins = [t for t in trades if float(t.get("net_pnl", 0.0)) > 0]
-        losses = [t for t in trades if float(t.get("net_pnl", 0.0)) <= 0]
+        be_trades = [
+            t for t in trades
+            if str(t.get("outcome", "")).upper() == "BREAKEVEN"
+            or is_breakeven_result(t.get("net_pnl", 0.0), t.get("rr_realized", 0.0))
+        ]
+        be_ids = {id(t) for t in be_trades}
+        directional = [t for t in trades if id(t) not in be_ids]
+        wins = [t for t in directional if float(t.get("net_pnl", 0.0)) > 0]
+        losses = [t for t in directional if float(t.get("net_pnl", 0.0)) <= 0]
 
-        win_rate = round(len(wins) / total_trades, 3)
+        directional_total = len(wins) + len(losses)
+        win_rate = round(len(wins) / directional_total, 3) if directional_total > 0 else 0.0
         gross_profit = sum(float(t.get("net_pnl", 0.0)) for t in wins)
         gross_loss = abs(sum(float(t.get("net_pnl", 0.0)) for t in losses))
         profit_factor = round(gross_profit / gross_loss, 2) if gross_loss > 0 else (99.0 if gross_profit > 0 else 0.0)
@@ -110,8 +120,9 @@ class ReadinessGate:
         from src.risk.quant_engine import QuantEngine
         quant = QuantEngine()
 
-        r_multiples = [float(t["rr_realized"]) for t in trades if t.get("rr_realized") is not None]
-        pnl_series = [float(t.get("net_pnl", 0.0)) for t in trades]
+        # Exclude CLOSED_BE (0.00R) from Monte Carlo loss-streak / expectancy sampling
+        r_multiples = [float(t["rr_realized"]) for t in directional if t.get("rr_realized") is not None]
+        pnl_series = [float(t.get("net_pnl", 0.0)) for t in directional]
         mc_sim = quant.run_monte_carlo_permutation_sim(r_multiples, num_simulations=1000)
         sharpe = quant.calculate_sharpe_ratio(pnl_series)
         sortino = quant.calculate_sortino_ratio(pnl_series)
@@ -120,8 +131,8 @@ class ReadinessGate:
         blockers = []
         if days_elapsed < self.MIN_CALIBRATION_DAYS:
             blockers.append(f"Day {days_elapsed}/{self.MIN_CALIBRATION_DAYS} calibration window")
-        if total_trades < self.MIN_RESOLVED_TRADES:
-            blockers.append(f"{total_trades}/{self.MIN_RESOLVED_TRADES} minimum trades")
+        if directional_total < self.MIN_RESOLVED_TRADES:
+            blockers.append(f"{directional_total}/{self.MIN_RESOLVED_TRADES} minimum trades")
         if profit_factor < self.MIN_PROFIT_FACTOR:
             blockers.append(f"Profit factor {profit_factor:.2f} < {self.MIN_PROFIT_FACTOR:.2f}")
         if max_dd_pct > self.MAX_ALLOWABLE_DRAWDOWN:
@@ -135,9 +146,10 @@ class ReadinessGate:
         res = {
             "day_number": days_elapsed,
             "days_remaining": max(0, self.MIN_CALIBRATION_DAYS - days_elapsed),
-            "total_trades": total_trades,
+            "total_trades": directional_total,
             "wins_count": len(wins),
             "losses_count": len(losses),
+            "breakeven_count": len(be_trades),
             "win_rate": win_rate,
             "profit_factor": profit_factor,
             "max_drawdown_percent": round(max_dd_pct, 2),
@@ -175,7 +187,7 @@ class ReadinessGate:
 | Metric | Current Value | Required Live Gate | Status |
 | :--- | :--- | :--- | :--- |
 | **Calibration Window** | Day **{m['day_number']}** / 30 | 30 full calendar days | {'✅ PASSED' if m['day_number'] >= 30 else '⏳ IN PROGRESS'} |
-| **Resolved Sample** | **{m['total_trades']}** trades (`{m.get('wins_count', 0)}W / {m.get('losses_count', 0)}L`) | $\ge 30$ resolved trades | {'✅ PASSED' if m['total_trades'] >= 30 else '⏳ IN PROGRESS'} |
+| **Resolved Sample** | **{m['total_trades']}** trades (`{m.get('wins_count', 0)}W / {m.get('losses_count', 0)}L / {m.get('breakeven_count', 0)}BE`) | $\ge 30$ W+L trades | {'✅ PASSED' if m['total_trades'] >= 30 else '⏳ IN PROGRESS'} |
 | **Profit Factor** | **{m['profit_factor']:.2f}** | $\ge 1.50$ | {'✅ PASSED' if m['profit_factor'] >= 1.50 else '❌ BELOW THRESHOLD'} |
 | **Max Drawdown** | **{m['max_drawdown_percent']:.1f}%** | $\le 10.0\%$ | {'✅ PASSED' if m['max_drawdown_percent'] <= 10.0 else '❌ EXCEEDS CAP'} |
 | **Rolling Win Rate** | **{m['win_rate']*100:.1f}%** | Baseline $> 50.0\%$ | {'✅ HEALTHY' if m['win_rate'] >= 0.50 else '⚠️ MONITORING'} |

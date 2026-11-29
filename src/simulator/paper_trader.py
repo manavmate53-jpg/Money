@@ -22,6 +22,7 @@ from src.risk.position_sizer import PositionSizer
 from src.risk.contract_guards import (
     check_macro_invalidation_violation,
     resolve_df_data_source,
+    is_breakeven_result,
 )
 from src.browser.screenshot_manager import ScreenshotManager
 from src.technicals.confluence_engine import TradingTip
@@ -532,22 +533,59 @@ class PaperTrader:
                         conn.execute("UPDATE active_trades SET max_favorable_r = ? WHERE trade_id = ?", (mfe_r, t_id))
                         conn.commit()
 
-                # 2. Break-Even ratchet (+1.0R)
-                if status == "OPEN":
-                    if direction == "BULLISH" and c_high >= (fill_price + sl_dist):
+                # Guard intrabar chronological ambiguity on transition candle
+                was_protected = (status == "BREAK_EVEN")
+                open_stop_before_be = False
+                if not was_protected:
+                    open_stop_before_be = (
+                        (direction == "BULLISH" and c_low <= orig_sl)
+                        or (direction == "BEARISH" and c_high >= orig_sl)
+                    )
+
+                # 2. +1.0R Profit-Lock (+0.25R SL) & +1.25R 50% Partial Profit when lot >= 2 * min_lot
+                transitioned_be_this_bar = False
+                if status == "OPEN" and not open_stop_before_be:
+                    if (direction == "BULLISH" and c_high >= (fill_price + sl_dist)) or (
+                        direction == "BEARISH" and c_low <= (fill_price - sl_dist)
+                    ):
                         status = "BREAK_EVEN"
-                        curr_sl = fill_price
-                        with self.db.get_connection() as conn:
-                            conn.execute("UPDATE active_trades SET status = 'BREAK_EVEN', sl_price = ? WHERE trade_id = ?", (curr_sl, t_id))
-                            conn.commit()
-                    elif direction == "BEARISH" and c_low <= (fill_price - sl_dist):
-                        status = "BREAK_EVEN"
-                        curr_sl = fill_price
+                        lock_offset = 0.25 * sl_dist
+                        raw_lock = (fill_price + lock_offset) if direction == "BULLISH" else (fill_price - lock_offset)
+                        curr_sl = round(raw_lock, 4 if abs(fill_price) < 10 else 2)
+                        transitioned_be_this_bar = True
                         with self.db.get_connection() as conn:
                             conn.execute("UPDATE active_trades SET status = 'BREAK_EVEN', sl_price = ? WHERE trade_id = ?", (curr_sl, t_id))
                             conn.commit()
 
-                # 3. Check TP or SL exit
+                # 2b. 50% Partial Profit at +1.25R when lot >= 2 * min_lot
+                if status in ("OPEN", "BREAK_EVEN") and not open_stop_before_be:
+                    hit_125r = (
+                        (direction == "BULLISH" and c_high >= (fill_price + 1.25 * sl_dist))
+                        or (direction == "BEARISH" and c_low <= (fill_price - 1.25 * sl_dist))
+                    )
+                    if hit_125r and self.db.get_kv(f"partial_125r:{t_id}") is None:
+                        spec = self.pip_calc.get_spec(symbol)
+                        min_lot_sym = float(spec.get("min_lot", 0.01))
+                        if float(lot) >= (2.0 * min_lot_sym - 1e-9):
+                            part_lot = self.pip_calc.round_to_step(float(lot) * 0.5, symbol)
+                            rem_lot = self.pip_calc.round_to_step(float(lot) - part_lot, symbol)
+                            if part_lot >= min_lot_sym and rem_lot >= min_lot_sym and (part_lot + rem_lot) <= (float(lot) + 1e-6):
+                                part_exit = (fill_price + 1.25 * sl_dist) if direction == "BULLISH" else (fill_price - 1.25 * sl_dist)
+                                part_pnl = round(self.pip_calc.calculate_pnl(direction, fill_price, part_exit, part_lot, symbol), 4)
+                                orig_lot = float(lot)
+                                lot = rem_lot
+                                self.db.set_kv(f"partial_125r:{t_id}", {
+                                    "partial_lot": part_lot,
+                                    "partial_pnl": part_pnl,
+                                    "partial_exit": part_exit,
+                                    "partial_r": 1.25,
+                                    "orig_lot": orig_lot,
+                                })
+                                with self.db.get_connection() as conn:
+                                    conn.execute("UPDATE active_trades SET lot_size = ? WHERE trade_id = ?", (rem_lot, t_id))
+                                    conn.commit()
+
+                # 3. Check TP or SL exit (on transition candle, don't self-stop newly moved +0.25R against earlier bar low)
                 hit_tp = False
                 hit_sl = False
                 exit_price = 0.0
@@ -556,20 +594,57 @@ class PaperTrader:
                     if c_high >= tp_price:
                         hit_tp = True
                         exit_price = tp_price
-                    elif c_low <= curr_sl:
+                    elif open_stop_before_be:
+                        hit_sl = True
+                        exit_price = orig_sl
+                    elif (not transitioned_be_this_bar) and (c_low <= curr_sl):
                         hit_sl = True
                         exit_price = curr_sl
                 else:
                     if c_low <= tp_price:
                         hit_tp = True
                         exit_price = tp_price
-                    elif c_high >= curr_sl:
+                    elif open_stop_before_be:
+                        hit_sl = True
+                        exit_price = orig_sl
+                    elif (not transitioned_be_this_bar) and (c_high >= curr_sl):
                         hit_sl = True
                         exit_price = curr_sl
 
                 if hit_tp or hit_sl:
-                    dollar_pnl = self.pip_calc.calculate_pnl(direction, fill_price, exit_price, lot, symbol)
-                    r_mult = round((exit_price - fill_price) / sl_dist if direction == "BULLISH" else (fill_price - exit_price) / sl_dist, 2)
+                    runner_pnl = self.pip_calc.calculate_pnl(direction, fill_price, exit_price, lot, symbol)
+                    partial_saved = self.db.get_kv(f"partial_125r:{t_id}")
+                    if isinstance(partial_saved, dict):
+                        orig_lot = float(partial_saved.get("orig_lot", lot))
+                        part_lot = float(partial_saved.get("partial_lot", 0.0))
+                        part_pnl = float(partial_saved.get("partial_pnl", 0.0))
+                        dollar_pnl = round(runner_pnl + part_pnl, 4)
+                        runner_r = (exit_price - fill_price) / sl_dist if direction == "BULLISH" else (fill_price - exit_price) / sl_dist
+                        w_part = (part_lot / orig_lot) if orig_lot > 0 else 0.0
+                        r_mult = round((w_part * 1.25) + ((1.0 - w_part) * runner_r), 2)
+                        lot_logged = orig_lot
+                    else:
+                        dollar_pnl = runner_pnl
+                        r_mult = round((exit_price - fill_price) / sl_dist if direction == "BULLISH" else (fill_price - exit_price) / sl_dist, 2)
+                        lot_logged = lot
+
+                    is_be = is_breakeven_result(dollar_pnl, r_mult)
+                    if is_be:
+                        outcome_tag = "CLOSED_BE"
+                        paper_status = "CLOSED_BE"
+                        w5_reason = "Exit triggered at Break-Even Stop (0.00R)"
+                        what_imp = "Break-even capital preservation exit; no loss-penalty mutation triggered"
+                    elif dollar_pnl > 0:
+                        outcome_tag = "WIN"
+                        paper_status = "CLOSED_WIN"
+                        w5_reason = "Exit triggered by Take Profit" if hit_tp else f"Exit triggered by Profit-Lock SL ({r_mult:+.2f}R)"
+                        what_imp = "Profit captured cleanly via +1.0R/+0.25R trailing protection" if hit_sl else "Bayesian expectation updated; active filters refined"
+                    else:
+                        outcome_tag = "LOSS"
+                        paper_status = "CLOSED_LOSS"
+                        w5_reason = "Exit triggered by Stop Loss"
+                        what_imp = "Bayesian expectation updated; active filters refined"
+
                     exit_dt = datetime.fromtimestamp(c_ts, tz=timezone.utc) if has_aligned_epochs else now_utc
                     now_iso = exit_dt.isoformat()
 
@@ -611,7 +686,7 @@ class PaperTrader:
                         "exit_price": exit_price,
                         "tp_price": tp_price,
                         "sl_price": curr_sl,
-                        "lot_size": lot,
+                        "lot_size": lot_logged,
                         "rr_planned": round(abs(tp_price - fill_price) / sl_dist, 2),
                         "rr_realized": r_mult,
                         "total_fund": total_fund,
@@ -621,11 +696,11 @@ class PaperTrader:
                         "vault_locked_after": vault_after,
                         "trade_reason_summary": trade.get("trade_reason_summary") or f"{symbol} {direction} exit at {exit_price:.2f}",
                         "w1_who": trade.get("w1_who", "Confluence Engine"),
-                        "w2_what": f"{symbol} {direction} {lot} lots",
+                        "w2_what": f"{symbol} {direction} {lot_logged} lots",
                         "w3_when": f"Open: {trade['opened_at']} | Close: {now_iso} | Hold: {hold_hours}h",
                         "w4_where": trade.get("w4_where", "H4/H1 Zone"),
-                        "w5_why": f"Exit triggered by {'Take Profit' if hit_tp else 'Stop Loss'}",
-                        "what_improved": "Bayesian expectation updated; active filters refined",
+                        "w5_why": w5_reason,
+                        "what_improved": what_imp,
                         "before_screenshots": json.loads(trade.get("before_screenshots_json") or "{}"),
                         "after_screenshots": after_screens,
                         "opened_at": trade["opened_at"],
@@ -636,7 +711,7 @@ class PaperTrader:
                     target_table = self.db.record_closed_trade(closed_dict)
                     self.db.sync_paper_trade_closure(
                         symbol=symbol,
-                        outcome_status="CLOSED_WIN" if dollar_pnl > 0 else "CLOSED_LOSS",
+                        outcome_status=paper_status,
                         exit_price=exit_price,
                         net_pnl=dollar_pnl,
                         realized_r=r_mult,
@@ -647,7 +722,7 @@ class PaperTrader:
                     resolved_trades.append({
                         "trade_id": t_id,
                         "symbol": symbol,
-                        "outcome": "WIN" if hit_tp else "LOSS",
+                        "outcome": outcome_tag,
                         "target_table": target_table,
                         "realized_pnl": dollar_pnl,
                         "realized_r": r_mult,

@@ -17,6 +17,8 @@ import os
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Any
 
+from src.risk.contract_guards import is_breakeven_result
+
 
 class DatabaseManager:
     def __init__(
@@ -113,9 +115,45 @@ class DatabaseManager:
             );
             """)
 
-            # Dedicated Table 2: LOSING TRADES (net_pnl <= 0)
+            # Dedicated Table 2: LOSING TRADES (real losses beyond BE threshold)
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS losing_trades (
+                trade_id TEXT PRIMARY KEY,
+                epoch_id INTEGER NOT NULL,
+                symbol TEXT NOT NULL,
+                direction TEXT NOT NULL,
+                timeframes_used TEXT NOT NULL,
+                strategy_framework TEXT NOT NULL,
+                entry_price REAL NOT NULL,
+                exit_price REAL NOT NULL,
+                tp_price REAL NOT NULL,
+                sl_price REAL NOT NULL,
+                lot_size REAL NOT NULL,
+                rr_planned REAL NOT NULL,
+                rr_realized REAL NOT NULL,
+                total_fund REAL NOT NULL,
+                used_fund REAL NOT NULL,
+                net_pnl REAL NOT NULL,
+                after_trade_fund REAL NOT NULL,
+                vault_locked_after REAL NOT NULL,
+                trade_reason_summary TEXT NOT NULL,
+                w1_who TEXT NOT NULL,
+                w2_what TEXT NOT NULL,
+                w3_when TEXT NOT NULL,
+                w4_where TEXT NOT NULL,
+                w5_why TEXT NOT NULL,
+                what_improved TEXT NOT NULL,
+                before_screenshots_json TEXT NOT NULL,
+                after_screenshots_json TEXT NOT NULL,
+                opened_at TEXT NOT NULL,
+                closed_at TEXT NOT NULL,
+                hold_duration_hours REAL NOT NULL
+            );
+            """)
+
+            # Dedicated Table 3: BREAK-EVEN TRADES (CLOSED_BE: abs(R) <= 0.05 or abs(PnL) <= $0.02)
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS breakeven_trades (
                 trade_id TEXT PRIMARY KEY,
                 epoch_id INTEGER NOT NULL,
                 symbol TEXT NOT NULL,
@@ -273,6 +311,23 @@ class DatabaseManager:
                 if col not in existing:
                     cursor.execute(f"ALTER TABLE {tbl} ADD COLUMN {col} {col_def}")
 
+            # One-time / idempotent migration separating legacy 0.00R / <=$0.02 BE rows from losing_trades -> breakeven_trades
+            cursor.execute("""
+            INSERT OR REPLACE INTO breakeven_trades
+            SELECT * FROM losing_trades
+            WHERE ABS(COALESCE(rr_realized, 0.0)) <= 0.05 OR ABS(COALESCE(net_pnl, 0.0)) <= 0.02
+            """)
+            cursor.execute("""
+            DELETE FROM losing_trades
+            WHERE ABS(COALESCE(rr_realized, 0.0)) <= 0.05 OR ABS(COALESCE(net_pnl, 0.0)) <= 0.02
+            """)
+            cursor.execute("""
+            UPDATE paper_trades
+            SET status = 'CLOSED_BE'
+            WHERE status = 'CLOSED_LOSS'
+              AND (ABS(COALESCE(realized_r, 0.0)) <= 0.05 OR ABS(COALESCE(realized_pnl, 0.0)) <= 0.02)
+            """)
+
             conn.commit()
 
     def set_kv(self, key: str, value: Any):
@@ -330,11 +385,20 @@ class DatabaseManager:
 
     def record_closed_trade(self, closed_dict: Dict[str, Any]) -> str:
         """
-        Routes closed trade to profitable_trades if net_pnl > 0 else losing_trades.
-        Removes the trade from active_trades.
+        Routes closed trade strictly by outcome bucket:
+        - breakeven_trades when abs(rr_realized) <= 0.05 or abs(net_pnl) <= $0.02
+        - profitable_trades when net_pnl > 0
+        - losing_trades otherwise.
+        Removes the trade from active_trades and updates Markdown ledgers.
         """
         net_pnl = float(closed_dict.get("net_pnl", 0.0))
-        target_table = "profitable_trades" if net_pnl > 0 else "losing_trades"
+        rr_realized = float(closed_dict.get("rr_realized", 0.0) or 0.0)
+        if is_breakeven_result(net_pnl, rr_realized):
+            target_table = "breakeven_trades"
+        elif net_pnl > 0:
+            target_table = "profitable_trades"
+        else:
+            target_table = "losing_trades"
         t_id = str(closed_dict["trade_id"])
 
         with self.get_connection() as conn:
@@ -388,6 +452,16 @@ class DatabaseManager:
             cursor = conn.cursor()
             cursor.execute("SELECT * FROM losing_trades ORDER BY closed_at DESC")
             return [dict(r) for r in cursor.fetchall()]
+
+    def get_breakeven_trades(self) -> List[Dict[str, Any]]:
+        """Returns break-even exits stored cleanly outside losing_trades."""
+        with self.get_connection() as conn:
+            cursor = conn.cursor()
+            try:
+                cursor.execute("SELECT * FROM breakeven_trades ORDER BY closed_at DESC")
+                return [dict(r) for r in cursor.fetchall()]
+            except sqlite3.OperationalError:
+                return []
 
     def get_last_loss_for_symbol(self, symbol: str) -> Optional[Dict[str, Any]]:
         """Returns the most recent losing trade on `symbol` for anti-revenge cooldown checks."""
@@ -471,25 +545,47 @@ class DatabaseManager:
 
     def get_resolved_trades(self, epoch_id: Optional[int] = None) -> List[Dict[str, Any]]:
         """
-        Unified query returning resolved trades across profitable_trades and losing_trades
-        via UNION ALL ordered chronologically by closed_at ASC.
+        Unified query returning resolved trades across profitable_trades, losing_trades,
+        and breakeven_trades ordered chronologically by closed_at ASC.
         """
         with self.get_connection() as conn:
             cursor = conn.cursor()
-            if epoch_id is not None:
-                cursor.execute("""
-                SELECT *, 'WIN' AS outcome FROM profitable_trades WHERE epoch_id = ?
-                UNION ALL
-                SELECT *, 'LOSS' AS outcome FROM losing_trades WHERE epoch_id = ?
-                ORDER BY closed_at ASC
-                """, (epoch_id, epoch_id))
+            cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='breakeven_trades'")
+            has_be_tbl = cursor.fetchone() is not None
+            if has_be_tbl:
+                if epoch_id is not None:
+                    cursor.execute("""
+                    SELECT *, 'WIN' AS outcome FROM profitable_trades WHERE epoch_id = ?
+                    UNION ALL
+                    SELECT *, 'LOSS' AS outcome FROM losing_trades WHERE epoch_id = ?
+                    UNION ALL
+                    SELECT *, 'BREAKEVEN' AS outcome FROM breakeven_trades WHERE epoch_id = ?
+                    ORDER BY closed_at ASC
+                    """, (epoch_id, epoch_id, epoch_id))
+                else:
+                    cursor.execute("""
+                    SELECT *, 'WIN' AS outcome FROM profitable_trades
+                    UNION ALL
+                    SELECT *, 'LOSS' AS outcome FROM losing_trades
+                    UNION ALL
+                    SELECT *, 'BREAKEVEN' AS outcome FROM breakeven_trades
+                    ORDER BY closed_at ASC
+                    """)
             else:
-                cursor.execute("""
-                SELECT *, 'WIN' AS outcome FROM profitable_trades
-                UNION ALL
-                SELECT *, 'LOSS' AS outcome FROM losing_trades
-                ORDER BY closed_at ASC
-                """)
+                if epoch_id is not None:
+                    cursor.execute("""
+                    SELECT *, 'WIN' AS outcome FROM profitable_trades WHERE epoch_id = ?
+                    UNION ALL
+                    SELECT *, 'LOSS' AS outcome FROM losing_trades WHERE epoch_id = ?
+                    ORDER BY closed_at ASC
+                    """, (epoch_id, epoch_id))
+                else:
+                    cursor.execute("""
+                    SELECT *, 'WIN' AS outcome FROM profitable_trades
+                    UNION ALL
+                    SELECT *, 'LOSS' AS outcome FROM losing_trades
+                    ORDER BY closed_at ASC
+                    """)
             return [dict(r) for r in cursor.fetchall()]
 
     def add_pattern_analog(self, analog: Dict[str, Any]) -> int:
@@ -721,7 +817,8 @@ class DatabaseManager:
         now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
         wins = self.get_profitable_trades()
         losses = self.get_losing_trades()
-        all_trades = sorted(wins + losses, key=lambda x: x["closed_at"], reverse=True)
+        bes = self.get_breakeven_trades()
+        all_trades = sorted(wins + losses + bes, key=lambda x: x["closed_at"], reverse=True)
 
         lines = [
             "# 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)",
@@ -730,8 +827,15 @@ class DatabaseManager:
 
         for t in all_trades:
             t_id = t["trade_id"]
-            outcome = "WIN 🟢" if t["net_pnl"] > 0 else "LOSS 🔴"
-            pnl_str = f"+${t['net_pnl']:.2f}" if t["net_pnl"] > 0 else f"-${abs(t['net_pnl']):.2f}"
+            if is_breakeven_result(t.get("net_pnl", 0.0), t.get("rr_realized", 0.0)):
+                outcome = "BREAKEVEN ⚪"
+                pnl_str = f"${float(t['net_pnl']):+.2f}"
+            elif t["net_pnl"] > 0:
+                outcome = "WIN 🟢"
+                pnl_str = f"+${t['net_pnl']:.2f}"
+            else:
+                outcome = "LOSS 🔴"
+                pnl_str = f"-${abs(t['net_pnl']):.2f}"
 
             lines.append(f"## Trade `{t_id}`: **{t['symbol']}** — {t['direction']} ({outcome} {pnl_str} / {t['rr_realized']:+.2f}R)")
             lines.append(f"- **Strategy**: `{t['strategy_framework']}` | **Hold**: `{t['hold_duration_hours']:.1f} hrs`")

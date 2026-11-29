@@ -15,6 +15,7 @@ from src.risk.contract_guards import (
     SOFT_PARAM_BOUNDS,
     IMMUTABLE_CONTRACT_FIELDS,
     validate_and_clamp_tuning_payload,
+    is_breakeven_result,
 )
 
 
@@ -54,10 +55,41 @@ class PostMortemManager:
         """
         t_id = str(trade_result.get("trade_id", ""))
         symbol = trade_result.get("symbol", "UNKNOWN")
-        outcome = trade_result.get("outcome", "LOSS")
+        outcome = str(trade_result.get("outcome", "LOSS")).upper()
         pnl = float(trade_result.get("realized_pnl", 0.0) or 0.0)
         r_mult = float(trade_result.get("realized_r", 0.0) or 0.0)
         strat = trade_result.get("strategy", trade_result.get("strategy_framework", "SMC_ICT"))
+
+        # CLOSED_BE / break-even exits MUST NEVER trigger loss-penalty filter tightening or weight cuts
+        if outcome in ("CLOSED_BE", "BREAKEVEN") or is_breakeven_result(pnl, r_mult):
+            be_note = "Break-even capital preservation exit (CLOSED_BE); loss post-mortem & filter tightening bypassed."
+            with self.db.get_connection() as conn:
+                conn.execute(
+                    "UPDATE breakeven_trades SET what_improved = ? WHERE trade_id = ?",
+                    (be_note, t_id),
+                )
+                conn.commit()
+            with self.db.get_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute("""
+                SELECT rr_realized FROM profitable_trades WHERE ABS(COALESCE(rr_realized, 0.0)) > 0.05
+                UNION ALL
+                SELECT rr_realized FROM losing_trades WHERE ABS(COALESCE(rr_realized, 0.0)) > 0.05
+                """)
+                all_r = [float(r["rr_realized"]) for r in cursor.fetchall() if r["rr_realized"] is not None]
+            mc_res = self.quant.run_monte_carlo_permutation_sim(all_r, num_simulations=1000)
+            self.db.export_all_ledgers(reports_dir=self.reports_dir)
+            return {
+                "symbol": symbol,
+                "outcome": "CLOSED_BE",
+                "structural_diagnosis": "Break-even protection triggered after +1.0R displacement.",
+                "risk_criticism": "Capital preserved cleanly without realized loss.",
+                "actionable_rule_mutation": be_note,
+                "hard_filter_mutated": False,
+                "loss_post_mortem_skipped": True,
+                "weight_adjustment": {},
+                "monte_carlo_res": mc_res,
+            }
 
         before_h1 = before_screenshots.get("H1") if before_screenshots else None
         after_h1 = after_screenshots.get("H1") if after_screenshots else None
@@ -102,18 +134,24 @@ class PostMortemManager:
             """, (what_improved, f"{diagnosis} | {criticism}", t_id))
             conn.commit()
 
-        # 4. Speed 2: Evaluate Batch Hard-Filter Mutation (mutates hard rules only at n >= 5 trades)
-        hard_mutated = self._update_active_filters(symbol=symbol, trade_id=t_id, outcome=outcome, review=council_review)
+        # 4. Speed 2: Evaluate Batch Hard-Filter Mutation (loss penalty ONLY when net_pnl_r < -0.10)
+        hard_mutated = self._update_active_filters(
+            symbol=symbol,
+            trade_id=t_id,
+            outcome=outcome,
+            review={**council_review, "realized_r": r_mult},
+        )
         council_review["hard_filter_mutated"] = hard_mutated
 
-        # 5. Speed 1: Gentle immediate Bayesian Strategy Weight Nudge (±0.02)
-        self._mutate_weights(
-            symbol=symbol,
-            strategy=strat,
-            outcome=outcome,
-            r_multiple=r_mult,
-            suggested_deltas=council_review.get("weight_adjustment")
-        )
+        # 5. Speed 1: Gentle immediate Bayesian Strategy Weight Nudge (±0.02; exclude mild > -0.10R exits)
+        if outcome == "WIN" or r_mult < -0.10:
+            self._mutate_weights(
+                symbol=symbol,
+                strategy=strat,
+                outcome=outcome,
+                r_multiple=r_mult,
+                suggested_deltas=council_review.get("weight_adjustment")
+            )
         council_review["weight_nudge_cap"] = 0.02
 
         # 5b. Continuously append closed trade vector into k-NN Pattern Memory (if tracked)
@@ -127,11 +165,15 @@ class PostMortemManager:
                     outcome_r=r_mult,
                 )
 
-        # 6. Re-run 1,000-Path Monte Carlo Permutation Check
+        # 6. Re-run 1,000-Path Monte Carlo Permutation Check (excluding CLOSED_BE 0.00R exits)
         all_r: List[float] = []
         with self.db.get_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute("SELECT rr_realized FROM profitable_trades UNION ALL SELECT rr_realized FROM losing_trades")
+            cursor.execute("""
+            SELECT rr_realized FROM profitable_trades WHERE ABS(COALESCE(rr_realized, 0.0)) > 0.05
+            UNION ALL
+            SELECT rr_realized FROM losing_trades WHERE ABS(COALESCE(rr_realized, 0.0)) > 0.05
+            """)
             rows = cursor.fetchall()
             all_r = [float(r["rr_realized"]) for r in rows if r["rr_realized"] is not None]
 
@@ -252,7 +294,8 @@ class PostMortemManager:
                 target_symbol_override=False,
             )
 
-        if outcome in ("LOSS", "TIME_DECAY_EXIT"):
+        realized_r = float(review.get("realized_r", -1.0 if outcome in ("LOSS", "TIME_DECAY_EXIT") else 0.0))
+        if outcome in ("LOSS", "TIME_DECAY_EXIT") and realized_r < -0.10:
             sym_state["losses_in_batch"] = int(sym_state.get("losses_in_batch", 0)) + 1
             pending_recs = sym_state.setdefault("pending_recommendations", [])
             pending_recs.append({

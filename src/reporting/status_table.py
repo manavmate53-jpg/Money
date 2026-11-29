@@ -17,6 +17,7 @@ from typing import Any, Dict, List, Optional
 from src.database.db_manager import DatabaseManager
 from src.risk.bankroll_manager import BankrollManager
 from src.council.readiness_gate import ReadinessGate
+from src.risk.contract_guards import is_breakeven_result
 
 
 class StatusTableReporter:
@@ -122,14 +123,21 @@ class StatusTableReporter:
         vault_bal = float(b_stat.get("vault_balance", 0.0))
 
         resolved = self.db.get_resolved_trades(epoch_id=int(b_stat["epoch_number"]))
-        r_vals = [float(t["rr_realized"]) for t in resolved if t.get("rr_realized") is not None]
-        avg_r = sum(r_vals) / len(r_vals) if r_vals else 0.0
+        directional_r_vals = [
+            float(t["rr_realized"]) for t in resolved
+            if t.get("rr_realized") is not None
+            and str(t.get("outcome", "")).upper() != "BREAKEVEN"
+            and not is_breakeven_result(t.get("net_pnl", 0.0), t.get("rr_realized", 0.0))
+        ]
+        avg_r = sum(directional_r_vals) / len(directional_r_vals) if directional_r_vals else 0.0
 
         day_num = r_stat.get("day_number", 1)
         gate_label = "LIVE_READY" if r_stat.get("is_live_ready") else "TRAINING_CALIBRATION"
         wins_n = int(r_stat.get("wins_count", 0))
         losses_n = int(r_stat.get("losses_count", 0))
+        be_n = int(r_stat.get("breakeven_count", 0))
         total_n = int(r_stat.get("total_trades", 0))
+        all_closed_n = total_n + be_n
         wr_pct = float(r_stat.get("win_rate", 0.0)) * 100.0
         pf_val = float(r_stat.get("profit_factor", 0.0))
         dd_pct = float(r_stat.get("max_drawdown_percent", 0.0))
@@ -142,9 +150,9 @@ class StatusTableReporter:
             ["Active Trading Bankroll", f"${active_bankroll:.2f} ({pct_vs_100:+.2f}% vs $100)", f">= ${equity_floor:.2f} Floor", "🛑 BREAKER" if active_bankroll <= equity_floor else "✅ HEALTHY"],
             ["Locked Profit Vault", f"${vault_bal:.2f}", "50% sweep per +20% gain", "🏦 LOCKED"],
             ["Drawdown & $60 Floor Buffer", f"{dd_pct:.1f}% DD | ${floor_buffer:.2f} buffer", "<= 10.0% DD | $60.00 Floor", "🛑 BREAKER" if floor_buffer <= 0 else ("✅ PASSED" if dd_pct <= 10.0 else "⚠️ ELEVATED")],
-            ["Resolved Trades (W / L)", f"{total_n} ({wins_n}W / {losses_n}L | {wr_pct:.1f}%)", ">= 30 Trades / > 50% WR", "✅ PASSED" if total_n >= 30 and wr_pct > 50 else "⏳ ACCUMULATING"],
+            ["Resolved Trades (W / L / BE)", f"{all_closed_n} ({wins_n}W / {losses_n}L / {be_n}BE | {wr_pct:.1f}%)", ">= 30 W+L / > 50% WR", "✅ PASSED" if total_n >= 30 and wr_pct > 50 else "⏳ ACCUMULATING"],
             ["Profit Factor & Expectancy", f"PF {pf_val:.2f} | Avg {avg_r:+.2f}R", ">= 1.50 PF | > +0.15R", "✅ PASSED" if pf_val >= 1.50 else "❌ BELOW TARGET"],
-            ["Monte Carlo Pass Prob", f"{mc_prob:.1f}% | P95 DD {mc_dd:.1f}R", ">= 65.0% | <= 10.0R", "✅ PASSED" if mc_prob >= 65.0 else ("⏳ UNRATED" if total_n == 0 else "⚠️ AT RISK")],
+            ["Monte Carlo Pass Prob", f"{mc_prob:.1f}% | P95 DD {mc_dd:.1f}R", ">= 65.0% | <= 10.0R", "✅ PASSED" if mc_prob >= 65.0 else ("⏳ UNRATED" if total_n == 0 and be_n == 0 else "⚠️ AT RISK")],
             ["k-NN Pattern Memory", f"{analogs_cnt:,} analogs", ">= 20 nearest (WR >= 42%)", "✅ ACTIVE" if analogs_cnt >= 20 else "⚠️ UNSEEDED"],
         ]
         return self._fmt_table(
@@ -269,6 +277,7 @@ class StatusTableReporter:
     def _build_table_3_closed_ledgers(self) -> str:
         wins = self.db.get_profitable_trades()
         losses = self.db.get_losing_trades()
+        bes = self.db.get_breakeven_trades()
         rows: List[List[Any]] = []
 
         if not wins:
@@ -305,6 +314,23 @@ class StatusTableReporter:
                 f"${float(l.get('after_trade_fund', 0.0)):.2f}",
                 f"{float(l.get('hold_duration_hours', 0.0)):.1f}h",
                 self._clean_cell(l.get("what_improved", "-"), max_len=75),
+            ])
+
+        for be in bes:
+            pnl = float(be.get("net_pnl", 0.0))
+            rows.append([
+                be.get("trade_id", "-"),
+                "BREAKEVEN",
+                be.get("symbol", "-"),
+                be.get("direction", "-"),
+                be.get("strategy_framework", "-"),
+                be.get("lot_size", "-"),
+                f"${float(be.get('total_fund', 0.0)):.2f}",
+                f"${float(be.get('used_fund', 0.0)):.2f}",
+                f"${pnl:+.2f} / {float(be.get('rr_realized', 0.0)):+.2f}R",
+                f"${float(be.get('after_trade_fund', 0.0)):.2f}",
+                f"{float(be.get('hold_duration_hours', 0.0)):.1f}h",
+                self._clean_cell(be.get("what_improved", "Break-even exit (+1.0R capital preserved)"), max_len=75),
             ])
 
         return self._fmt_table(

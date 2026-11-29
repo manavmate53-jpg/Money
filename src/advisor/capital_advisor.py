@@ -442,7 +442,7 @@ class CapitalAdvisor:
 ## 📊 1. 30-DAY CALIBRATION & VAULT SCOREBOARD
 - **Readiness State**: `{r['status']}`
 - **Simulation Epoch**: `#{r['simulation_epochs']}`
-- **Resolved Sample**: `{r['total_trades']}` trades (`{r.get('wins_count', 0)}W / {r.get('losses_count', 0)}L`)
+- **Resolved Sample**: `{r['total_trades']}` W+L trades (`{r.get('wins_count', 0)}W / {r.get('losses_count', 0)}L / {r.get('breakeven_count', 0)}BE`)
 - **Rolling Win Rate**: **{r['win_rate']*100:.1f}%**
 - **Profit Factor**: **{r['profit_factor']:.2f}** (Target: $\ge 1.50$)
 - **Max Drawdown**: **{r['max_drawdown_percent']:.1f}%** (Target: $\le 10.0\%$)
@@ -470,7 +470,7 @@ class CapitalAdvisor:
 | **Stop Loss (SL)** | **`{data['stop_loss']}`** | {data['sl_points']} points distance |
 | **Take Profit 1 (TP1)** | **`{data['take_profit_1']}`** | Planned R:R: **{data['risk_reward_ratio']}** |
 | **Take Profit 2 (TP2)** | **`{data['take_profit_2']}`** | Major liquidity pool |
-| **Cover-Risk-to-Zero** | **`{data['break_even_trigger']}`** | Ratchet SL to Break-Even at $+1.0R$ |
+| **Cover-Risk-to-Zero** | **`{data['break_even_trigger']}`** | Ratchet SL to `+0.25R` Profit-Lock at $+1.0R$ |
 | **Estimated Hold Time** | **{data['hold_time_estimate']}** | Based on $\text{{ATR}}_{{14}}$ velocity |
 
 ---

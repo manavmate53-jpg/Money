@@ -12,6 +12,19 @@ from typing import Any, Dict, List, Optional, Tuple
 
 CANONICAL_DATA_SOURCES = ("live_ws", "sqlite_cache", "synthetic")
 
+
+def is_breakeven_result(net_pnl: Any = 0.0, rr_realized: Any = 0.0) -> bool:
+    """
+    Canonical break-even closure predicate: any closed trade settling within
+    <= 0.05R magnitude OR <= $0.02 USD magnitude is classified as CLOSED_BE.
+    """
+    try:
+        r_val = abs(float(rr_realized or 0.0))
+        pnl_val = abs(float(net_pnl or 0.0))
+        return (r_val <= 0.05) or (pnl_val <= 0.02)
+    except (TypeError, ValueError):
+        return False
+
 # Soft strategy parameters permitted for autonomous Gemini Council tuning
 SOFT_PARAM_BOUNDS: Dict[str, Tuple[float, float]] = {
     "min_sweep_confirmation_candles": (2, 4),   # integer

@@ -1,7 +1,7 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 07:02:38 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 11:06:49 UTC*
 
-## Trade `TRD-20261129050216-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.00 / +0.00R)
+## Trade `TRD-20261129050216-JD10`: **JD100** — BEARISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.7 hrs`
 - **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on JD100. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
 - **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.`
@@ -14,7 +14,7 @@
 
 ---
 
-## Trade `TRD-20261129050240-1HZ7`: **1HZ75V** — BEARISH (LOSS 🔴 -$0.00 / +0.00R)
+## Trade `TRD-20261129050240-1HZ7`: **1HZ75V** — BEARISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.7 hrs`
 - **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on 1HZ75V. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
 - **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V.`
@@ -40,7 +40,7 @@
 
 ---
 
-## Trade `TRD-20261128210344-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.00 / +0.00R)
+## Trade `TRD-20261128210344-JD10`: **JD100** — BEARISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.4 hrs`
 - **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on JD100. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
 - **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.`
@@ -53,7 +53,7 @@
 
 ---
 
-## Trade `TRD-20261128170222-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.00 / +0.00R)
+## Trade `TRD-20261128170222-JD75`: **JD75** — BEARISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `2.2 hrs`
 - **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on JD75. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
 - **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75.`
@@ -66,7 +66,7 @@
 
 ---
 
-## Trade `TRD-20261128150236-1HZ7`: **1HZ75V** — BEARISH (LOSS 🔴 -$0.00 / +0.00R)
+## Trade `TRD-20261128150236-1HZ7`: **1HZ75V** — BEARISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.7 hrs`
 - **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on 1HZ75V. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
 - **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V.`
@@ -79,7 +79,7 @@
 
 ---
 
-## Trade `TRD-20261128130230-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.00 / +0.00R)
+## Trade `TRD-20261128130230-JD10`: **JD100** — BEARISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `1.2 hrs`
 - **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on JD100. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
 - **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.`
