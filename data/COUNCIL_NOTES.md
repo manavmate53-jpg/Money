@@ -147,3 +147,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V.
 
 ---
+
+### [2026-11-29 12:56:40 UTC] CRASH1000 — LOSS ($-1.56 / -1.00R) · `heuristic_fallback`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Structural invalidation: Price wicked into unmitigated pool before reversing on CRASH1000.
+- **Risk Critic**: Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.
+- **Council Strategist Rule Mutation**: Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on CRASH1000.
+
+---

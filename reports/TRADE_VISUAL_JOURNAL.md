@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 11:14:09 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-29 12:56:40 UTC*
+
+## Trade `TRD-20261129121744-CRAS`: **CRASH1000** — BEARISH (LOSS 🔴 -$1.56 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.5 hrs`
+- **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on CRASH1000. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
+- **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on CRASH1000.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261129121744-CRAS/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261129121744-CRAS/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261129121744-CRAS/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261129121744-CRAS/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261129121744-CRAS/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261129121744-CRAS/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261129100413-1HZ7`: **1HZ75V** — BULLISH (BREAKEVEN ⚪ $+0.00 / +0.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
