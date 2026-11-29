@@ -1,6 +1,6 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every hour by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-11-29 07:04:08 UTC***
+*Last Refresh: **2026-11-29 08:03:26 UTC***
 
 ---
 
@@ -50,5 +50,6 @@
 
 
 ### Why Other Indices Were Disqualified on $100 Capital
-- **R_100**: DISQUALIFIED_ON_$100: Minimum lot 0.5 on R_100 with 4.81 pt SL risks $2.41 (2.4%), exceeding $2.00 hard cap.
+- **1HZ25V**: DISQUALIFIED_ON_$100: Minimum lot 0.005 on 1HZ25V with 5047.24 pt SL risks $25.24 (25.2%), exceeding $2.00 hard cap.
+- **JD10**: DISQUALIFIED_ON_$100: Minimum lot 0.01 on JD10 with 153.38 pt SL (x1.50 Jump gap buffer=230.07 pt) risks $2.30 (2.3%), exceeding $2.00 hard cap.
 
