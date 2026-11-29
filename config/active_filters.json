@@ -58,9 +58,16 @@
       "last_mutated_at": null
     },
     "JD75": {
-      "trades_since_mutation": 1,
-      "losses_in_batch": 1,
+      "trades_since_mutation": 2,
+      "losses_in_batch": 2,
       "pending_recommendations": [
+        {
+          "recommended_min_sweep_candles": 2,
+          "recommended_min_rr": 2.0,
+          "recommended_pullback_atr_width": 0.35,
+          "recommended_knn_min_win_rate": 0.42,
+          "flaw": "PRE_INDUCEMENT_TRAP"
+        },
         {
           "recommended_min_sweep_candles": 2,
           "recommended_min_rr": 2.0,
@@ -87,6 +94,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-29T15:51:45.913415+00:00",
+      "trade_id": "TRD-20261129154648-JD75",
+      "symbol": "JD75",
+      "outcome": "LOSS",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 2,
+      "edge_class": "PRE_IDM_UNCONFIRMED",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75."
+    },
     {
       "timestamp": "2026-11-29T14:11:58.315628+00:00",
       "trade_id": "TRD-20261129140228-JD10",
@@ -214,7 +233,7 @@
     }
   ],
   "council_mutation_audit": [],
-  "updated_at": "2026-11-29T14:11:58.315628+00:00",
+  "updated_at": "2026-11-29T15:51:45.913415+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
