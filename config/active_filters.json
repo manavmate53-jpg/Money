@@ -34,7 +34,7 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 1,
+      "trades_since_mutation": 2,
       "losses_in_batch": 1,
       "pending_recommendations": [
         {
@@ -94,6 +94,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-29T17:36:29.086387+00:00",
+      "trade_id": "TRD-20261129164725-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 2,
+      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
+      "flaw_detected": "NONE",
+      "rule": "Reinforce SMC_ICT weighting on 1HZ75V during current regime."
+    },
     {
       "timestamp": "2026-11-29T15:51:45.913415+00:00",
       "trade_id": "TRD-20261129154648-JD75",
@@ -233,7 +245,7 @@
     }
   ],
   "council_mutation_audit": [],
-  "updated_at": "2026-11-29T15:51:45.913415+00:00",
+  "updated_at": "2026-11-29T17:36:29.086387+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
