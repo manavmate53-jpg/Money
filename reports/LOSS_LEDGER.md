@@ -1,9 +1,10 @@
 # 🔴 LOSS LEDGER (POST-MORTEM & LOSS AUDIT REPOSITORY)
-*Auto-generated from `losing_trades` SQLite table | Refreshed: 2026-11-29 18:11:59 UTC*
-**Total Realized Loss**: `-$5.19` across `5` losing setups
+*Auto-generated from `losing_trades` SQLite table | Refreshed: 2026-11-29 22:37:02 UTC*
+**Total Realized Loss**: `-$5.86` across `6` losing setups
 
 | Trade ID | Symbol | Dir | Lot | Entry ➔ Exit | Realized R | Net Loss | Pre-Fund | Post-Fund | 5W Root Cause | What Improved? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TRD-20261129223202-JD75` | **JD75** | BULLISH | 0.02 | 3892.26 ➔ 3858.67 | **-1.00R** | **-$0.67** | $96.30 | $95.63 | *Structural invalidation: Price wicked into unmitigated pool before reversing on JD75. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75.** |
 | `TRD-20261129154648-JD75` | **JD75** | BEARISH | 0.01 | 3801.52 ➔ 3865.74 | **-1.00R** | **-$0.64** | $95.97 | $95.33 | *Structural invalidation: Price wicked into unmitigated pool before reversing on JD75. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75.** |
 | `TRD-20261129121220-JD75` | **JD75** | BEARISH | 0.017 | 3768.43 ➔ 3815.42 | **-1.00R** | **-$0.80** | $97.82 | $97.02 | *Structural invalidation: Price wicked into unmitigated pool before reversing on JD75. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75.** |
 | `TRD-20261129121744-CRAS` | **CRASH1000** | BEARISH | 0.2 | 5588.18 ➔ 5596.00 | **-1.00R** | **-$1.56** | $97.82 | $96.25 | *Structural invalidation: Price wicked into unmitigated pool before reversing on CRASH1000. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on CRASH1000.** |
