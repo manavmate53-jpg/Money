@@ -1,13 +1,13 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every hour by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-11-29 06:03:20 UTC***
+*Last Refresh: **2026-11-29 07:04:08 UTC***
 
 ---
 
 ## 📊 1. 30-DAY CALIBRATION & VAULT SCOREBOARD
 - **Readiness State**: `TRAINING_CALIBRATION (Day 8/30)`
 - **Simulation Epoch**: `#1`
-- **Resolved Sample**: `7` trades (`0W / 7L`)
+- **Resolved Sample**: `8` trades (`0W / 8L`)
 - **Rolling Win Rate**: **0.0%**
 - **Profit Factor**: **0.00** (Target: $\ge 1.50$)
 - **Max Drawdown**: **2.2%** (Target: $\le 10.0\%$)
@@ -46,11 +46,9 @@
 ---
 
 ## ⚠️ 5. GEMINI COUNCIL WARNING / EDGE NOTE
-> *[JD100] Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.*
+> *[1HZ75V] Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V.*
 
 
 ### Why Other Indices Were Disqualified on $100 Capital
-- **1HZ100V**: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ100V with 22.82 pt SL risks $4.56 (4.6%), exceeding $2.00 hard cap.
-- **JD25**: DISQUALIFIED_ON_$100: Minimum lot 0.01 on JD25 with 390.65 pt SL (x1.50 Jump gap buffer=585.97 pt) risks $5.86 (5.9%), exceeding $2.00 hard cap.
-- **R_75**: DISQUALIFIED_ON_$100: Minimum lot 0.01 on R_75 with 429.29 pt SL risks $4.29 (4.3%), exceeding $2.00 hard cap.
+- **R_100**: DISQUALIFIED_ON_$100: Minimum lot 0.5 on R_100 with 4.81 pt SL risks $2.41 (2.4%), exceeding $2.00 hard cap.
 
