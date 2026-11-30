@@ -12,6 +12,9 @@
   "blocked_regimes_by_symbol": {
     "1HZ75V": [
       "RANDOM_WALK_CHOP"
+    ],
+    "JD100": [
+      "RANDOM_WALK_CHOP"
     ]
   },
   "symbol_overrides": {
@@ -21,7 +24,8 @@
     },
     "JD100": {
       "min_sweep_confirmation_candles": 2,
-      "min_rr_ratio": 2.0
+      "min_rr_ratio": 2.0,
+      "entry_zone_m15_atr_width": 0.35
     },
     "JD75": {
       "min_sweep_confirmation_candles": 2,
@@ -46,16 +50,10 @@
       "last_mutated_at": null
     },
     "JD100": {
-      "trades_since_mutation": 4,
-      "losses_in_batch": 1,
-      "pending_recommendations": [
-        {
-          "recommended_min_sweep_candles": 2,
-          "recommended_min_rr": 2.0,
-          "flaw": "PRE_INDUCEMENT_TRAP"
-        }
-      ],
-      "last_mutated_at": null
+      "trades_since_mutation": 0,
+      "losses_in_batch": 0,
+      "pending_recommendations": [],
+      "last_mutated_at": "2026-11-30T02:46:51.486664+00:00"
     },
     "JD75": {
       "trades_since_mutation": 3,
@@ -101,6 +99,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-30T02:46:51.486664+00:00",
+      "trade_id": "TRD-20261130014652-JD10",
+      "symbol": "JD100",
+      "outcome": "LOSS",
+      "speed": "SPEED_2_HARD_FILTER_MUTATION",
+      "hard_filter_mutated": true,
+      "cluster_trade_count": 5,
+      "edge_class": "PRE_IDM_UNCONFIRMED",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100."
+    },
     {
       "timestamp": "2026-11-30T01:41:57.967035+00:00",
       "trade_id": "TRD-20261130010217-JD10",
@@ -268,22 +278,59 @@
       "edge_class": "PRE_IDM_UNCONFIRMED",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75."
-    },
-    {
-      "timestamp": "2026-11-28T16:02:41.241911+00:00",
-      "trade_id": "TRD-20261128130230-JD10",
-      "symbol": "JD100",
-      "outcome": "LOSS",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 1,
-      "edge_class": "PRE_IDM_UNCONFIRMED",
-      "flaw_detected": "PRE_INDUCEMENT_TRAP",
-      "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100."
     }
   ],
-  "council_mutation_audit": [],
-  "updated_at": "2026-11-30T01:41:57.967035+00:00",
+  "council_mutation_audit": [
+    {
+      "timestamp": "2026-11-30T02:46:51.486716+00:00",
+      "trade_id": "TRD-20261130014652-JD10",
+      "symbol": "JD100",
+      "scope": "global",
+      "parameter": "knn_min_win_rate",
+      "before": 0.42,
+      "requested": 0.42,
+      "after": 0.42,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-11-30T02:46:51.486696+00:00",
+      "trade_id": "TRD-20261130014652-JD10",
+      "symbol": "JD100",
+      "scope": "symbol_overrides.JD100",
+      "parameter": "entry_zone_m15_atr_width",
+      "before": 0.35,
+      "requested": 0.35,
+      "after": 0.35,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-11-30T02:46:51.486696+00:00",
+      "trade_id": "TRD-20261130014652-JD10",
+      "symbol": "JD100",
+      "scope": "symbol_overrides.JD100",
+      "parameter": "min_rr_ratio",
+      "before": 2.0,
+      "requested": 2.0,
+      "after": 2.0,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-11-30T02:46:51.486696+00:00",
+      "trade_id": "TRD-20261130014652-JD10",
+      "symbol": "JD100",
+      "scope": "symbol_overrides.JD100",
+      "parameter": "min_sweep_confirmation_candles",
+      "before": 2,
+      "requested": 2,
+      "after": 2,
+      "clamped": false,
+      "status": "APPLIED"
+    }
+  ],
+  "updated_at": "2026-11-30T02:46:51.486664+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

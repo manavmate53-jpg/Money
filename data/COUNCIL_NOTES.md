@@ -219,3 +219,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Reinforce SMC_ICT weighting on JD100 during current regime.
 
 ---
+
+### [2026-11-30 02:46:51 UTC] JD100 — LOSS ($-0.88 / -1.00R) · `heuristic_fallback`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Structural invalidation: Price wicked into unmitigated pool before reversing on JD100.
+- **Risk Critic**: Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.
+- **Council Strategist Rule Mutation**: Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.
+
+---
