@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-30 19:11:36 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-30 19:22:01 UTC*
+
+## Trade `TRD-20261130191918-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.17 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *Structural invalidation: Price wicked into unmitigated pool before reversing on JD10. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.*
+- **Algorithm Delta**: `Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD10.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261130191918-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261130191918-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261130191918-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261130191918-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261130191918-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261130191918-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261130190320-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.26 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
