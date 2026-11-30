@@ -1,6 +1,6 @@
 # 📈 30-DAY CALIBRATION SCOREBOARD & VAULT TRACKER
 *Auto-updated daily by the Investment Council Committee (`daily_council_committee.yml`)*  
-*Last Refresh: **2026-11-30 01:31:30 UTC***
+*Last Refresh: **2026-11-30 04:21:06 UTC***
 
 ---
 
@@ -8,27 +8,27 @@
 | Metric | Current Value | Required Live Gate | Status |
 | :--- | :--- | :--- | :--- |
 | **Calibration Window** | Day **9** / 30 | 30 full calendar days | ⏳ IN PROGRESS |
-| **Resolved Sample** | **10** trades (`4W / 6L / 7BE`) | $\ge 30$ W+L trades | ⏳ IN PROGRESS |
-| **Profit Factor** | **0.32** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
+| **Resolved Sample** | **12** trades (`5W / 7L / 7BE`) | $\ge 30$ W+L trades | ⏳ IN PROGRESS |
+| **Profit Factor** | **0.37** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
 | **Max Drawdown** | **4.7%** | $\le 10.0\%$ | ✅ PASSED |
-| **Rolling Win Rate** | **40.0%** | Baseline $> 50.0\%$ | ⚠️ MONITORING |
+| **Rolling Win Rate** | **41.7%** | Baseline $> 50.0\%$ | ⚠️ MONITORING |
 | **Monte Carlo Pass Prob** | **0.0%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
-| **Monte Carlo P95 Worst DD** | **11.5R** | $\le 10.0R$ | ⚠️ ELEVATED |
-| **Sharpe / Sortino Ratio** | **-9.49 / -7.35** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
+| **Monte Carlo P95 Worst DD** | **12.0R** | $\le 10.0R$ | ⚠️ ELEVATED |
+| **Sharpe / Sortino Ratio** | **-8.41 / -6.64** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
 | **Net Real Return** | **$+0.00** | Payouts minus Resets | 🟢 PROFITABLE |
 
 ### Remaining Graduation Gate Blockers:
 - ⏳ Day 9/30 calibration window
-- ⏳ 10/30 minimum trades
-- ⏳ Profit factor 0.32 < 1.50
+- ⏳ 12/30 minimum trades
+- ⏳ Profit factor 0.37 < 1.50
 - ⏳ Monte Carlo Target Pass Rate 0.0% < 65.0%
 
 ---
 
 ## 🏦 2. CAPITAL & PROFIT-LOCK VAULT SCOREBOARD
-- **Active Trading Bankroll**: **`$96.03`**
+- **Active Trading Bankroll**: **`$95.78`**
 - **Locked Profit Vault ("Profit Brought Home")**: **`$0.00`**
-- **Total Combined Capital**: **`$96.03`**
+- **Total Combined Capital**: **`$95.78`**
 - **Current Simulation Epoch**: `#1` (Auto-reset on $\le \$60.00$ equity / $\$40$ Max-Drawdown Shield)
 
 ---
