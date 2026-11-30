@@ -34,7 +34,7 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 2,
+      "trades_since_mutation": 3,
       "losses_in_batch": 1,
       "pending_recommendations": [
         {
@@ -101,6 +101,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-30T00:36:46.065038+00:00",
+      "trade_id": "TRD-20261129224751-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 3,
+      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
+      "flaw_detected": "NONE",
+      "rule": "Reinforce SMC_ICT weighting on 1HZ75V during current regime."
+    },
     {
       "timestamp": "2026-11-29T22:37:02.420965+00:00",
       "trade_id": "TRD-20261129223202-JD75",
@@ -268,15 +280,10 @@
       "edge_class": "PRE_IDM_UNCONFIRMED",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V."
-    },
-    {
-      "trade_id": "TRD-20261122160735-1HZ7",
-      "symbol": "1HZ75V",
-      "rule": "Require minimum 2-candle confirmation after liquidity sweep, enforce IDM sweep prior to POI entry, and apply 2h anti-revenge cooldown after any loss."
     }
   ],
   "council_mutation_audit": [],
-  "updated_at": "2026-11-29T22:37:02.420965+00:00",
+  "updated_at": "2026-11-30T00:36:46.065038+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
