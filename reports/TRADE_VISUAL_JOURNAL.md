@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-30 01:31:30 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-11-30 01:41:57 UTC*
+
+## Trade `TRD-20261130010217-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.63 / +0.74R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.5 hrs`
+- **5W Summary**: *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.*
+- **Algorithm Delta**: `Reinforce SMC_ICT weighting on JD100 during current regime.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261130010217-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261130010217-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261130010217-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261130010217-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261130010217-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261130010217-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261129224751-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.40 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

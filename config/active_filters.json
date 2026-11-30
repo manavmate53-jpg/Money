@@ -46,7 +46,7 @@
       "last_mutated_at": null
     },
     "JD100": {
-      "trades_since_mutation": 3,
+      "trades_since_mutation": 4,
       "losses_in_batch": 1,
       "pending_recommendations": [
         {
@@ -101,6 +101,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-11-30T01:41:57.967035+00:00",
+      "trade_id": "TRD-20261130010217-JD10",
+      "symbol": "JD100",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 4,
+      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
+      "flaw_detected": "NONE",
+      "rule": "Reinforce SMC_ICT weighting on JD100 during current regime."
+    },
     {
       "timestamp": "2026-11-30T00:36:46.065038+00:00",
       "trade_id": "TRD-20261129224751-1HZ7",
@@ -268,22 +280,10 @@
       "edge_class": "PRE_IDM_UNCONFIRMED",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100."
-    },
-    {
-      "timestamp": "2026-11-28T16:02:19.977317+00:00",
-      "trade_id": "TRD-20261128150236-1HZ7",
-      "symbol": "1HZ75V",
-      "outcome": "LOSS",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 1,
-      "edge_class": "PRE_IDM_UNCONFIRMED",
-      "flaw_detected": "PRE_INDUCEMENT_TRAP",
-      "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V."
     }
   ],
   "council_mutation_audit": [],
-  "updated_at": "2026-11-30T00:36:46.065038+00:00",
+  "updated_at": "2026-11-30T01:41:57.967035+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
