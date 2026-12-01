@@ -1,6 +1,6 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every 5m by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-12-01 12:47:43 UTC***
+*Last Refresh: **2026-12-01 12:52:39 UTC***
 
 ---
 
@@ -61,12 +61,12 @@
 - **1HZ50V**: H1_M15_UNALIGNED: Liquidity: P4HH swept at 238118.71 (4-candle hold); POI: H4 BULLISH_FVG [234640.33-235456.61] (NO_IDM_NEEDED); POI: M15 BEARISH_IFVG [235923.48-236081.49] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 235209.83; Macro Gate: Rejected counter-macro BEARISH setup (H4 bias is BULLISH)
 - **1HZ10V**: H1_M15_UNALIGNED: Liquidity Watch: SSL wicked at 9717.80; awaiting 2-candle hold; POI: H1 BULLISH_IFVG [9718.25-9722.13] (NO_IDM_NEEDED); POI: H4 BEARISH_IFVG [9722.62-9738.86] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 9722.62; Pure PA: Support-to-Resistance polarity flip @ 9737.88; Candlestick Trigger: BULLISH_PIN_BAR; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
 - **1HZ75V**: H1_M15_UNALIGNED: Liquidity: P4HL swept at 2978.20 (3-candle hold); POI: H4 BEARISH_FVG [3043.54-3056.68] (NO_IDM_NEEDED); Macro Gate: Rejected counter-macro BULLISH setup (H4 bias is BEARISH)
-- **1HZ100V**: RISK_CAP_EXCEEDED: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ100V with 41.51 pt SL risks $8.30 (8.3%), exceeding $2.00 hard cap.
+- **1HZ100V**: RISK_CAP_EXCEEDED: DISQUALIFIED_ON_$100: Minimum lot 0.2 on 1HZ100V with 43.11 pt SL risks $8.62 (8.6%), exceeding $2.00 hard cap.
 - **JD10**: H1_M15_UNALIGNED: Liquidity: P4HH swept at 89422.82 (4-candle hold); POI: H4 BULLISH_IFVG [89192.77-89331.57] (NO_IDM_NEEDED); POI: H4 BEARISH_OB [89331.57-89639.30] (IDM_SWEPT_CONFIRMED); Pure PA: Resistance-to-Support polarity flip @ 89245.29; Macro Gate: Rejected counter-macro BEARISH setup (H4 bias is BULLISH)
-- **JD25**: H1_M15_UNALIGNED: POI: H4 BULLISH_OB [119923.31-120856.15] (CLEAR_DIRECT_POI); POI: H4 BEARISH_OB [119564.36-122852.72] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 120396.85; Pure PA: Support-to-Resistance polarity flip @ 121091.20
+- **JD25**: H1_M15_UNALIGNED: POI: H4 BULLISH_OB [119923.31-120856.15] (CLEAR_DIRECT_POI); POI: H4 BEARISH_OB [119564.36-122852.72] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 120396.85; Pure PA: Support-to-Resistance polarity flip @ 121091.20; Candlestick Trigger: BEARISH_PIN_BAR; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
 - **JD50**: RISK_CAP_EXCEEDED: DISQUALIFIED_ON_$100: Minimum lot 0.01 on JD50 with 649.83 pt SL (x1.50 Jump gap buffer=974.75 pt) risks $9.75 (9.7%), exceeding $2.00 hard cap.
-- **R_75**: H1_M15_UNALIGNED: Liquidity: P4HH swept at 42830.25 (4-candle hold); Inducement Warning: Unswept IDM at 42416.1606 resting in front of Bullish POI; Pure PA: Resistance-to-Support polarity flip @ 42569.06; Pure PA: Support-to-Resistance polarity flip @ 42517.65; k-NN Analog Gate on R_75: blocked setup (k=20 win_rate=25.0% < 42% or avg_r=-0.12R <= +0.15R)
-- **R_100**: RISK_CAP_EXCEEDED: DISQUALIFIED_ON_$100: Minimum lot 0.5 on R_100 with 4.99 pt SL risks $2.50 (2.5%), exceeding $2.00 hard cap.
-- **BOOM1000**: H1_M15_UNALIGNED: M15 MSS: Bearish body close shift below 15765.69; POI: H1 BULLISH_OB [15578.31-15624.51] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_IFVG [15660.82-15668.19] (NO_IDM_NEEDED); Price Action: Strict Bearish One-Time Framing (LL+LH+LC); Pure PA: Resistance-to-Support polarity flip @ 15645.93; Pure PA: Support-to-Resistance polarity flip @ 15680.92; Macro Gate: Rejected counter-macro BEARISH setup (H4 bias is BULLISH)
+- **R_75**: H1_M15_UNALIGNED: Liquidity: P4HH swept at 42830.25 (4-candle hold); POI: M15 BULLISH_IFVG [42194.20-42206.11] (CLEAR_DIRECT_POI); Pure PA: Support-to-Resistance polarity flip @ 42236.94; k-NN Analog Gate on R_75: blocked setup (k=20 win_rate=25.0% < 42% or avg_r=-0.12R <= +0.15R)
+- **R_100**: RISK_CAP_EXCEEDED: DISQUALIFIED_ON_$100: Minimum lot 0.5 on R_100 with 5.02 pt SL risks $2.51 (2.5%), exceeding $2.00 hard cap.
+- **BOOM1000**: H1_M15_UNALIGNED: M15 MSS: Bearish body close shift below 15765.69; POI: H1 BULLISH_OB [15578.31-15624.51] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_IFVG [15660.82-15668.19] (NO_IDM_NEEDED); Price Action: Strict Bearish One-Time Framing (LL+LH+LC); Pure PA: Support-to-Resistance polarity flip @ 15680.92; Macro Gate: Rejected counter-macro BEARISH setup (H4 bias is BULLISH)
 - **CRASH1000**: H1_M15_UNALIGNED: Structure: Bearish LL/LH structure progression; POI: H1 BULLISH_IFVG [5577.47-5594.85] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_IFVG [5612.07-5644.89] (NO_IDM_NEEDED); Pure PA: Support-to-Resistance polarity flip @ 5609.08; k-NN Analog Gate on CRASH1000: blocked setup (k=20 win_rate=15.0% < 42% or avg_r=-0.47R <= +0.15R)
 
