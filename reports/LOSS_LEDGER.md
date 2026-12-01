@@ -1,9 +1,10 @@
 # 🔴 LOSS LEDGER (POST-MORTEM & LOSS AUDIT REPOSITORY)
-*Auto-generated from `losing_trades` SQLite table | Refreshed: 2026-12-01 00:26:42 UTC*
-**Total Realized Loss**: `-$9.45` across `10` losing setups
+*Auto-generated from `losing_trades` SQLite table | Refreshed: 2026-12-01 00:36:31 UTC*
+**Total Realized Loss**: `-$10.60` across `11` losing setups
 
 | Trade ID | Symbol | Dir | Lot | Entry ➔ Exit | Realized R | Net Loss | Pre-Fund | Post-Fund | 5W Root Cause | What Improved? |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TRD-20261201003212-1HZ7` | **1HZ75V** | BEARISH | 0.05 | 3111.86 ➔ 3135.04 | **-1.00R** | **-$1.16** | $93.75 | $92.59 | *Structural invalidation: Price wicked into unmitigated pool before reversing on 1HZ75V. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on 1HZ75V.** |
 | `TRD-20261130191918-JD10` | **JD10** | BEARISH | 0.01 | 88727.39 ➔ 88844.50 | **-1.00R** | **-$1.17** | $94.64 | $93.47 | *Structural invalidation: Price wicked into unmitigated pool before reversing on JD10. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD10.** |
 | `TRD-20261130161648-JD75` | **JD75** | BULLISH | 0.01 | 3791.13 ➔ 3733.57 | **-1.00R** | **-$0.58** | $94.96 | $94.38 | *Structural invalidation: Price wicked into unmitigated pool before reversing on JD75. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75.** |
 | `TRD-20261130014652-JD10` | **JD100** | BEARISH | 1.61 | 36.02 ➔ 36.56 | **-1.00R** | **-$0.88** | $96.66 | $95.78 | *Structural invalidation: Price wicked into unmitigated pool before reversing on JD100. | Risk alert: Entry occurred too early without waiting for IDM sweep & 2-candle confirmation.* | **Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD100.** |
