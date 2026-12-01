@@ -267,3 +267,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD10.
 
 ---
+
+### [2026-12-01 00:26:42 UTC] 1HZ75V — WIN ($+0.28 / +0.25R) · `heuristic_fallback`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity.
+- **Risk Critic**: Risk respected: Stop loss remained protected outside ATR noise corridor.
+- **Council Strategist Rule Mutation**: Reinforce SMC_ICT weighting on 1HZ75V during current regime.
+
+---
