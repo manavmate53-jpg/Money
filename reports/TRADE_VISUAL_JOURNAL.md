@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-02 01:31:30 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-02 03:52:45 UTC*
+
+## Trade `TRD-20261202034716-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.31 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The 1HZ75V bearish trade executed via SMC_ICT successfully captured a short-term pullback following an internal liquidity sweep on M15. However, higher timeframes (H4/H1) indicated a strong corrective bounce off multi-week lows, resulting in early exit via trailing protection. | The trade managed risk effectively with a small fund utilization of 1.57 out of 93.13 total capital and 0.05 lot size. Realized R:R was muted at 0.25R due to a tight profit-lock mechanism triggered prematurely during a minor retracement.*
+- **Algorithm Delta**: `Refine the M15 trailing stop activation threshold to allow price more room to breathe before locking in profits, preventing premature exits on high-volatility synthetic instruments.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261202034716-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261202034716-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261202034716-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261202034716-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261202034716-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261202034716-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261202000240-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.14 / +0.24R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

@@ -315,3 +315,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Reinforce SMC_ICT weighting on JD100 during current regime.
 
 ---
+
+### [2026-12-02 03:52:45 UTC] 1HZ75V — WIN ($+0.31 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The 1HZ75V bearish trade executed via SMC_ICT successfully captured a short-term pullback following an internal liquidity sweep on M15. However, higher timeframes (H4/H1) indicated a strong corrective bounce off multi-week lows, resulting in early exit via trailing protection.
+- **Risk Critic**: The trade managed risk effectively with a small fund utilization of 1.57 out of 93.13 total capital and 0.05 lot size. Realized R:R was muted at 0.25R due to a tight profit-lock mechanism triggered prematurely during a minor retracement.
+- **Council Strategist Rule Mutation**: Refine the M15 trailing stop activation threshold to allow price more room to breathe before locking in profits, preventing premature exits on high-volatility synthetic instruments.
+
+---

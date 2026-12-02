@@ -1,9 +1,10 @@
 # 🟢 PROFIT LEDGER (WINNING TRADES REPOSITORY)
-*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-12-02 01:31:30 UTC*
-**Total Realized Profit**: `+$3.73` across `12` winning setups
+*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-12-02 03:52:45 UTC*
+**Total Realized Profit**: `+$4.04` across `13` winning setups
 
 | Trade ID | Symbol | Dir | Lot | Entry ➔ Exit | Realized R | Net Profit | Pre-Fund | Post-Fund | Vault After | 5W Thesis |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TRD-20261202034716-1HZ7` | **1HZ75V** | BEARISH | 0.05 | 3131.02 ➔ 3124.80 | **+0.25R** | **+$0.31** | $93.13 | $93.44 | $0.00 | *The 1HZ75V bearish trade executed via SMC_ICT successfully captured a short-term pullback following an internal liquidity sweep on M15. However, higher timeframes (H4/H1) indicated a strong corrective bounce off multi-week lows, resulting in early exit via trailing protection. | The trade managed risk effectively with a small fund utilization of 1.57 out of 93.13 total capital and 0.05 lot size. Realized R:R was muted at 0.25R due to a tight profit-lock mechanism triggered prematurely during a minor retracement.* |
 | `TRD-20261202000240-JD10` | **JD100** | BEARISH | 1.323 | 30.32 ➔ 30.22 | **+0.24R** | **+$0.14** | $92.99 | $93.13 | $0.00 | *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.* |
 | `TRD-20261201141655-JD75` | **JD75** | BULLISH | 0.01 | 3766.35 ➔ 3777.47 | **+0.25R** | **+$0.11** | $92.88 | $92.99 | $0.00 | *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.* |
 | `TRD-20261201140242-JD75` | **JD75** | BULLISH | 0.02 | 3735.84 ➔ 3743.77 | **+0.25R** | **+$0.16** | $92.72 | $92.88 | $0.00 | *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.* |
