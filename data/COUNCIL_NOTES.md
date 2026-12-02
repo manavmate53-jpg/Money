@@ -323,3 +323,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the M15 trailing stop activation threshold to allow price more room to breathe before locking in profits, preventing premature exits on high-volatility synthetic instruments.
 
 ---
+
+### [2026-12-02 05:36:47 UTC] JD100 — WIN ($+0.16 / +0.24R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: HTF alignment shows a strong bearish trend across H4 and H1. Price swept internal liquidity and pulled back into an unmitigated M15 order block before delivering downside expansion.
+- **Risk Critic**: Lot size of 1.96 on a $93.44 account risked 1.57% for a tiny 0.24R capture. Although profitable, stop-loss ratcheting was too aggressive, cutting the trade short prematurely.
+- **Council Strategist Rule Mutation**: Enforce minimum hold time before break-even activation on Jump Indices to prevent premature stopouts on minor retracements.
+
+---

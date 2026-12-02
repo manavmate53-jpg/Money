@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-02 03:52:45 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-02 05:36:47 UTC*
+
+## Trade `TRD-20261202053228-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.16 / +0.24R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *HTF alignment shows a strong bearish trend across H4 and H1. Price swept internal liquidity and pulled back into an unmitigated M15 order block before delivering downside expansion. | Lot size of 1.96 on a $93.44 account risked 1.57% for a tiny 0.24R capture. Although profitable, stop-loss ratcheting was too aggressive, cutting the trade short prematurely.*
+- **Algorithm Delta**: `Enforce minimum hold time before break-even activation on Jump Indices to prevent premature stopouts on minor retracements.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261202053228-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261202053228-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261202053228-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261202053228-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261202053228-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261202053228-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261202034716-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.31 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

@@ -53,7 +53,7 @@
       "last_mutated_at": "2026-12-01T00:36:31.025975+00:00"
     },
     "JD100": {
-      "trades_since_mutation": 2,
+      "trades_since_mutation": 3,
       "losses_in_batch": 1,
       "pending_recommendations": [
         {
@@ -102,6 +102,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-02T05:36:47.039204+00:00",
+      "trade_id": "TRD-20261202053228-JD10",
+      "symbol": "JD100",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 3,
+      "edge_class": "EQH_SWEEP_IDM_OB",
+      "flaw_detected": "NONE",
+      "rule": "Enforce minimum hold time before break-even activation on Jump Indices to prevent premature stopouts on minor retracements."
+    },
     {
       "timestamp": "2026-12-02T03:52:45.559855+00:00",
       "trade_id": "TRD-20261202034716-1HZ7",
@@ -269,18 +281,6 @@
       "edge_class": "PRIMEFX_SWEEP_POI_WIN",
       "flaw_detected": "NONE",
       "rule": "Reinforce SMC_ICT weighting on JD100 during current regime."
-    },
-    {
-      "timestamp": "2026-11-30T00:36:46.065038+00:00",
-      "trade_id": "TRD-20261129224751-1HZ7",
-      "symbol": "1HZ75V",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 3,
-      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
-      "flaw_detected": "NONE",
-      "rule": "Reinforce SMC_ICT weighting on 1HZ75V during current regime."
     }
   ],
   "council_mutation_audit": [
@@ -429,7 +429,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-02T03:52:45.559855+00:00",
+  "updated_at": "2026-12-02T05:36:47.039204+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
