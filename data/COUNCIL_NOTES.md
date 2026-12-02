@@ -331,3 +331,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce minimum hold time before break-even activation on Jump Indices to prevent premature stopouts on minor retracements.
 
 ---
+
+### [2026-12-02 19:52:20 UTC] JD100 — WIN ($+0.48 / +0.74R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Bearish continuation setup on JD100 executed via an M15 limit pullback into an unmitigated H4 order block after sweeping internal liquidity.
+- **Risk Critic**: Stop-loss was aggressively ratcheted by trailing protection (+1.0R/+0.25R rules), resulting in early exit at 0.74R despite a positive outcome, clipping potential expansion.
+- **Council Strategist Rule Mutation**: Refine trailing protection activation threshold to allow higher R expansion on strong HTF trend days before locking profit.
+
+---

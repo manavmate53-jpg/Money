@@ -1,9 +1,10 @@
 # 🟢 PROFIT LEDGER (WINNING TRADES REPOSITORY)
-*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-12-02 18:20:20 UTC*
-**Total Realized Profit**: `+$4.20` across `14` winning setups
+*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-12-02 19:52:20 UTC*
+**Total Realized Profit**: `+$4.68` across `15` winning setups
 
 | Trade ID | Symbol | Dir | Lot | Entry ➔ Exit | Realized R | Net Profit | Pre-Fund | Post-Fund | Vault After | 5W Thesis |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `TRD-20261202194702-JD10` | **JD100** | BEARISH | 1.968 | 29.64 ➔ 29.56 | **+0.74R** | **+$0.48** | $93.60 | $94.08 | $0.00 | *Bearish continuation setup on JD100 executed via an M15 limit pullback into an unmitigated H4 order block after sweeping internal liquidity. | Stop-loss was aggressively ratcheted by trailing protection (+1.0R/+0.25R rules), resulting in early exit at 0.74R despite a positive outcome, clipping potential expansion.* |
 | `TRD-20261202053228-JD10` | **JD100** | BEARISH | 1.96 | 29.14 ➔ 29.06 | **+0.24R** | **+$0.16** | $93.44 | $93.60 | $0.00 | *HTF alignment shows a strong bearish trend across H4 and H1. Price swept internal liquidity and pulled back into an unmitigated M15 order block before delivering downside expansion. | Lot size of 1.96 on a $93.44 account risked 1.57% for a tiny 0.24R capture. Although profitable, stop-loss ratcheting was too aggressive, cutting the trade short prematurely.* |
 | `TRD-20261202034716-1HZ7` | **1HZ75V** | BEARISH | 0.05 | 3131.02 ➔ 3124.80 | **+0.25R** | **+$0.31** | $93.13 | $93.44 | $0.00 | *The 1HZ75V bearish trade executed via SMC_ICT successfully captured a short-term pullback following an internal liquidity sweep on M15. However, higher timeframes (H4/H1) indicated a strong corrective bounce off multi-week lows, resulting in early exit via trailing protection. | The trade managed risk effectively with a small fund utilization of 1.57 out of 93.13 total capital and 0.05 lot size. Realized R:R was muted at 0.25R due to a tight profit-lock mechanism triggered prematurely during a minor retracement.* |
 | `TRD-20261202000240-JD10` | **JD100** | BEARISH | 1.323 | 30.32 ➔ 30.22 | **+0.24R** | **+$0.14** | $92.99 | $93.13 | $0.00 | *Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity. | Risk respected: Stop loss remained protected outside ATR noise corridor.* |

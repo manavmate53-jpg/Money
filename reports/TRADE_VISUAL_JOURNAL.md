@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-02 18:20:20 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-02 19:52:20 UTC*
+
+## Trade `TRD-20261202194702-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.48 / +0.74R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *Bearish continuation setup on JD100 executed via an M15 limit pullback into an unmitigated H4 order block after sweeping internal liquidity. | Stop-loss was aggressively ratcheted by trailing protection (+1.0R/+0.25R rules), resulting in early exit at 0.74R despite a positive outcome, clipping potential expansion.*
+- **Algorithm Delta**: `Refine trailing protection activation threshold to allow higher R expansion on strong HTF trend days before locking profit.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261202194702-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261202194702-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261202194702-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261202194702-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261202194702-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261202194702-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261202053228-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.16 / +0.24R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
