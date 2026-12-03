@@ -347,3 +347,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Maintain disciplined pullback limit entries into HTF order blocks, but widen trailing profit-lock activation thresholds slightly to capture a minimum of 1.0R before breakeven ratcheting engages.
 
 ---
+
+### [2026-12-03 10:56:41 UTC] JD100 — WIN ($+1.40 / +2.14R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD100 bearish limit pullback setup executed precisely off an unmitigated M15 order block following an inducement sweep of internal range liquidity. H4 and H1 trend alignment confirmed institutional downside delivery toward equal lows (SSL).
+- **Risk Critic**: Lot size of 1.792 on a $94.37 account fund is dangerously high for synthetic index jump volatility, despite a tight 0.09 R stop loss. Capital preservation mandates lower leverage ratios to survive unexpected gap spikes.
+- **Council Strategist Rule Mutation**: Enforce a hard max lot sizing cap of 0.50 per $100 fund across all Jump Indices to insulate against anomalous volatility spikes.
+
+---

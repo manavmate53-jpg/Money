@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-03 10:06:52 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-03 10:56:41 UTC*
 
 ## Trade `TRD-20261203100317-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.29 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
@@ -11,6 +11,19 @@
 | **H4** | ![H4 Before](data/trade_charts/TRD-20261203100317-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261203100317-1HZ7/AFTER_H4.png) |
 | **H1** | ![H1 Before](data/trade_charts/TRD-20261203100317-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261203100317-1HZ7/AFTER_H1.png) |
 | **M15** | ![M15 Before](data/trade_charts/TRD-20261203100317-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261203100317-1HZ7/AFTER_M15.png) |
+
+---
+
+## Trade `TRD-20261203104650-JD10`: **JD100** — BEARISH (WIN 🟢 +$1.40 / +2.14R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD100 bearish limit pullback setup executed precisely off an unmitigated M15 order block following an inducement sweep of internal range liquidity. H4 and H1 trend alignment confirmed institutional downside delivery toward equal lows (SSL). | Lot size of 1.792 on a $94.37 account fund is dangerously high for synthetic index jump volatility, despite a tight 0.09 R stop loss. Capital preservation mandates lower leverage ratios to survive unexpected gap spikes.*
+- **Algorithm Delta**: `Enforce a hard max lot sizing cap of 0.50 per $100 fund across all Jump Indices to insulate against anomalous volatility spikes.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261203104650-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261203104650-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261203104650-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261203104650-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261203104650-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261203104650-JD10/AFTER_M15.png) |
 
 ---
 
