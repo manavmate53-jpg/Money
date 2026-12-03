@@ -53,7 +53,7 @@
       "last_mutated_at": "2026-12-01T00:36:31.025975+00:00"
     },
     "JD100": {
-      "trades_since_mutation": 0,
+      "trades_since_mutation": 1,
       "losses_in_batch": 0,
       "pending_recommendations": [],
       "last_mutated_at": "2026-12-03T10:56:41.846641+00:00"
@@ -94,6 +94,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-03T12:52:02.815727+00:00",
+      "trade_id": "TRD-20261203124703-JD10",
+      "symbol": "JD100",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 1,
+      "edge_class": "EQH_SWEEP_IDM_OB",
+      "flaw_detected": "COUNTER_H4_BIAS",
+      "rule": "Enforce strict H4/H1 trend alignment filters before taking bullish limit pullbacks on Jump Indices to avoid premature counter-trend scaling."
+    },
     {
       "timestamp": "2026-12-03T10:56:41.846641+00:00",
       "trade_id": "TRD-20261203104650-JD10",
@@ -261,18 +273,6 @@
       "edge_class": "PRE_IDM_UNCONFIRMED",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD75."
-    },
-    {
-      "timestamp": "2026-11-30T13:22:01.642169+00:00",
-      "trade_id": "TRD-20261130131810-JD75",
-      "symbol": "JD75",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 4,
-      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
-      "flaw_detected": "NONE",
-      "rule": "Reinforce SMC_ICT weighting on JD75 during current regime."
     }
   ],
   "council_mutation_audit": [
@@ -469,7 +469,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-03T10:56:41.846641+00:00",
+  "updated_at": "2026-12-03T12:52:02.815727+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

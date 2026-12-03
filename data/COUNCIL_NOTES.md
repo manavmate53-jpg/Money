@@ -355,3 +355,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce a hard max lot sizing cap of 0.50 per $100 fund across all Jump Indices to insulate against anomalous volatility spikes.
 
 ---
+
+### [2026-12-03 12:52:02 UTC] JD100 — WIN ($+0.53 / +0.74R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD100 trade successfully captured a minor bullish expansion on the M15 timeframe following an SSL sweep and short-term liquidity grab. However, HTF bias remains aggressively bearish on H4 and H1, making this a counter-trend scalp that lacked sustained structural continuation.
+- **Risk Critic**: Lot size of 1.032 relative to a $95.77 account fund represents an aggressive position for synthetic indices volatility, but the profit-lock stop loss successfully managed downside exposure, securing +0.74R before major reversal.
+- **Council Strategist Rule Mutation**: Enforce strict H4/H1 trend alignment filters before taking bullish limit pullbacks on Jump Indices to avoid premature counter-trend scaling.
+
+---

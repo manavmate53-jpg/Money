@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-03 10:56:41 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-03 12:52:02 UTC*
+
+## Trade `TRD-20261203124703-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.53 / +0.74R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD100 trade successfully captured a minor bullish expansion on the M15 timeframe following an SSL sweep and short-term liquidity grab. However, HTF bias remains aggressively bearish on H4 and H1, making this a counter-trend scalp that lacked sustained structural continuation. | Lot size of 1.032 relative to a $95.77 account fund represents an aggressive position for synthetic indices volatility, but the profit-lock stop loss successfully managed downside exposure, securing +0.74R before major reversal.*
+- **Algorithm Delta**: `Enforce strict H4/H1 trend alignment filters before taking bullish limit pullbacks on Jump Indices to avoid premature counter-trend scaling.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261203124703-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261203124703-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261203124703-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261203124703-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261203124703-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261203124703-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261203100317-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.29 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
