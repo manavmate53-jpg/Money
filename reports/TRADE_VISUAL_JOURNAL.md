@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-03 01:31:25 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-03 10:06:52 UTC*
+
+## Trade `TRD-20261203100317-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.29 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a strong bearish market structure and institutional downtrend on 1HZ75V. The entry capitalized on a premium pullback into a mitigated SMC Point of Interest (POI) following a sweep of internal range liquidity, aligning correctly with multi-timeframe bearish order flow. | The trade managed risk efficiently on a small bankroll ($94.08 total fund), risking only 1.48 USD using a 0.05 lot size. The profit-lock stop loss protected capital during high volatility, securing a positive realized PnL of $0.29 despite premature exit at 0.25R.*
+- **Algorithm Delta**: `Maintain disciplined pullback limit entries into HTF order blocks, but widen trailing profit-lock activation thresholds slightly to capture a minimum of 1.0R before breakeven ratcheting engages.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261203100317-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261203100317-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261203100317-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261203100317-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261203100317-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261203100317-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261202194702-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.48 / +0.74R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

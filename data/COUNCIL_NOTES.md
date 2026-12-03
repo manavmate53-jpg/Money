@@ -339,3 +339,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine trailing protection activation threshold to allow higher R expansion on strong HTF trend days before locking profit.
 
 ---
+
+### [2026-12-03 10:06:52 UTC] 1HZ75V — WIN ($+0.29 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a strong bearish market structure and institutional downtrend on 1HZ75V. The entry capitalized on a premium pullback into a mitigated SMC Point of Interest (POI) following a sweep of internal range liquidity, aligning correctly with multi-timeframe bearish order flow.
+- **Risk Critic**: The trade managed risk efficiently on a small bankroll ($94.08 total fund), risking only 1.48 USD using a 0.05 lot size. The profit-lock stop loss protected capital during high volatility, securing a positive realized PnL of $0.29 despite premature exit at 0.25R.
+- **Council Strategist Rule Mutation**: Maintain disciplined pullback limit entries into HTF order blocks, but widen trailing profit-lock activation thresholds slightly to capture a minimum of 1.0R before breakeven ratcheting engages.
+
+---
