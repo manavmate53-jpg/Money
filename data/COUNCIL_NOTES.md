@@ -371,3 +371,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Maintain strict profit-lock ratcheting for limit pullback entries while requiring a minimum of 3 confirmation candles post-sweep.
 
 ---
+
+### [2026-12-04 12:37:01 UTC] JD75 — LOSS ($-0.72 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD75 bearish setup entered near 3210.52 within an M15 POI, but failed to respect the local liquidity inducement. Price retraced aggressively against the H4 bearish trend, sweeping the stop loss at 3246.45 before continuing downward, proving a premature entry without sufficient candle confirmation.
+- **Risk Critic**: The risk allocation used 0.02 lots on a $96.44 account size, risking $0.72 (~0.75% of capital). While lot sizing respected minimal bounds, stop loss placement was too tight relative to the local volatility spikes inherent in synthetic jump indices.
+- **Council Strategist Rule Mutation**: Enforce a mandatory candle close confirmation and a minimum 3-candle buffer past the inducement level before entering any M15 POI retracement.
+
+---
