@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-04 01:31:33 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-04 07:32:25 UTC*
+
+## Trade `TRD-20261204072222-JD75`: **JD75** — BEARISH (WIN 🟢 +$0.14 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD75 bearish limit pullback entry correctly aligned with HTF downward expansion, sweeping internal liquidity before respecting the M15 discount array and delivering lower prices. | The trade successfully captured a 0.25R profit-lock exit on a 0.016 lot size under $96.3 total fund, maintaining disciplined risk parameters despite Jump index volatility.*
+- **Algorithm Delta**: `Maintain strict profit-lock ratcheting for limit pullback entries while requiring a minimum of 3 confirmation candles post-sweep.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261204072222-JD75/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261204072222-JD75/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261204072222-JD75/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261204072222-JD75/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261204072222-JD75/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261204072222-JD75/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261203124703-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.53 / +0.74R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

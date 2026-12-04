@@ -363,3 +363,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict H4/H1 trend alignment filters before taking bullish limit pullbacks on Jump Indices to avoid premature counter-trend scaling.
 
 ---
+
+### [2026-12-04 07:32:24 UTC] JD75 — WIN ($+0.14 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD75 bearish limit pullback entry correctly aligned with HTF downward expansion, sweeping internal liquidity before respecting the M15 discount array and delivering lower prices.
+- **Risk Critic**: The trade successfully captured a 0.25R profit-lock exit on a 0.016 lot size under $96.3 total fund, maintaining disciplined risk parameters despite Jump index volatility.
+- **Council Strategist Rule Mutation**: Maintain strict profit-lock ratcheting for limit pullback entries while requiring a minimum of 3 confirmation candles post-sweep.
+
+---
