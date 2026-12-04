@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-04 12:37:01 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-04 15:21:56 UTC*
+
+## Trade `TRD-20261204151714-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.49 / +0.74R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The trade executed a bullish limit pullback on JD100 targeting an unmitigated M15 POI following a minor liquidity sweep of external SSL. However, the multi-timeframe alignment was weak against the overarching H4 bearish trend, leading to a truncated expansion and early exit. | Although the trade resulted in a positive net PnL (+0.74R), the lot sizing of 1.864 on a modest $95.72 account balance introduced excessive relative risk on a tight ATR spacing. The profit-lock mechanism functioned correctly to secure capital, but stricter bankroll allocation rules are needed for volatile synthetic indices.*
+- **Algorithm Delta**: `Enforce strict H4 directional filtering so that long entries are prohibited unless the H4 structure displays an established bullish CHoCH.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261204151714-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261204151714-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261204151714-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261204151714-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261204151714-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261204151714-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261204123218-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.72 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

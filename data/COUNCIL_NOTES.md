@@ -379,3 +379,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce a mandatory candle close confirmation and a minimum 3-candle buffer past the inducement level before entering any M15 POI retracement.
 
 ---
+
+### [2026-12-04 15:21:56 UTC] JD100 — WIN ($+0.49 / +0.74R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The trade executed a bullish limit pullback on JD100 targeting an unmitigated M15 POI following a minor liquidity sweep of external SSL. However, the multi-timeframe alignment was weak against the overarching H4 bearish trend, leading to a truncated expansion and early exit.
+- **Risk Critic**: Although the trade resulted in a positive net PnL (+0.74R), the lot sizing of 1.864 on a modest $95.72 account balance introduced excessive relative risk on a tight ATR spacing. The profit-lock mechanism functioned correctly to secure capital, but stricter bankroll allocation rules are needed for volatile synthetic indices.
+- **Council Strategist Rule Mutation**: Enforce strict H4 directional filtering so that long entries are prohibited unless the H4 structure displays an established bullish CHoCH.
+
+---
