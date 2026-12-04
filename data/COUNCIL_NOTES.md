@@ -387,3 +387,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict H4 directional filtering so that long entries are prohibited unless the H4 structure displays an established bullish CHoCH.
 
 ---
+
+### [2026-12-04 16:22:26 UTC] JD75 — LOSS ($-0.33 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD75 bearish trade showed a valid HTF downward bias across H4 and H1 charts, but the execution timeframe (M15) failed to account for a local pre-inducement trap where price pierced the mitigation zone before confirming displacement, directly triggering the stop loss at 3209.74.
+- **Risk Critic**: The risk-to-reward planned at 2.5 was acceptable, but the stop loss placement was overly tight relative to the ATR volatility profile of Jump 75 Index, resulting in a premature stopout before continuation.
+- **Council Strategist Rule Mutation**: Require an M15 candle close confirmation past the inducement level and enforce a minimum ATR buffer of 0.75 on all Jump Index stop-loss placements.
+
+---

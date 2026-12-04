@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-04 15:21:56 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-04 16:22:26 UTC*
 
 ## Trade `TRD-20261204151714-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.49 / +0.74R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
@@ -11,6 +11,19 @@
 | **H4** | ![H4 Before](data/trade_charts/TRD-20261204151714-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261204151714-JD10/AFTER_H4.png) |
 | **H1** | ![H1 Before](data/trade_charts/TRD-20261204151714-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261204151714-JD10/AFTER_H1.png) |
 | **M15** | ![M15 Before](data/trade_charts/TRD-20261204151714-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261204151714-JD10/AFTER_M15.png) |
+
+---
+
+## Trade `TRD-20261204161709-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.33 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD75 bearish trade showed a valid HTF downward bias across H4 and H1 charts, but the execution timeframe (M15) failed to account for a local pre-inducement trap where price pierced the mitigation zone before confirming displacement, directly triggering the stop loss at 3209.74. | The risk-to-reward planned at 2.5 was acceptable, but the stop loss placement was overly tight relative to the ATR volatility profile of Jump 75 Index, resulting in a premature stopout before continuation.*
+- **Algorithm Delta**: `Require an M15 candle close confirmation past the inducement level and enforce a minimum ATR buffer of 0.75 on all Jump Index stop-loss placements.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261204161709-JD75/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261204161709-JD75/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261204161709-JD75/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261204161709-JD75/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261204161709-JD75/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261204161709-JD75/AFTER_M15.png) |
 
 ---
 
