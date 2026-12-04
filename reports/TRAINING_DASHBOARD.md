@@ -1,6 +1,6 @@
 # 📈 30-DAY CALIBRATION SCOREBOARD & VAULT TRACKER
 *Auto-updated daily by the Investment Council Committee (`daily_council_committee.yml`)*  
-*Last Refresh: **2026-12-03 22:11:30 UTC***
+*Last Refresh: **2026-12-04 01:31:33 UTC***
 
 ---
 
@@ -12,8 +12,8 @@
 | **Profit Factor** | **0.65** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
 | **Max Drawdown** | **7.4%** | $\le 10.0\%$ | ✅ PASSED |
 | **Rolling Win Rate** | **62.1%** | Baseline $> 50.0\%$ | ✅ HEALTHY |
-| **Monte Carlo Pass Prob** | **1.4%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
-| **Monte Carlo P95 Worst DD** | **14.1R** | $\le 10.0R$ | ⚠️ ELEVATED |
+| **Monte Carlo Pass Prob** | **1.6%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
+| **Monte Carlo P95 Worst DD** | **13.7R** | $\le 10.0R$ | ⚠️ ELEVATED |
 | **Sharpe / Sortino Ratio** | **-3.34 / -2.42** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
 | **Net Real Return** | **$+0.00** | Payouts minus Resets | 🟢 PROFITABLE |
 
@@ -21,7 +21,7 @@
 - ⏳ Day 13/30 calibration window
 - ⏳ 29/30 minimum trades
 - ⏳ Profit factor 0.65 < 1.50
-- ⏳ Monte Carlo Target Pass Rate 1.4% < 65.0%
+- ⏳ Monte Carlo Target Pass Rate 1.6% < 65.0%
 
 ---
 
