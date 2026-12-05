@@ -395,3 +395,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Require an M15 candle close confirmation past the inducement level and enforce a minimum ATR buffer of 0.75 on all Jump Index stop-loss placements.
 
 ---
+
+### [2026-12-05 05:52:06 UTC] JD100 — WIN ($+0.16 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 structures confirm strong bearish alignment, sweeping internal range liquidity before initiating a pullback into an unmitigated M15 Order Block. Price delivery was precise, but early retracements caused the trailing stop to lock in profits prematurely at 0.25R.
+- **Risk Critic**: Lot size of 2.32 on a $95.88 total fund represents a very high risk-to-capital ratio (1.52 used fund), exposing the account to jump index spikes. Although the trade resulted in a win, the risk parameters were aggressive for the bankroll size.
+- **Council Strategist Rule Mutation**: Require a minimum hold duration or a higher initial R:R threshold before activating aggressive breakeven ratcheting to prevent clipping winning trades at 0.25R.
+
+---

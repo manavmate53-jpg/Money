@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-05 04:32:30 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-05 05:52:06 UTC*
+
+## Trade `TRD-20261205054704-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.16 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 structures confirm strong bearish alignment, sweeping internal range liquidity before initiating a pullback into an unmitigated M15 Order Block. Price delivery was precise, but early retracements caused the trailing stop to lock in profits prematurely at 0.25R. | Lot size of 2.32 on a $95.88 total fund represents a very high risk-to-capital ratio (1.52 used fund), exposing the account to jump index spikes. Although the trade resulted in a win, the risk parameters were aggressive for the bankroll size.*
+- **Algorithm Delta**: `Require a minimum hold duration or a higher initial R:R threshold before activating aggressive breakeven ratcheting to prevent clipping winning trades at 0.25R.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261205054704-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261205054704-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261205054704-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261205054704-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261205054704-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261205054704-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261204151714-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.49 / +0.74R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
