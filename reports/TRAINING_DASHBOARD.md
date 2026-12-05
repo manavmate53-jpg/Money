@@ -1,33 +1,33 @@
 # 📈 30-DAY CALIBRATION SCOREBOARD & VAULT TRACKER
 *Auto-updated daily by the Investment Council Committee (`daily_council_committee.yml`)*  
-*Last Refresh: **2026-12-04 11:35:48 UTC***
+*Last Refresh: **2026-12-05 01:31:26 UTC***
 
 ---
 
-## 🎯 1. GRADUATION GATE STATUS: `TRAINING_CALIBRATION (Day 13/30)`
+## 🎯 1. GRADUATION GATE STATUS: `TRAINING_CALIBRATION (Day 14/30)`
 | Metric | Current Value | Required Live Gate | Status |
 | :--- | :--- | :--- | :--- |
-| **Calibration Window** | Day **13** / 30 | 30 full calendar days | ⏳ IN PROGRESS |
-| **Resolved Sample** | **30** trades (`19W / 11L / 7BE`) | $\ge 30$ W+L trades | ✅ PASSED |
-| **Profit Factor** | **0.66** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
+| **Calibration Window** | Day **14** / 30 | 30 full calendar days | ⏳ IN PROGRESS |
+| **Resolved Sample** | **33** trades (`20W / 13L / 7BE`) | $\ge 30$ W+L trades | ✅ PASSED |
+| **Profit Factor** | **0.65** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
 | **Max Drawdown** | **7.4%** | $\le 10.0\%$ | ✅ PASSED |
-| **Rolling Win Rate** | **63.3%** | Baseline $> 50.0\%$ | ✅ HEALTHY |
-| **Monte Carlo Pass Prob** | **1.5%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
-| **Monte Carlo P95 Worst DD** | **14.3R** | $\le 10.0R$ | ⚠️ ELEVATED |
-| **Sharpe / Sortino Ratio** | **-3.16 / -2.25** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
+| **Rolling Win Rate** | **60.6%** | Baseline $> 50.0\%$ | ✅ HEALTHY |
+| **Monte Carlo Pass Prob** | **1.3%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
+| **Monte Carlo P95 Worst DD** | **14.6R** | $\le 10.0R$ | ⚠️ ELEVATED |
+| **Sharpe / Sortino Ratio** | **-3.40 / -2.51** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
 | **Net Real Return** | **$+0.00** | Payouts minus Resets | 🟢 PROFITABLE |
 
 ### Remaining Graduation Gate Blockers:
-- ⏳ Day 13/30 calibration window
-- ⏳ Profit factor 0.66 < 1.50
-- ⏳ Monte Carlo Target Pass Rate 1.5% < 65.0%
+- ⏳ Day 14/30 calibration window
+- ⏳ Profit factor 0.65 < 1.50
+- ⏳ Monte Carlo Target Pass Rate 1.3% < 65.0%
 
 ---
 
 ## 🏦 2. CAPITAL & PROFIT-LOCK VAULT SCOREBOARD
-- **Active Trading Bankroll**: **`$96.44`**
+- **Active Trading Bankroll**: **`$95.88`**
 - **Locked Profit Vault ("Profit Brought Home")**: **`$0.00`**
-- **Total Combined Capital**: **`$96.44`**
+- **Total Combined Capital**: **`$95.88`**
 - **Current Simulation Epoch**: `#1` (Auto-reset on $\le \$60.00$ equity / $\$40$ Max-Drawdown Shield)
 
 ---
