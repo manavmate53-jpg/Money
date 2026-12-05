@@ -1,6 +1,6 @@
 # 📈 30-DAY CALIBRATION SCOREBOARD & VAULT TRACKER
 *Auto-updated daily by the Investment Council Committee (`daily_council_committee.yml`)*  
-*Last Refresh: **2026-12-05 01:31:26 UTC***
+*Last Refresh: **2026-12-05 04:32:30 UTC***
 
 ---
 
@@ -12,15 +12,15 @@
 | **Profit Factor** | **0.65** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
 | **Max Drawdown** | **7.4%** | $\le 10.0\%$ | ✅ PASSED |
 | **Rolling Win Rate** | **60.6%** | Baseline $> 50.0\%$ | ✅ HEALTHY |
-| **Monte Carlo Pass Prob** | **1.3%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
-| **Monte Carlo P95 Worst DD** | **14.6R** | $\le 10.0R$ | ⚠️ ELEVATED |
+| **Monte Carlo Pass Prob** | **0.9%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
+| **Monte Carlo P95 Worst DD** | **14.4R** | $\le 10.0R$ | ⚠️ ELEVATED |
 | **Sharpe / Sortino Ratio** | **-3.40 / -2.51** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
 | **Net Real Return** | **$+0.00** | Payouts minus Resets | 🟢 PROFITABLE |
 
 ### Remaining Graduation Gate Blockers:
 - ⏳ Day 14/30 calibration window
 - ⏳ Profit factor 0.65 < 1.50
-- ⏳ Monte Carlo Target Pass Rate 1.3% < 65.0%
+- ⏳ Monte Carlo Target Pass Rate 0.9% < 65.0%
 
 ---
 
