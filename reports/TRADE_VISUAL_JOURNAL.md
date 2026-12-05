@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-05 05:52:06 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-05 19:52:11 UTC*
+
+## Trade `TRD-20261205194732-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.30 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The bearish setup on 1HZ75V correctly identified structural alignment across H4 and H1 timeframes. Price reacted cleanly out of the institutional POI with a swift shift in market structure on the M15 execution chart, allowing for an optimal short entry and clean execution. | Despite capturing a win, the realized R-multiple of 0.25R was severely truncated due to aggressive breakeven / profit-lock ratcheting. While capital was protected, the risk-to-reward efficiency was compromised, leaving substantial room for trend continuation unrealized.*
+- **Algorithm Delta**: `Refine the trailing stop-loss ratcheting algorithm to delay profit-lock activation until price surpasses 1.0R to prevent premature exits on strong directional momentum.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261205194732-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261205194732-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261205194732-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261205194732-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261205194732-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261205194732-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261205054704-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.16 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

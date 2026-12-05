@@ -403,3 +403,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Require a minimum hold duration or a higher initial R:R threshold before activating aggressive breakeven ratcheting to prevent clipping winning trades at 0.25R.
 
 ---
+
+### [2026-12-05 19:52:10 UTC] 1HZ75V — WIN ($+0.30 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The bearish setup on 1HZ75V correctly identified structural alignment across H4 and H1 timeframes. Price reacted cleanly out of the institutional POI with a swift shift in market structure on the M15 execution chart, allowing for an optimal short entry and clean execution.
+- **Risk Critic**: Despite capturing a win, the realized R-multiple of 0.25R was severely truncated due to aggressive breakeven / profit-lock ratcheting. While capital was protected, the risk-to-reward efficiency was compromised, leaving substantial room for trend continuation unrealized.
+- **Council Strategist Rule Mutation**: Refine the trailing stop-loss ratcheting algorithm to delay profit-lock activation until price surpasses 1.0R to prevent premature exits on strong directional momentum.
+
+---
