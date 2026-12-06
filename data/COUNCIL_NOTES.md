@@ -435,3 +435,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Require an explicit M15 candle close below the inducement level prior to filling limit pullback orders on synthetic jump indices.
 
 ---
+
+### [2026-12-06 18:37:11 UTC] JD100 — WIN ($+0.31 / +0.75R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a sustained macro bearish trend on JD100, characterized by lower lows and lower highs. Price tapped into an unmitigated premium supply zone and cleanly executed a market structure shift (MSS) on the M15 timeframe. The entry aligned perfectly with internal liquidity sweep dynamics leading into institutional expansion downwards.
+- **Risk Critic**: While the trade resulted in a win, the realized R-multiple was cut short to 0.75R due to aggressive trailing stop-loss ratcheting. Used fund of $1.45 with 1.04 lots on a $93.88 account represents a tight risk posture suitable for Jump Index volatility, but profit lock-in parameters should allow more room for full-target delivery.
+- **Council Strategist Rule Mutation**: Refine the break-even and profit-lock trailing logic to prevent premature truncation of winning trades when price action shows clean macro momentum continuation.
+
+---

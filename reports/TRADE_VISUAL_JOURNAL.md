@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 06:36:58 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 18:37:11 UTC*
+
+## Trade `TRD-20261206183243-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.31 / +0.75R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a sustained macro bearish trend on JD100, characterized by lower lows and lower highs. Price tapped into an unmitigated premium supply zone and cleanly executed a market structure shift (MSS) on the M15 timeframe. The entry aligned perfectly with internal liquidity sweep dynamics leading into institutional expansion downwards. | While the trade resulted in a win, the realized R-multiple was cut short to 0.75R due to aggressive trailing stop-loss ratcheting. Used fund of $1.45 with 1.04 lots on a $93.88 account represents a tight risk posture suitable for Jump Index volatility, but profit lock-in parameters should allow more room for full-target delivery.*
+- **Algorithm Delta**: `Refine the break-even and profit-lock trailing logic to prevent premature truncation of winning trades when price action shows clean macro momentum continuation.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261206183243-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261206183243-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261206183243-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261206183243-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261206183243-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261206183243-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261206063228-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.07 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
