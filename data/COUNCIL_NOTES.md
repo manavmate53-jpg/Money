@@ -427,3 +427,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce mandatory ATR-based SL buffer multiplication and require a minimum of 3 structural confirmation candles after internal sweep before executing entries on Jump indices.
 
 ---
+
+### [2026-12-06 06:36:58 UTC] JD10 — LOSS ($-1.07 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 bearish limit pullback setup engaged short within an internal liquidity range without sufficient confirmation of a structural break of the primary M15/H1 inducement shelf, leading to a stop-out above the local swing high.
+- **Risk Critic**: Lot size of 0.01 on a $94.95 account represented roughly 1.13% risk, which is within acceptable parameters, but stop loss placement failed to account for Jump-index volatility expansion and spike retracements.
+- **Council Strategist Rule Mutation**: Require an explicit M15 candle close below the inducement level prior to filling limit pullback orders on synthetic jump indices.
+
+---

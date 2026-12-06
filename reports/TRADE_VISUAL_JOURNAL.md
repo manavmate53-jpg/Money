@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 04:06:04 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 06:36:58 UTC*
+
+## Trade `TRD-20261206063228-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.07 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 bearish limit pullback setup engaged short within an internal liquidity range without sufficient confirmation of a structural break of the primary M15/H1 inducement shelf, leading to a stop-out above the local swing high. | Lot size of 0.01 on a $94.95 account represented roughly 1.13% risk, which is within acceptable parameters, but stop loss placement failed to account for Jump-index volatility expansion and spike retracements.*
+- **Algorithm Delta**: `Require an explicit M15 candle close below the inducement level prior to filling limit pullback orders on synthetic jump indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261206063228-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261206063228-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261206063228-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261206063228-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261206063228-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261206063228-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261206010225-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.67 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
