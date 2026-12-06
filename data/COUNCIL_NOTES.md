@@ -411,3 +411,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the trailing stop-loss ratcheting algorithm to delay profit-lock activation until price surpasses 1.0R to prevent premature exits on strong directional momentum.
 
 ---
+
+### [2026-12-06 00:07:02 UTC] JD75 — LOSS ($-0.72 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD75 bearish setup entered at 3084.92 experienced a premature stop-out at 3115.08 before resuming downside momentum. The price swept local liquidity without allowing sufficient structural confirmation candles or internal inducement validation on M15, leading to an early stop hunt.
+- **Risk Critic**: Lot size of 0.024 risked 0.75% of a $96.34 account, which is within safe capital boundaries, but the stop-loss placement of 30.16 units failed to account for standard jump-index micro-spikes and volatility expansion near structural pivot zones.
+- **Council Strategist Rule Mutation**: Enforce a mandatory 3-candle confirmation rule following any liquidity sweep on M15 and expand stop-loss padding by 0.5 ATR on all synthetic index instruments.
+
+---

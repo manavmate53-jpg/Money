@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-05 19:52:11 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 00:07:02 UTC*
+
+## Trade `TRD-20261206000223-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.72 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD75 bearish setup entered at 3084.92 experienced a premature stop-out at 3115.08 before resuming downside momentum. The price swept local liquidity without allowing sufficient structural confirmation candles or internal inducement validation on M15, leading to an early stop hunt. | Lot size of 0.024 risked 0.75% of a $96.34 account, which is within safe capital boundaries, but the stop-loss placement of 30.16 units failed to account for standard jump-index micro-spikes and volatility expansion near structural pivot zones.*
+- **Algorithm Delta**: `Enforce a mandatory 3-candle confirmation rule following any liquidity sweep on M15 and expand stop-loss padding by 0.5 ATR on all synthetic index instruments.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261206000223-JD75/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261206000223-JD75/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261206000223-JD75/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261206000223-JD75/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261206000223-JD75/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261206000223-JD75/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261205194732-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.30 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
