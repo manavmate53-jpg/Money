@@ -451,3 +451,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict waiting rules for sweep confirmation candles before engaging limit entries on Jump indices to prevent pre-inducement stop-outs.
 
 ---
+
+### [2026-12-06 20:42:04 UTC] JD10 — WIN ($+0.25 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 bearish setup correctly identified an unmitigated supply zone after a structural break, allowing price to respect the H4/H1 trend. However, the execution suffered from a premature limit pullback entry without adequate confirmation candles, causing the trade to hit a tight profit-lock SL for a reduced 0.25R win instead of reaching the full target.
+- **Risk Critic**: Risk management successfully protected capital by locking in a 0.25R profit via break-even/profit-lock ratcheting, keeping risk tightly constrained at 0.01 lots on a $93.53 account. ATR spacing was adequately respected, but the tight stop-loss placement relative to index volatility prematurely truncated a high-potential 2.96R move.
+- **Council Strategist Rule Mutation**: Enforce a strict requirement for at least 3 confirmation candles following an inducement sweep before allowing limit execution on JD10.
+
+---

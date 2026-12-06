@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 20:07:08 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 20:42:05 UTC*
+
+## Trade `TRD-20261206203212-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.25 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 bearish setup correctly identified an unmitigated supply zone after a structural break, allowing price to respect the H4/H1 trend. However, the execution suffered from a premature limit pullback entry without adequate confirmation candles, causing the trade to hit a tight profit-lock SL for a reduced 0.25R win instead of reaching the full target. | Risk management successfully protected capital by locking in a 0.25R profit via break-even/profit-lock ratcheting, keeping risk tightly constrained at 0.01 lots on a $93.53 account. ATR spacing was adequately respected, but the tight stop-loss placement relative to index volatility prematurely truncated a high-potential 2.96R move.*
+- **Algorithm Delta**: `Enforce a strict requirement for at least 3 confirmation candles following an inducement sweep before allowing limit execution on JD10.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261206203212-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261206203212-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261206203212-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261206203212-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261206203212-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261206203212-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261206183243-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.31 / +0.75R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
