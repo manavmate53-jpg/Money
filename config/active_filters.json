@@ -5,7 +5,7 @@
   "min_rr_ratio": 2.0,
   "atr_sl_buffer_multiplier": 0.5,
   "entry_zone_m15_atr_width": 0.35,
-  "knn_min_win_rate": 0.52,
+  "knn_min_win_rate": 0.55,
   "revenge_cooldown_hours": 2.0,
   "require_macro_bias_alignment": true,
   "block_synthetic_candles": true,
@@ -27,9 +27,9 @@
       "entry_zone_m15_atr_width": 0.35
     },
     "JD100": {
-      "min_sweep_confirmation_candles": 2,
-      "min_rr_ratio": 2.0,
-      "entry_zone_m15_atr_width": 0.35
+      "min_sweep_confirmation_candles": 3,
+      "min_rr_ratio": 3.0,
+      "entry_zone_m15_atr_width": 0.5
     },
     "JD75": {
       "min_sweep_confirmation_candles": 3,
@@ -53,10 +53,10 @@
       "last_mutated_at": "2026-12-01T00:36:31.025975+00:00"
     },
     "JD100": {
-      "trades_since_mutation": 4,
+      "trades_since_mutation": 0,
       "losses_in_batch": 0,
       "pending_recommendations": [],
-      "last_mutated_at": "2026-12-03T10:56:41.846641+00:00"
+      "last_mutated_at": "2026-12-06T20:07:08.834899+00:00"
     },
     "JD75": {
       "trades_since_mutation": 3,
@@ -123,6 +123,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-06T20:07:08.834899+00:00",
+      "trade_id": "TRD-20261206200235-JD10",
+      "symbol": "JD100",
+      "outcome": "LOSS",
+      "speed": "SPEED_2_HARD_FILTER_MUTATION",
+      "hard_filter_mutated": true,
+      "cluster_trade_count": 5,
+      "edge_class": "PRE_IDM_NONE",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Enforce strict waiting rules for sweep confirmation candles before engaging limit entries on Jump indices to prevent pre-inducement stop-outs."
+    },
     {
       "timestamp": "2026-12-06T18:37:11.032291+00:00",
       "trade_id": "TRD-20261206183243-JD10",
@@ -290,21 +302,57 @@
       "edge_class": "EQH_SWEEP_IDM_OB",
       "flaw_detected": "NONE",
       "rule": "Refine trailing protection activation threshold to allow higher R expansion on strong HTF trend days before locking profit."
-    },
-    {
-      "timestamp": "2026-12-02T05:36:47.039204+00:00",
-      "trade_id": "TRD-20261202053228-JD10",
-      "symbol": "JD100",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 3,
-      "edge_class": "EQH_SWEEP_IDM_OB",
-      "flaw_detected": "NONE",
-      "rule": "Enforce minimum hold time before break-even activation on Jump Indices to prevent premature stopouts on minor retracements."
     }
   ],
   "council_mutation_audit": [
+    {
+      "timestamp": "2026-12-06T20:07:08.834954+00:00",
+      "trade_id": "TRD-20261206200235-JD10",
+      "symbol": "JD100",
+      "scope": "global",
+      "parameter": "knn_min_win_rate",
+      "before": 0.52,
+      "requested": 0.55,
+      "after": 0.55,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-06T20:07:08.834931+00:00",
+      "trade_id": "TRD-20261206200235-JD10",
+      "symbol": "JD100",
+      "scope": "symbol_overrides.JD100",
+      "parameter": "entry_zone_m15_atr_width",
+      "before": 0.35,
+      "requested": 0.5,
+      "after": 0.5,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-06T20:07:08.834931+00:00",
+      "trade_id": "TRD-20261206200235-JD10",
+      "symbol": "JD100",
+      "scope": "symbol_overrides.JD100",
+      "parameter": "min_rr_ratio",
+      "before": 2.0,
+      "requested": 3.0,
+      "after": 3.0,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-06T20:07:08.834931+00:00",
+      "trade_id": "TRD-20261206200235-JD10",
+      "symbol": "JD100",
+      "scope": "symbol_overrides.JD100",
+      "parameter": "min_sweep_confirmation_candles",
+      "before": 2,
+      "requested": 3,
+      "after": 3,
+      "clamped": false,
+      "status": "APPLIED"
+    },
     {
       "timestamp": "2026-12-04T12:37:01.871710+00:00",
       "trade_id": "TRD-20261204123218-JD75",
@@ -546,7 +594,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-06T18:37:11.032291+00:00",
+  "updated_at": "2026-12-06T20:07:08.834899+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

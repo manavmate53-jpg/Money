@@ -443,3 +443,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the break-even and profit-lock trailing logic to prevent premature truncation of winning trades when price action shows clean macro momentum continuation.
 
 ---
+
+### [2026-12-06 20:07:08 UTC] JD100 — LOSS ($-0.66 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a strong structural bearish trend, but price pushed past the immediate inducement level before reacting, sweeping the liquidity above the M15 internal high directly into the stop loss at 26.38.
+- **Risk Critic**: Lot size of 1.792 on a $94.19 account risked a significant percentage relative to the tight ATR spacing on Jump indices, leading to a full -1.0R loss on a minor price spike.
+- **Council Strategist Rule Mutation**: Enforce strict waiting rules for sweep confirmation candles before engaging limit entries on Jump indices to prevent pre-inducement stop-outs.
+
+---

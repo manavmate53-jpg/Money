@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 18:37:11 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 20:07:08 UTC*
 
 ## Trade `TRD-20261206183243-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.31 / +0.75R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
@@ -11,6 +11,19 @@
 | **H4** | ![H4 Before](data/trade_charts/TRD-20261206183243-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261206183243-JD10/AFTER_H4.png) |
 | **H1** | ![H1 Before](data/trade_charts/TRD-20261206183243-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261206183243-JD10/AFTER_H1.png) |
 | **M15** | ![M15 Before](data/trade_charts/TRD-20261206183243-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261206183243-JD10/AFTER_M15.png) |
+
+---
+
+## Trade `TRD-20261206200235-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.66 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a strong structural bearish trend, but price pushed past the immediate inducement level before reacting, sweeping the liquidity above the M15 internal high directly into the stop loss at 26.38. | Lot size of 1.792 on a $94.19 account risked a significant percentage relative to the tight ATR spacing on Jump indices, leading to a full -1.0R loss on a minor price spike.*
+- **Algorithm Delta**: `Enforce strict waiting rules for sweep confirmation candles before engaging limit entries on Jump indices to prevent pre-inducement stop-outs.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261206200235-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261206200235-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261206200235-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261206200235-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261206200235-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261206200235-JD10/AFTER_M15.png) |
 
 ---
 
