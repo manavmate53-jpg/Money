@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 01:31:38 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 04:06:04 UTC*
 
 ## Trade `TRD-20261206010225-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.67 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
