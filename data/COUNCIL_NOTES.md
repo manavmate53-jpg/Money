@@ -419,3 +419,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce a mandatory 3-candle confirmation rule following any liquidity sweep on M15 and expand stop-loss padding by 0.5 ATR on all synthetic index instruments.
 
 ---
+
+### [2026-12-06 01:07:26 UTC] JD75 — LOSS ($-0.67 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD75 bearish setup entered at 3047.13 suffered an untimely stop-out at 3075.17 as price experienced a sharp corrective spike before resuming its macro downtrend. The entry failed to account for immediate local liquidity pockets acting as pre-inducement traps.
+- **Risk Critic**: The stop loss was placed too tight relative to the intrinsic volatility profile of Jump 75 Index. Risk allocation of 1.35 USD (0.024 lots) was within acceptable parameters on 95.62 USD total capital, but lacked ATR-informed buffer spacing.
+- **Council Strategist Rule Mutation**: Enforce mandatory ATR-based SL buffer multiplication and require a minimum of 3 structural confirmation candles after internal sweep before executing entries on Jump indices.
+
+---

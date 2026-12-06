@@ -59,8 +59,8 @@
       "last_mutated_at": "2026-12-03T10:56:41.846641+00:00"
     },
     "JD75": {
-      "trades_since_mutation": 2,
-      "losses_in_batch": 2,
+      "trades_since_mutation": 3,
+      "losses_in_batch": 3,
       "pending_recommendations": [
         {
           "recommended_min_sweep_candles": 3,
@@ -75,6 +75,13 @@
           "recommended_pullback_atr_width": 0.5,
           "recommended_knn_min_win_rate": 0.52,
           "flaw": "PRE_INDUCEMENT_TRAP"
+        },
+        {
+          "recommended_min_sweep_candles": 3,
+          "recommended_min_rr": 2.5,
+          "recommended_pullback_atr_width": 0.5,
+          "recommended_knn_min_win_rate": 0.52,
+          "flaw": "JUMP_SPIKE_STOPOUT"
         }
       ],
       "last_mutated_at": "2026-12-04T12:37:01.871646+00:00"
@@ -109,6 +116,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-06T01:07:26.587875+00:00",
+      "trade_id": "TRD-20261206010225-JD75",
+      "symbol": "JD75",
+      "outcome": "LOSS",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 3,
+      "edge_class": "PRE_IDM_NONE",
+      "flaw_detected": "JUMP_SPIKE_STOPOUT",
+      "rule": "Enforce mandatory ATR-based SL buffer multiplication and require a minimum of 3 structural confirmation candles after internal sweep before executing entries on Jump indices."
+    },
     {
       "timestamp": "2026-12-06T00:07:02.526451+00:00",
       "trade_id": "TRD-20261206000223-JD75",
@@ -276,18 +295,6 @@
       "edge_class": "PRIMEFX_SWEEP_POI_WIN",
       "flaw_detected": "NONE",
       "rule": "Reinforce SMC_ICT weighting on JD100 during current regime."
-    },
-    {
-      "timestamp": "2026-12-01T18:06:43.231337+00:00",
-      "trade_id": "TRD-20261201141655-JD75",
-      "symbol": "JD75",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 3,
-      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
-      "flaw_detected": "NONE",
-      "rule": "Reinforce SMC_ICT weighting on JD75 during current regime."
     }
   ],
   "council_mutation_audit": [
@@ -532,7 +539,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-06T00:07:02.526451+00:00",
+  "updated_at": "2026-12-06T01:07:26.587875+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

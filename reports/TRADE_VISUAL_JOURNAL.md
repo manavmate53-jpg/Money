@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 00:07:02 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-06 01:07:26 UTC*
+
+## Trade `TRD-20261206010225-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.67 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD75 bearish setup entered at 3047.13 suffered an untimely stop-out at 3075.17 as price experienced a sharp corrective spike before resuming its macro downtrend. The entry failed to account for immediate local liquidity pockets acting as pre-inducement traps. | The stop loss was placed too tight relative to the intrinsic volatility profile of Jump 75 Index. Risk allocation of 1.35 USD (0.024 lots) was within acceptable parameters on 95.62 USD total capital, but lacked ATR-informed buffer spacing.*
+- **Algorithm Delta**: `Enforce mandatory ATR-based SL buffer multiplication and require a minimum of 3 structural confirmation candles after internal sweep before executing entries on Jump indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261206010225-JD75/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261206010225-JD75/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261206010225-JD75/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261206010225-JD75/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261206010225-JD75/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261206010225-JD75/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261206000223-JD75`: **JD75** — BEARISH (LOSS 🔴 -$0.72 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
