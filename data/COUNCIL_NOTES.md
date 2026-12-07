@@ -475,3 +475,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict lot sizing caps limiting margin usage to under 1.0% per trade and mandate waiting for a confirmed M15 sweep candle close beyond internal liquidity pools before executing limit pullback entries.
 
 ---
+
+### [2026-12-07 09:06:57 UTC] JD10 — WIN ($+0.26 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 bearish setup correctly identified an unmitigated premium POI following an internal liquidity sweep on H1/M15, aligning with the broader structural downward expansion.
+- **Risk Critic**: The trade successfully captured a winning outcome with conservative 0.01 lot sizing on $92.08 capital, but the aggressive profit-lock stop-loss prematurely exited the position for 0.25R instead of letting the planned 3.12R target mature.
+- **Council Strategist Rule Mutation**: Implement a trailing ATR buffer for break-even ratcheting to prevent premature stop-outs during minor synthetic index retracements while maintaining a minimum planned R:R of 3.0.
+
+---

@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 07:52:03 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 09:06:57 UTC*
+
+## Trade `TRD-20261207090257-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.26 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 bearish setup correctly identified an unmitigated premium POI following an internal liquidity sweep on H1/M15, aligning with the broader structural downward expansion. | The trade successfully captured a winning outcome with conservative 0.01 lot sizing on $92.08 capital, but the aggressive profit-lock stop-loss prematurely exited the position for 0.25R instead of letting the planned 3.12R target mature.*
+- **Algorithm Delta**: `Implement a trailing ATR buffer for break-even ratcheting to prevent premature stop-outs during minor synthetic index retracements while maintaining a minimum planned R:R of 3.0.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261207090257-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261207090257-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261207090257-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261207090257-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261207090257-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261207090257-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261207074659-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.61 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
