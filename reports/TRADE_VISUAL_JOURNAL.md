@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 13:12:06 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 14:06:57 UTC*
+
+## Trade `TRD-20261207140342-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.63 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD100 bearish limit pullback setup lacked proper inducement sweep confirmation on the M15 timeframe, resulting in a direct raid into the unmitigated POI without structural displacement. | Lot size of 1.296 on a $92.59 total fund exposed the account to excessive drawdown risk on tight ATR spacing, violating capital preservation discipline.*
+- **Algorithm Delta**: `Enforce strict maximum position sizing parameters and mandate M15 inducement sweep confirmation prior to POI limit execution.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261207140342-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261207140342-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261207140342-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261207140342-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261207140342-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261207140342-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261207130251-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.25 / +0.25R)
 - **Strategy**: `SUPPLY_DEMAND` | **Hold**: `0.2 hrs`

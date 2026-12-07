@@ -491,3 +491,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Disable immediate micro-trailing stops on entries exceeding 2.5R planned target; require price to clear internal M15 inducement before locking profit past 1.0R.
 
 ---
+
+### [2026-12-07 14:06:57 UTC] JD100 — LOSS ($-0.63 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD100 bearish limit pullback setup lacked proper inducement sweep confirmation on the M15 timeframe, resulting in a direct raid into the unmitigated POI without structural displacement.
+- **Risk Critic**: Lot size of 1.296 on a $92.59 total fund exposed the account to excessive drawdown risk on tight ATR spacing, violating capital preservation discipline.
+- **Council Strategist Rule Mutation**: Enforce strict maximum position sizing parameters and mandate M15 inducement sweep confirmation prior to POI limit execution.
+
+---
