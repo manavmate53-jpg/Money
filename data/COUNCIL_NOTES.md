@@ -459,3 +459,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce a strict requirement for at least 3 confirmation candles following an inducement sweep before allowing limit execution on JD10.
 
 ---
+
+### [2026-12-07 05:21:58 UTC] JD10 — LOSS ($-1.09 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 bearish setup correctly identified an internal range liquidity sweep on H1 and M15, but price failed to respect the mitigation block, piercing straight through the invalidation level before continuation.
+- **Risk Critic**: The 0.01 lot size on a $93.78 bankroll represents roughly 1.16% risk per trade, which is well-managed for synthetic indices; however, ATR stop spacing was too tight for Jump volatility spikes.
+- **Council Strategist Rule Mutation**: Increase stop loss buffer by 0.5x ATR on all synthetic index limit entries to absorb sudden tick spikes.
+
+---

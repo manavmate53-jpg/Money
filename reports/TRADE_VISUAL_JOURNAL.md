@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 04:22:44 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 05:21:58 UTC*
+
+## Trade `TRD-20261207051708-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.09 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 bearish setup correctly identified an internal range liquidity sweep on H1 and M15, but price failed to respect the mitigation block, piercing straight through the invalidation level before continuation. | The 0.01 lot size on a $93.78 bankroll represents roughly 1.16% risk per trade, which is well-managed for synthetic indices; however, ATR stop spacing was too tight for Jump volatility spikes.*
+- **Algorithm Delta**: `Increase stop loss buffer by 0.5x ATR on all synthetic index limit entries to absorb sudden tick spikes.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261207051708-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261207051708-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261207051708-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261207051708-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261207051708-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261207051708-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261206203212-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.25 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
