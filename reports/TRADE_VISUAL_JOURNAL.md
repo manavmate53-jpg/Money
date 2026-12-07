@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 05:21:58 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 07:52:03 UTC*
+
+## Trade `TRD-20261207074659-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.61 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD100 trade was taken short at 27.52 with an invalidation stop loss at 27.86, targeting 26.22. On the M15 timeframe, price experienced an aggressive impulse upwards into internal resistance/POI before confirming displacement downward, but the pullback depth and pre-inducement setup allowed a sudden volatility spike to pierce the 27.86 stop loss before resuming the broader bearish trend. | Risk exposure utilized 1.808 lots on a $92.69 account balance, representing an extremely aggressive position size that exposes the bankroll to catastrophic drawdowns on minor ATR expansions or Jump index spikes. Although the realized loss was contained to -1.00R ($-0.61), the high leverage factor violates prudent bankroll preservation rules.*
+- **Algorithm Delta**: `Enforce strict lot sizing caps limiting margin usage to under 1.0% per trade and mandate waiting for a confirmed M15 sweep candle close beyond internal liquidity pools before executing limit pullback entries.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261207074659-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261207074659-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261207074659-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261207074659-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261207074659-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261207074659-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261207051708-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.09 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
