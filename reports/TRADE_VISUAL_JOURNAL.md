@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 09:06:57 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-07 13:12:06 UTC*
+
+## Trade `TRD-20261207130251-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.25 / +0.25R)
+- **Strategy**: `SUPPLY_DEMAND` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 timeframes exhibit a clear, strong bearish trend with continuous displacement down to 2660. The M15 chart showed a clean limit pullback into a premium supply zone between 2678.12 and 2683.41, perfectly aligning with institutional bearish order flow before a minor structural break down. | While the trade resulted in a win, realizing only 0.25R on a planned 2.96R setup indicates overly aggressive or premature break-even / profit-lock ratcheting. On synthetic indices like 1HZ75V, tight trailing stops risk choking valid runner setups before they can reach deeper liquidity pools.*
+- **Algorithm Delta**: `Disable immediate micro-trailing stops on entries exceeding 2.5R planned target; require price to clear internal M15 inducement before locking profit past 1.0R.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261207130251-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261207130251-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261207130251-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261207130251-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261207130251-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261207130251-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261207090257-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.26 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

@@ -483,3 +483,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Implement a trailing ATR buffer for break-even ratcheting to prevent premature stop-outs during minor synthetic index retracements while maintaining a minimum planned R:R of 3.0.
 
 ---
+
+### [2026-12-07 13:12:06 UTC] 1HZ75V — WIN ($+0.25 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SUPPLY_DEMAND`
+- **Structure Auditor**: The H4 and H1 timeframes exhibit a clear, strong bearish trend with continuous displacement down to 2660. The M15 chart showed a clean limit pullback into a premium supply zone between 2678.12 and 2683.41, perfectly aligning with institutional bearish order flow before a minor structural break down.
+- **Risk Critic**: While the trade resulted in a win, realizing only 0.25R on a planned 2.96R setup indicates overly aggressive or premature break-even / profit-lock ratcheting. On synthetic indices like 1HZ75V, tight trailing stops risk choking valid runner setups before they can reach deeper liquidity pools.
+- **Council Strategist Rule Mutation**: Disable immediate micro-trailing stops on entries exceeding 2.5R planned target; require price to clear internal M15 inducement before locking profit past 1.0R.
+
+---
