@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 08:22:06 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 09:52:16 UTC*
+
+## Trade `TRD-20261208094706-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.27 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts confirm a strong bearish institutional trend. Price entered the premium mitigation zone between 2708.29 and 2713.96 following a structural inducement sweep on M15. Although the trade resulted in a win, the realized R-multiple was severely truncated to 0.25R due to a premature profit-lock stop-loss tightening. | Capital allocation was controlled at 0.05 lots risking only 1.37 fund, well within prudent bankroll limits. However, locking the stop-loss prematurely curtailed potential gains, reducing a high probability 2.96R setup into a meager 0.25R scalp.*
+- **Algorithm Delta**: `Disallow early breakeven ratcheting before price reaches at least 1.0R expansion past the entry zone to prevent premature trade truncation.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261208094706-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261208094706-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261208094706-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261208094706-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261208094706-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261208094706-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261208074712-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.00 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

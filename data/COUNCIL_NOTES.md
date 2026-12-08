@@ -515,3 +515,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce mandatory M15 structural displacement confirmation and require at least 3 sweep confirmation candles prior to limit order deployment on synthetic index pullbacks.
 
 ---
+
+### [2026-12-08 09:52:16 UTC] 1HZ75V — WIN ($+0.27 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts confirm a strong bearish institutional trend. Price entered the premium mitigation zone between 2708.29 and 2713.96 following a structural inducement sweep on M15. Although the trade resulted in a win, the realized R-multiple was severely truncated to 0.25R due to a premature profit-lock stop-loss tightening.
+- **Risk Critic**: Capital allocation was controlled at 0.05 lots risking only 1.37 fund, well within prudent bankroll limits. However, locking the stop-loss prematurely curtailed potential gains, reducing a high probability 2.96R setup into a meager 0.25R scalp.
+- **Council Strategist Rule Mutation**: Disallow early breakeven ratcheting before price reaches at least 1.0R expansion past the entry zone to prevent premature trade truncation.
+
+---
