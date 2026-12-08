@@ -499,3 +499,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict maximum position sizing parameters and mandate M15 inducement sweep confirmation prior to POI limit execution.
 
 ---
+
+### [2026-12-08 05:52:07 UTC] JD100 — WIN ($+0.16 / +0.26R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD100 bearish limit pullback aligned cleanly with major H4 and H1 structural continuation downwards. Price swept minor internal liquidity, established an inducement (IDM) level, and reacted precisely off an unmitigated M15 order block before delivering the leg downward.
+- **Risk Critic**: Despite the profitable outcome, a lot size of 1.792 on a $91.96 account used $1.43 fund margin which exposed the bot to excessive leverage and structural wipeout risk given the volatile nature of Jump Indices. The tight trailing stop mechanism clipped the trade prematurely at 0.26R, failing to capture the planned 3.69R move.
+- **Council Strategist Rule Mutation**: Enforce strict position sizing caps limiting utilized margin per trade to a maximum of 0.5% of total fund equity to mitigate jump index gap risks, and widen trailing activation thresholds to let winning trades develop toward their full planned R:R targets.
+
+---

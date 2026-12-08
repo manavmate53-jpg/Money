@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 01:31:30 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 05:52:07 UTC*
+
+## Trade `TRD-20261208054659-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.16 / +0.26R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD100 bearish limit pullback aligned cleanly with major H4 and H1 structural continuation downwards. Price swept minor internal liquidity, established an inducement (IDM) level, and reacted precisely off an unmitigated M15 order block before delivering the leg downward. | Despite the profitable outcome, a lot size of 1.792 on a $91.96 account used $1.43 fund margin which exposed the bot to excessive leverage and structural wipeout risk given the volatile nature of Jump Indices. The tight trailing stop mechanism clipped the trade prematurely at 0.26R, failing to capture the planned 3.69R move.*
+- **Algorithm Delta**: `Enforce strict position sizing caps limiting utilized margin per trade to a maximum of 0.5% of total fund equity to mitigate jump index gap risks, and widen trailing activation thresholds to let winning trades develop toward their full planned R:R targets.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261208054659-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261208054659-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261208054659-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261208054659-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261208054659-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261208054659-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261207140342-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.63 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
