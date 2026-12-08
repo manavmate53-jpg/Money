@@ -1,5 +1,5 @@
 # 🟢 PROFIT LEDGER (WINNING TRADES REPOSITORY)
-*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-12-08 05:52:07 UTC*
+*Auto-generated from `profitable_trades` SQLite table | Refreshed: 2026-12-08 07:51:52 UTC*
 **Total Realized Profit**: `+$9.22` across `27` winning setups
 
 | Trade ID | Symbol | Dir | Lot | Entry ➔ Exit | Realized R | Net Profit | Pre-Fund | Post-Fund | Vault After | 5W Thesis |

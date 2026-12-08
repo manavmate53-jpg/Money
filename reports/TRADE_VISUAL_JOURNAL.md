@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 05:52:07 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 07:51:52 UTC*
+
+## Trade `TRD-20261208074712-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.00 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 bearish limit pullback entry suffered from entering directly into an unconfirmed internal M15 retracement against strong local bullish momentum. Price swept minor internal liquidity but failed to establish a clean market structure shift on H1 before hitting the tight stop loss at 89188.45. | The 0.01 lot size on a $92 account utilized approximately 2.8% of total bankroll, presenting an acceptable monetary risk of $1.00. However, the ATR spacing on Jump 10 index required wider buffer zones to accommodate volatility spikes during structural pokes.*
+- **Algorithm Delta**: `Enforce mandatory M15 structural displacement confirmation and require at least 3 sweep confirmation candles prior to limit order deployment on synthetic index pullbacks.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261208074712-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261208074712-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261208074712-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261208074712-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261208074712-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261208074712-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261208054659-JD10`: **JD100** — BEARISH (WIN 🟢 +$0.16 / +0.26R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

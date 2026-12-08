@@ -507,3 +507,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict position sizing caps limiting utilized margin per trade to a maximum of 0.5% of total fund equity to mitigate jump index gap risks, and widen trailing activation thresholds to let winning trades develop toward their full planned R:R targets.
 
 ---
+
+### [2026-12-08 07:51:52 UTC] JD10 — LOSS ($-1.00 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 bearish limit pullback entry suffered from entering directly into an unconfirmed internal M15 retracement against strong local bullish momentum. Price swept minor internal liquidity but failed to establish a clean market structure shift on H1 before hitting the tight stop loss at 89188.45.
+- **Risk Critic**: The 0.01 lot size on a $92 account utilized approximately 2.8% of total bankroll, presenting an acceptable monetary risk of $1.00. However, the ATR spacing on Jump 10 index required wider buffer zones to accommodate volatility spikes during structural pokes.
+- **Council Strategist Rule Mutation**: Enforce mandatory M15 structural displacement confirmation and require at least 3 sweep confirmation candles prior to limit order deployment on synthetic index pullbacks.
+
+---
