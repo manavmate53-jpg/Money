@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "last_updated": "2026-12-08T17:50:01.170530+00:00",
+  "last_updated": "2026-12-08T19:13:08.017275+00:00",
   "bayesian_alpha_prior": 1.0,
   "bayesian_beta_prior": 1.0,
   "ema_decay_factor": 0.05,
@@ -90,28 +90,28 @@
     },
     "1HZ75V": {
       "DIRECTIONAL_TREND": {
-        "SMC_ICT": 0.473,
-        "SUPPLY_DEMAND": 0.343,
-        "PRICE_ACTION": 0.184,
+        "SMC_ICT": 0.483,
+        "SUPPLY_DEMAND": 0.339,
+        "PRICE_ACTION": 0.177,
         "win_rate": 0.55,
         "profit_factor": 1.7,
-        "sample_size": 27
+        "sample_size": 28
       },
       "ROTATIONAL_RANGE": {
-        "SMC_ICT": 0.413,
-        "SUPPLY_DEMAND": 0.334,
-        "PRICE_ACTION": 0.253,
+        "SMC_ICT": 0.424,
+        "SUPPLY_DEMAND": 0.33,
+        "PRICE_ACTION": 0.246,
         "win_rate": 0.5,
         "profit_factor": 1.45,
-        "sample_size": 24
+        "sample_size": 25
       },
       "HIGH_VOLATILITY_EXPANSION": {
-        "SMC_ICT": 0.542,
-        "SUPPLY_DEMAND": 0.223,
-        "PRICE_ACTION": 0.234,
+        "SMC_ICT": 0.551,
+        "SUPPLY_DEMAND": 0.222,
+        "PRICE_ACTION": 0.227,
         "win_rate": 0.53,
         "profit_factor": 1.65,
-        "sample_size": 21
+        "sample_size": 22
       }
     },
     "JD75": {
