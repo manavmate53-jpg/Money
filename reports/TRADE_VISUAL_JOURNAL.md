@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 09:52:16 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 10:12:39 UTC*
 
 ## Trade `TRD-20261208094706-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.27 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
@@ -11,6 +11,19 @@
 | **H4** | ![H4 Before](data/trade_charts/TRD-20261208094706-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261208094706-1HZ7/AFTER_H4.png) |
 | **H1** | ![H1 Before](data/trade_charts/TRD-20261208094706-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261208094706-1HZ7/AFTER_H1.png) |
 | **M15** | ![M15 Before](data/trade_charts/TRD-20261208094706-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261208094706-1HZ7/AFTER_M15.png) |
+
+---
+
+## Trade `TRD-20261208100256-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.26 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 timeframes show a sustained bearish impulse following an institutional liquidity raid of premium supply zones. Price reacted perfectly off the M15 unmitigated order block, capturing internal range liquidity before initiating a continuation leg downward. | While the trade resulted in a win, the realized R-multiple of 0.25R indicates that the profit-lock stop loss mechanism triggered prematurely on a minor pullback, failing to let the full swing materialize toward the planned 2.96R target.*
+- **Algorithm Delta**: `Refine the break-even and profit-lock trailing stop logic to require at least a 1.0R displacement before clamping the stop loss, preventing premature exits on high-probability setups.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261208100256-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261208100256-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261208100256-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261208100256-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261208100256-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261208100256-1HZ7/AFTER_M15.png) |
 
 ---
 

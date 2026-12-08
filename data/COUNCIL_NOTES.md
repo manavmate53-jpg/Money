@@ -523,3 +523,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Disallow early breakeven ratcheting before price reaches at least 1.0R expansion past the entry zone to prevent premature trade truncation.
 
 ---
+
+### [2026-12-08 10:12:39 UTC] 1HZ75V — WIN ($+0.26 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 timeframes show a sustained bearish impulse following an institutional liquidity raid of premium supply zones. Price reacted perfectly off the M15 unmitigated order block, capturing internal range liquidity before initiating a continuation leg downward.
+- **Risk Critic**: While the trade resulted in a win, the realized R-multiple of 0.25R indicates that the profit-lock stop loss mechanism triggered prematurely on a minor pullback, failing to let the full swing materialize toward the planned 2.96R target.
+- **Council Strategist Rule Mutation**: Refine the break-even and profit-lock trailing stop logic to require at least a 1.0R displacement before clamping the stop loss, preventing premature exits on high-probability setups.
+
+---
