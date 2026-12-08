@@ -52,7 +52,7 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 1,
+      "trades_since_mutation": 2,
       "losses_in_batch": 0,
       "pending_recommendations": [],
       "last_mutated_at": "2026-12-08T09:52:16.403631+00:00"
@@ -136,6 +136,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-08T17:50:01.169879+00:00",
+      "trade_id": "TRD-20261208170705-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 2,
+      "edge_class": "COUNTER_H4_BIAS",
+      "flaw_detected": "COUNTER_H4_BIAS",
+      "rule": "Enforce strict multi-timeframe alignment checks prohibiting any long entries when H4 and Daily macro trends are distinctly bearish, regardless of local M15 inducement sweeps."
+    },
     {
       "timestamp": "2026-12-08T10:12:39.701744+00:00",
       "trade_id": "TRD-20261208100256-1HZ7",
@@ -303,18 +315,6 @@
       "edge_class": "PRE_IDM_NONE",
       "flaw_detected": "JUMP_SPIKE_STOPOUT",
       "rule": "Enforce mandatory ATR-based SL buffer multiplication and require a minimum of 3 structural confirmation candles after internal sweep before executing entries on Jump indices."
-    },
-    {
-      "timestamp": "2026-12-06T00:07:02.526451+00:00",
-      "trade_id": "TRD-20261206000223-JD75",
-      "symbol": "JD75",
-      "outcome": "LOSS",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 2,
-      "edge_class": "PRE_IDM_NONE",
-      "flaw_detected": "PRE_INDUCEMENT_TRAP",
-      "rule": "Enforce a mandatory 3-candle confirmation rule following any liquidity sweep on M15 and expand stop-loss padding by 0.5 ATR on all synthetic index instruments."
     }
   ],
   "council_mutation_audit": [
@@ -667,7 +667,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-08T10:12:39.701744+00:00",
+  "updated_at": "2026-12-08T17:50:01.169879+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

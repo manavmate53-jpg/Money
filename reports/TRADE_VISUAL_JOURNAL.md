@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 10:12:39 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-08 17:50:01 UTC*
+
+## Trade `TRD-20261208170705-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.29 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.4 hrs`
+- **5W Summary**: *The trade executed a bullish limit pullback on 1HZ75V targeting a lower timeframe liquidity sweep, but the higher timeframe H4 context clearly showed a persistent strong bearish trend. The entry managed a minor positive outcome (+0.25R) before profit-lock trailing stops terminated the trade prematurely as price stalled against structural overhead resistance. | While risk was kept tightly managed with $1.43 used fund on a $91.65 balance, the trade violated counter-trend risk protocols by fighting the heavy H4 macro decline. The trailing stop triggered too early, capturing only a fraction of the planned 2.96R reward and resulting in a sub-optimal 0.25R realized R-multiple.*
+- **Algorithm Delta**: `Enforce strict multi-timeframe alignment checks prohibiting any long entries when H4 and Daily macro trends are distinctly bearish, regardless of local M15 inducement sweeps.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261208170705-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261208170705-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261208170705-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261208170705-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261208170705-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261208170705-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261208094706-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.27 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
