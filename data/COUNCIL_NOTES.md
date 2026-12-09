@@ -555,3 +555,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict pre-inducement validation by mandating a minimum of 3 confirmation candles and a structural sweep confirmation before allowing limit entries on synthetic indices.
 
 ---
+
+### [2026-12-09 20:12:23 UTC] JD10 — LOSS ($-0.91 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 bearish limit pullback setup targeted an unmitigated premium POI following an internal range liquidity raid, but suffered from insufficient confirmation and failed to respect counter-trend momentum on the M15 execution timeframe, leading to a stop-out at 88606.45.
+- **Risk Critic**: Risk exposure was kept controlled at 0.01 lots risking $0.91 on a $91.57 account (approx 1.0%), but the stop loss spacing of ~91 points failed to accommodate the local volatility of the Jump 10 index, resulting in a clean stop out before any downside continuation.
+- **Council Strategist Rule Mutation**: Enforce mandatory M15 candle close confirmation and a minimum of 3 sweep candles prior to entering limit pullbacks on Jump indices.
+
+---
