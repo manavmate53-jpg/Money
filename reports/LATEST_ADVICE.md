@@ -1,6 +1,6 @@
 # 🏛 CAPITAL ADVISOR — $100 LIVE EXECUTION BLUEPRINT
 *Auto-updated every 5m by the Execution & Risk Desk (`hourly_execution_desk.yml`)*  
-*Last Refresh: **2026-12-09 13:12:53 UTC***
+*Last Refresh: **2026-12-09 13:17:33 UTC***
 
 ---
 
@@ -17,36 +17,35 @@
 ---
 
 ## 🎯 2. #1 RECOMMENDED INSTRUMENT
-- **Instrument**: **`1HZ75V`** *(Ranked #1 for $100 capital)*
-- **Directional Bias**: **BULLISH**
-- **Market Regime**: `ROTATIONAL_RANGE`
-- **Primary Strategy**: `SMC_ICT`
-- **Champion Rule Alignment**: *PrimeFX Liquidity Raid: P4HL Swept + 4-Bar Hold*
+- **Instrument**: **`STANDBY`** *(0/15 instruments passed all $100 execution gates)*
+- **Directional Bias**: **NEUTRAL_NO_TRADE**
+- **Market Regime**: `STANDBY_NO_ACTIONABLE_SETUP`
+- **Primary Strategy**: `NONE`
+- **Champion Rule Alignment**: *PrimeFX Pure Price-Action + Liquidity Playbook*
 
 ---
 
 ## 🎫 3. EXACT EXECUTION TICKET
 | Parameter | Exact Value | Notes |
 | :--- | :--- | :--- |
-| **Recommended Lot Size** | **`0.06 lots`** | Granular nano-lot execution |
-| **Dollar Risk ($)** | **`$1.50`** | **1.5%** of $100 equity |
-| **Required Margin** | `$0.17` | Leverage 1:1000 |
-| **Entry Zone** | **`2795.00 - 2800.83`** | Structural ATR-calibrated entry band |
-| **Stop Loss (SL)** | **`2775.85`** | 24.98 points distance |
-| **Take Profit 1 (TP1)** | **`2863.28`** | Planned R:R: **1:2.5** |
-| **Take Profit 2 (TP2)** | **`2879.05`** | Major liquidity pool |
-| **Cover-Risk-to-Zero** | **`2825.81 (+1.0R displacement)`** | Ratchet SL to `+0.25R` Profit-Lock at $+1.0R$ |
-| **Estimated Hold Time** | **1.5 hours (2 bars)** | Based on $\text{ATR}_{14}$ velocity |
+| **Recommended Lot Size** | **`0.0 lots`** | Granular nano-lot execution |
+| **Dollar Risk ($)** | **`$0.00`** | **0.0%** of $100 equity |
+| **Required Margin** | `$0.00` | Leverage 1:1000 |
+| **Entry Zone** | **`STANDBY (0/15 Actionable Setups)`** | Structural ATR-calibrated entry band |
+| **Stop Loss (SL)** | **`N/A (Standby)`** | 0.00 points distance |
+| **Take Profit 1 (TP1)** | **`N/A (Standby)`** | Planned R:R: **N/A (No Active Setup)** |
+| **Take Profit 2 (TP2)** | **`N/A (Standby)`** | Major liquidity pool |
+| **Cover-Risk-to-Zero** | **`N/A (Standby)`** | Ratchet SL to `+0.25R` Profit-Lock at $+1.0R$ |
+| **Estimated Hold Time** | **N/A (Awaiting Valid Entry)** | Based on $\text{ATR}_{14}$ velocity |
 
 ---
 
 ## 🔍 4. CONFLUENCE SIGNALS
-- Liquidity: P4HL swept at 2801.03 (4-candle hold)
-- POI: H4 BULLISH_IFVG [2776.67-2779.92] (CLEAR_DIRECT_POI)
-- POI: H1 BEARISH_OB [2828.79-2874.37] (CLEAR_DIRECT_POI)
-- Pure PA: Resistance-to-Support polarity flip @ 2791.26
-- Candlestick Trigger: BEARISH_PIN_BAR
-- k-NN Analogs (k=20): 55.0% win rate, +0.93R avg
+- STEPINDEX: H1_M15_UNALIGNED: VOLATILITY_SHOCK_PAUSE (2 H1 bars): Single-candle range spike 4.78x > 3.0x ATR_14
+- JD75: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: H4 BULLISH_IFVG [3190.27-3226.23] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_FVG [3254.31-3286.73] (NO_IDM_NEEDED); Pure PA: Support-to-Resistance polarity flip @ 3268.25; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
+- JD100: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: H4 BULLISH_IFVG [24.41-24.95] (CLEAR_DIRECT_POI); POI: H4 BEARISH_FVG [25.23-26.60] (IDM_SWEPT_CONFIRMED); Pure PA: Resistance-to-Support polarity flip @ 25.31; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
+- 1HZ25V: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: M15 BULLISH_OB [1000288.77-1003303.81] (IDM_SWEPT_CONFIRMED); POI: M15 BEARISH_IFVG [1002699.24-1002987.77] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 1001740.95; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
+- 1HZ50V: H1_M15_UNALIGNED: Liquidity: SSL swept at 244172.89 (2-candle hold); Liquidity: P4HH swept at 245929.35 (3-candle hold); POI: H1 BULLISH_OB [241710.57-243352.43] (IDM_SWEPT_CONFIRMED); POI: H1 BEARISH_IFVG [244312.01-245241.36] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 244685.87; Pure PA: Support-to-Resistance polarity flip @ 244172.89; Candlestick Trigger: BULLISH_PIN_BAR; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
 
 ---
 
@@ -56,17 +55,18 @@
 
 ### Why Other Indices Were Disqualified on $100 Capital
 - **STEPINDEX**: H1_M15_UNALIGNED: VOLATILITY_SHOCK_PAUSE (2 H1 bars): Single-candle range spike 4.78x > 3.0x ATR_14
-- **JD75**: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: H4 BULLISH_IFVG [3190.27-3226.23] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_FVG [3254.31-3286.73] (NO_IDM_NEEDED); Pure PA: Support-to-Resistance polarity flip @ 3268.25; Candlestick Trigger: BULLISH_PIN_BAR; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
+- **JD75**: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: H4 BULLISH_IFVG [3190.27-3226.23] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_FVG [3254.31-3286.73] (NO_IDM_NEEDED); Pure PA: Support-to-Resistance polarity flip @ 3268.25; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
 - **JD100**: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: H4 BULLISH_IFVG [24.41-24.95] (CLEAR_DIRECT_POI); POI: H4 BEARISH_FVG [25.23-26.60] (IDM_SWEPT_CONFIRMED); Pure PA: Resistance-to-Support polarity flip @ 25.31; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
-- **1HZ25V**: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: M15 BULLISH_OB [1000288.77-1003303.81] (IDM_SWEPT_CONFIRMED); POI: M15 BEARISH_IFVG [1003690.87-1003781.14] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 1001740.95; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
-- **1HZ50V**: H1_M15_UNALIGNED: Liquidity Watch: SSL wicked at 244172.89; awaiting 2-candle hold; Liquidity: P4HH swept at 245929.35 (2-candle hold); POI: H1 BULLISH_OB [241710.57-243352.43] (IDM_SWEPT_CONFIRMED); POI: H1 BEARISH_IFVG [244312.01-245241.36] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 244685.87; Pure PA: Support-to-Resistance polarity flip @ 244172.89; Candlestick Trigger: BULLISH_PIN_BAR; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
-- **1HZ10V**: H1_M15_UNALIGNED: Liquidity Watch: P4HH wicked at 9760.55; awaiting 2-candle hold; Structure: Bearish LL/LH structure progression; POI: H4 BULLISH_IFVG [9711.58-9721.74] (IDM_SWEPT_CONFIRMED); Pure PA: Resistance-to-Support polarity flip @ 9756.48
-- **1HZ100V**: H1_M15_UNALIGNED: Liquidity: PDH swept at 2408.74 (3-candle hold); POI: H4 BULLISH_OB [2274.95-2340.89] (CLEAR_DIRECT_POI); POI: M15 BEARISH_IFVG [2399.32-2416.57] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 2406.10; Macro Gate: Rejected counter-macro BEARISH setup (H4 bias is BULLISH)
-- **JD10**: H1_M15_UNALIGNED: Liquidity Watch: PDL wicked at 88310.54; awaiting 3-candle hold; Structure: Bearish LL/LH structure progression; POI: M15 BULLISH_OB [88219.55-88278.19] (NO_IDM_NEEDED); POI: H4 BEARISH_FVG [88584.27-88675.16] (CLEAR_DIRECT_POI); Pure PA: Support-to-Resistance polarity flip @ 88310.54; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
-- **JD25**: H1_M15_UNALIGNED: Liquidity: P4HL swept at 122794.04 (2-candle hold); POI: H4 BULLISH_OB [121695.84-123424.13] (CLEAR_DIRECT_POI); POI: H4 BEARISH_FVG [123032.32-123322.82] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 122826.73; Candlestick Trigger: BULLISH_PIN_BAR; k-NN Analog Gate on JD25: blocked setup (k=20 win_rate=45.0% < 55% or avg_r=+0.57R <= +0.15R)
-- **JD50**: H1_M15_UNALIGNED: POI: H4 BULLISH_OB [66132.72-68032.79] (CLEAR_DIRECT_POI); POI: H4 BEARISH_OB [70123.99-71356.53] (IDM_SWEPT_CONFIRMED); Pure PA: Support-to-Resistance polarity flip @ 67641.78
-- **R_75**: H1_M15_UNALIGNED: Liquidity: PDH swept at 42619.78 (2-candle hold); POI: H4 BULLISH_FVG [41695.87-41790.49] (NO_IDM_NEEDED); POI: H4 BEARISH_IFVG [42459.83-42813.70] (IDM_SWEPT_CONFIRMED); Pure PA: Resistance-to-Support polarity flip @ 42193.92; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
+- **1HZ25V**: H1_M15_UNALIGNED: Structure: Bullish HH/HL structure progression; POI: M15 BULLISH_OB [1000288.77-1003303.81] (IDM_SWEPT_CONFIRMED); POI: M15 BEARISH_IFVG [1002699.24-1002987.77] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 1001740.95; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
+- **1HZ50V**: H1_M15_UNALIGNED: Liquidity: SSL swept at 244172.89 (2-candle hold); Liquidity: P4HH swept at 245929.35 (3-candle hold); POI: H1 BULLISH_OB [241710.57-243352.43] (IDM_SWEPT_CONFIRMED); POI: H1 BEARISH_IFVG [244312.01-245241.36] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 244685.87; Pure PA: Support-to-Resistance polarity flip @ 244172.89; Candlestick Trigger: BULLISH_PIN_BAR; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
+- **1HZ10V**: H1_M15_UNALIGNED: Structure: Bearish LL/LH structure progression; POI: H4 BULLISH_IFVG [9711.58-9721.74] (IDM_SWEPT_CONFIRMED); Pure PA: Resistance-to-Support polarity flip @ 9756.48
+- **1HZ75V**: H1_M15_UNALIGNED: POI: H4 BULLISH_IFVG [2776.67-2779.92] (CLEAR_DIRECT_POI); POI: H1 BEARISH_OB [2828.79-2874.37] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 2791.26
+- **1HZ100V**: H1_M15_UNALIGNED: Liquidity: PDH swept at 2408.74 (4-candle hold); POI: H4 BULLISH_OB [2274.95-2340.89] (CLEAR_DIRECT_POI); POI: M15 BEARISH_IFVG [2399.32-2416.57] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 2406.10; Macro Gate: Rejected counter-macro BEARISH setup (H4 bias is BULLISH)
+- **JD10**: H1_M15_UNALIGNED: Liquidity Watch: PDL wicked at 88310.54; awaiting 3-candle hold; Structure: Bearish LL/LH structure progression; POI: M15 BULLISH_OB [88149.99-88248.80] (NO_IDM_NEEDED); POI: H4 BEARISH_FVG [88584.27-88675.16] (CLEAR_DIRECT_POI); Pure PA: Support-to-Resistance polarity flip @ 88310.54; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
+- **JD25**: H1_M15_UNALIGNED: Liquidity: P4HL swept at 122794.04 (3-candle hold); POI: H4 BULLISH_OB [121695.84-123424.13] (CLEAR_DIRECT_POI); POI: H4 BEARISH_FVG [123032.32-123322.82] (NO_IDM_NEEDED); Pure PA: Resistance-to-Support polarity flip @ 122826.73; Candlestick Trigger: BULLISH_PIN_BAR; k-NN Analog Gate on JD25: blocked setup (k=20 win_rate=45.0% < 55% or avg_r=+0.57R <= +0.15R)
+- **JD50**: H1_M15_UNALIGNED: POI: H4 BULLISH_OB [66132.72-68032.79] (CLEAR_DIRECT_POI); POI: H4 BEARISH_OB [70123.99-71356.53] (IDM_SWEPT_CONFIRMED); Pure PA: Support-to-Resistance polarity flip @ 67641.78; Candlestick Trigger: BEARISH_PIN_BAR; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
+- **R_75**: H1_M15_UNALIGNED: Liquidity: PDH swept at 42619.78 (3-candle hold); POI: H4 BULLISH_FVG [41695.87-41790.49] (NO_IDM_NEEDED); POI: H4 BEARISH_IFVG [42459.83-42813.70] (IDM_SWEPT_CONFIRMED); Pure PA: Resistance-to-Support polarity flip @ 42193.92; Candlestick Trigger: BULLISH_PIN_BAR; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
 - **R_100**: H1_M15_UNALIGNED: Liquidity: H1_BSL swept at 521.52 (4-candle hold); POI: H4 BULLISH_OB [478.26-493.13] (CLEAR_DIRECT_POI); POI: H1 BEARISH_FVG [510.55-512.02] (NO_IDM_NEEDED); Pure PA: Support-to-Resistance polarity flip @ 511.27; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
-- **BOOM1000**: H1_M15_UNALIGNED: Structure: Bearish LL/LH structure progression; POI: H4 BULLISH_OB [16035.64-16127.27] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_IFVG [16278.04-16340.61] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 16217.84; Pure PA: Support-to-Resistance polarity flip @ 16252.48; Candlestick Trigger: BEARISH_PIN_BAR; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
-- **CRASH1000**: H1_M15_UNALIGNED: Liquidity: EQH swept at 5549.30 (2-candle hold); POI: H4 BULLISH_OB [5471.65-5500.05] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_OB [5581.73-5615.19] (CLEAR_DIRECT_POI); Pure PA: Support-to-Resistance polarity flip @ 5555.60; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
+- **BOOM1000**: H1_M15_UNALIGNED: Structure: Bearish LL/LH structure progression; POI: H4 BULLISH_OB [16035.64-16127.27] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_IFVG [16278.04-16340.61] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 16217.84; Pure PA: Support-to-Resistance polarity flip @ 16252.48; Regime Filter: ROTATIONAL_RANGE blocks trend continuation; sweep fade required
+- **CRASH1000**: H1_M15_UNALIGNED: Liquidity: EQH swept at 5549.30 (3-candle hold); POI: H4 BULLISH_OB [5471.65-5500.05] (IDM_SWEPT_CONFIRMED); POI: H4 BEARISH_OB [5581.73-5615.19] (CLEAR_DIRECT_POI); Pure PA: Resistance-to-Support polarity flip @ 5544.98; Pure PA: Support-to-Resistance polarity flip @ 5555.60; Macro Gate: Rejected setup because H4 macro bias is NEUTRAL without MSS
 
