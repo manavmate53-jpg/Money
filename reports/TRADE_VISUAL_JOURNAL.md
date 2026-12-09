@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-09 07:46:38 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-09 15:22:49 UTC*
+
+## Trade `TRD-20261209151715-JD10`: **JD100** — BEARISH (LOSS 🔴 -$0.66 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a sustained macro bearish trend, but the M15 execution timeframe showed a local corrective rally approaching internal resistance without a proper inducement sweep. Price clipped a shallow liquidity pocket right before the entry zone, failing to form a definitive market structure shift (MSS) before limit execution, leading to stop-out continuation. | The trade utilized an aggressive lot size of 1.288 on a modest $92.23 account balance, representing excessive exposure given Jump Index synthetic volatility characteristics. ATR spacing was tight relative to the immediate swing high invalidation, making the position vulnerable to standard index noise and spike pokes.*
+- **Algorithm Delta**: `Enforce strict pre-inducement validation by mandating a minimum of 3 confirmation candles and a structural sweep confirmation before allowing limit entries on synthetic indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261209151715-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261209151715-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261209151715-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261209151715-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261209151715-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261209151715-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261208170705-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.29 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.4 hrs`

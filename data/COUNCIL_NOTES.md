@@ -547,3 +547,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the M15 pullback entry threshold and require wider confirmation candles when trading against higher timeframe macro downtrends.
 
 ---
+
+### [2026-12-09 15:22:49 UTC] JD100 — LOSS ($-0.66 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a sustained macro bearish trend, but the M15 execution timeframe showed a local corrective rally approaching internal resistance without a proper inducement sweep. Price clipped a shallow liquidity pocket right before the entry zone, failing to form a definitive market structure shift (MSS) before limit execution, leading to stop-out continuation.
+- **Risk Critic**: The trade utilized an aggressive lot size of 1.288 on a modest $92.23 account balance, representing excessive exposure given Jump Index synthetic volatility characteristics. ATR spacing was tight relative to the immediate swing high invalidation, making the position vulnerable to standard index noise and spike pokes.
+- **Council Strategist Rule Mutation**: Enforce strict pre-inducement validation by mandating a minimum of 3 confirmation candles and a structural sweep confirmation before allowing limit entries on synthetic indices.
+
+---
