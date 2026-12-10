@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-10 11:23:33 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-10 18:02:35 UTC*
+
+## Trade `TRD-20261210164730-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.26 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `1.0 hrs`
+- **5W Summary**: *The H4, H1, and M15 timeframes confirmed a decisive bearish structural bias with clear lower lows and lower highs. The limit pullback entry accurately engaged an unmitigated order block following an inducement sweep, though the realized reward was truncated by an early profit-lock stop. | While the trade resulted in a win, realizing only 0.25R out of a planned 2.96R reveals overly aggressive break-even ratcheting. The volatility buffer on index 1HZ75V was adequate, but the trailing protection prematurely exited a high-confluence trend continuation.*
+- **Algorithm Delta**: `Increase the trailing profit-lock activation threshold from 0.25R to 1.0R to allow high-conviction SMC_ICT setups room to develop toward full multi-R targets.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261210164730-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261210164730-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261210164730-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261210164730-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261210164730-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261210164730-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261209200158-JD10`: **JD10** — BEARISH (LOSS 🔴 -$0.91 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

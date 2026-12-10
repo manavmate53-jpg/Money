@@ -563,3 +563,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce mandatory M15 candle close confirmation and a minimum of 3 sweep candles prior to entering limit pullbacks on Jump indices.
 
 ---
+
+### [2026-12-10 18:02:35 UTC] 1HZ75V — WIN ($+0.26 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4, H1, and M15 timeframes confirmed a decisive bearish structural bias with clear lower lows and lower highs. The limit pullback entry accurately engaged an unmitigated order block following an inducement sweep, though the realized reward was truncated by an early profit-lock stop.
+- **Risk Critic**: While the trade resulted in a win, realizing only 0.25R out of a planned 2.96R reveals overly aggressive break-even ratcheting. The volatility buffer on index 1HZ75V was adequate, but the trailing protection prematurely exited a high-confluence trend continuation.
+- **Council Strategist Rule Mutation**: Increase the trailing profit-lock activation threshold from 0.25R to 1.0R to allow high-conviction SMC_ICT setups room to develop toward full multi-R targets.
+
+---
