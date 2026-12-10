@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-10 18:02:35 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-10 18:37:35 UTC*
+
+## Trade `TRD-20261210183237-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.24 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a strong institutional bearish trend. Price swept internal liquidity and returned cleanly into an unmitigated M15 Order Block / premium zone before displacing downward, adhering strictly to SMC methodology. | The trade secured a minor win ($0.24, 0.25R) due to a premature profit-lock stop-loss tightening which clipped potential profits before reaching the planned 2.96 RR target. Risk-to-reward efficiency was compromised by overly defensive trailing.*
+- **Algorithm Delta**: `Refine the break-even and profit-locking mechanism to allow price at least 1.0R of unhindered expansion before activating tight structural trailing stops.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261210183237-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261210183237-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261210183237-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261210183237-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261210183237-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261210183237-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261210164730-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.26 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `1.0 hrs`

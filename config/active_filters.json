@@ -52,10 +52,10 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 4,
+      "trades_since_mutation": 0,
       "losses_in_batch": 0,
       "pending_recommendations": [],
-      "last_mutated_at": "2026-12-08T09:52:16.403631+00:00"
+      "last_mutated_at": "2026-12-10T18:37:35.655756+00:00"
     },
     "JD100": {
       "trades_since_mutation": 4,
@@ -150,6 +150,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-10T18:37:35.655756+00:00",
+      "trade_id": "TRD-20261210183237-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 5,
+      "edge_class": "EQH_SWEEP_IDM_OB",
+      "flaw_detected": "NONE",
+      "rule": "Refine the break-even and profit-locking mechanism to allow price at least 1.0R of unhindered expansion before activating tight structural trailing stops."
+    },
     {
       "timestamp": "2026-12-10T18:02:35.230924+00:00",
       "trade_id": "TRD-20261210164730-1HZ7",
@@ -317,18 +329,6 @@
       "edge_class": "PRE_IDM_NONE",
       "flaw_detected": "JUMP_SPIKE_STOPOUT",
       "rule": "Increase stop loss buffer by 0.5x ATR on all synthetic index limit entries to absorb sudden tick spikes."
-    },
-    {
-      "timestamp": "2026-12-06T20:42:04.954138+00:00",
-      "trade_id": "TRD-20261206203212-JD10",
-      "symbol": "JD10",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 4,
-      "edge_class": "EQH_SWEEP_IDM_OB",
-      "flaw_detected": "PREMATURE_ENTRIES",
-      "rule": "Enforce a strict requirement for at least 3 confirmation candles following an inducement sweep before allowing limit execution on JD10."
     }
   ],
   "council_mutation_audit": [
@@ -681,7 +681,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-10T18:02:35.230924+00:00",
+  "updated_at": "2026-12-10T18:37:35.655756+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

@@ -571,3 +571,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Increase the trailing profit-lock activation threshold from 0.25R to 1.0R to allow high-conviction SMC_ICT setups room to develop toward full multi-R targets.
 
 ---
+
+### [2026-12-10 18:37:35 UTC] 1HZ75V — WIN ($+0.24 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a strong institutional bearish trend. Price swept internal liquidity and returned cleanly into an unmitigated M15 Order Block / premium zone before displacing downward, adhering strictly to SMC methodology.
+- **Risk Critic**: The trade secured a minor win ($0.24, 0.25R) due to a premature profit-lock stop-loss tightening which clipped potential profits before reaching the planned 2.96 RR target. Risk-to-reward efficiency was compromised by overly defensive trailing.
+- **Council Strategist Rule Mutation**: Refine the break-even and profit-locking mechanism to allow price at least 1.0R of unhindered expansion before activating tight structural trailing stops.
+
+---
