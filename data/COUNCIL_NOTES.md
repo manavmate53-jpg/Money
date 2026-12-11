@@ -587,3 +587,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Mandate that no limit pullback order be executed without a confirmed M15 inducement sweep and at least 3 displacement candles respecting the H4 bias.
 
 ---
+
+### [2026-12-11 22:37:13 UTC] CRASH1000 — WIN ($+0.39 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Bearish continuation setup on CRASH1000 aligned with H4 and H1 downward trend structure. Price executed a clean pullback into an M15 order block following internal inducement sweep, delivering initial downward displacement before profit-lock exit.
+- **Risk Critic**: The trade successfully captured a winning outcome (+0.25R realized) using dynamic profit-lock stop management. However, risk management needs stricter ATR-based distance buffers on synthetic spike indices to prevent premature exits on minor retracements.
+- **Council Strategist Rule Mutation**: Enforce mandatory minimum confirmation candles after internal inducement sweeps and widen trailing stop trigger thresholds to allow full execution of planned R:R targets.
+
+---

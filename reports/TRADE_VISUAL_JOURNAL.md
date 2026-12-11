@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-11 12:09:59 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-11 22:37:13 UTC*
+
+## Trade `TRD-20261211223257-CRAS`: **CRASH1000** — BEARISH (WIN 🟢 +$0.39 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *Bearish continuation setup on CRASH1000 aligned with H4 and H1 downward trend structure. Price executed a clean pullback into an M15 order block following internal inducement sweep, delivering initial downward displacement before profit-lock exit. | The trade successfully captured a winning outcome (+0.25R realized) using dynamic profit-lock stop management. However, risk management needs stricter ATR-based distance buffers on synthetic spike indices to prevent premature exits on minor retracements.*
+- **Algorithm Delta**: `Enforce mandatory minimum confirmation candles after internal inducement sweeps and widen trailing stop trigger thresholds to allow full execution of planned R:R targets.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261211223257-CRAS/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261211223257-CRAS/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261211223257-CRAS/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261211223257-CRAS/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261211223257-CRAS/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261211223257-CRAS/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261211020234-1HZ7`: **1HZ75V** — BEARISH (LOSS 🔴 -$0.80 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
