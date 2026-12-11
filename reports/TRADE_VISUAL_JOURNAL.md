@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-11 01:31:45 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-11 02:07:03 UTC*
+
+## Trade `TRD-20261211020234-1HZ7`: **1HZ75V** — BEARISH (LOSS 🔴 -$0.80 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The trade attempted a bearish continuation on 1HZ75V within an established H4/H1 downward trend. Price retraced into a localized M15 POI, but failed to form an institutional MSS or sweep proper internal range liquidity before entry, leading to a stop-out above the recent swing high. | Lot size of 0.05 on a $91.16 total fund utilized $1.45 margin with a tight stop loss, resulting in an acceptable absolute dollar risk (-$0.80) but encountering standard Jump Index volatility noise without adequate ATR spacing buffer.*
+- **Algorithm Delta**: `Mandate that no limit pullback order be executed without a confirmed M15 inducement sweep and at least 3 displacement candles respecting the H4 bias.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261211020234-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261211020234-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261211020234-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261211020234-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261211020234-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261211020234-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261210183237-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.24 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

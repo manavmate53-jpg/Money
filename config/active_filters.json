@@ -52,9 +52,17 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 0,
-      "losses_in_batch": 0,
-      "pending_recommendations": [],
+      "trades_since_mutation": 1,
+      "losses_in_batch": 1,
+      "pending_recommendations": [
+        {
+          "recommended_min_sweep_candles": 3,
+          "recommended_min_rr": 3.0,
+          "recommended_pullback_atr_width": 0.5,
+          "recommended_knn_min_win_rate": 0.55,
+          "flaw": "PRE_INDUCEMENT_TRAP"
+        }
+      ],
       "last_mutated_at": "2026-12-10T18:37:35.655756+00:00"
     },
     "JD100": {
@@ -150,6 +158,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-11T02:07:03.472712+00:00",
+      "trade_id": "TRD-20261211020234-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "LOSS",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 1,
+      "edge_class": "PRE_IDM_NONE",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Mandate that no limit pullback order be executed without a confirmed M15 inducement sweep and at least 3 displacement candles respecting the H4 bias."
+    },
     {
       "timestamp": "2026-12-10T18:37:35.655756+00:00",
       "trade_id": "TRD-20261210183237-1HZ7",
@@ -317,18 +337,6 @@
       "edge_class": "PRE_IDM_NONE",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Enforce strict lot sizing caps limiting margin usage to under 1.0% per trade and mandate waiting for a confirmed M15 sweep candle close beyond internal liquidity pools before executing limit pullback entries."
-    },
-    {
-      "timestamp": "2026-12-07T05:21:58.647514+00:00",
-      "trade_id": "TRD-20261207051708-JD10",
-      "symbol": "JD10",
-      "outcome": "LOSS",
-      "speed": "SPEED_2_HARD_FILTER_MUTATION",
-      "hard_filter_mutated": true,
-      "cluster_trade_count": 5,
-      "edge_class": "PRE_IDM_NONE",
-      "flaw_detected": "JUMP_SPIKE_STOPOUT",
-      "rule": "Increase stop loss buffer by 0.5x ATR on all synthetic index limit entries to absorb sudden tick spikes."
     }
   ],
   "council_mutation_audit": [
@@ -681,7 +689,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-10T18:37:35.655756+00:00",
+  "updated_at": "2026-12-11T02:07:03.472712+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

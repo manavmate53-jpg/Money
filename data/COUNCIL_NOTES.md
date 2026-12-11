@@ -579,3 +579,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the break-even and profit-locking mechanism to allow price at least 1.0R of unhindered expansion before activating tight structural trailing stops.
 
 ---
+
+### [2026-12-11 02:07:03 UTC] 1HZ75V — LOSS ($-0.80 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The trade attempted a bearish continuation on 1HZ75V within an established H4/H1 downward trend. Price retraced into a localized M15 POI, but failed to form an institutional MSS or sweep proper internal range liquidity before entry, leading to a stop-out above the recent swing high.
+- **Risk Critic**: Lot size of 0.05 on a $91.16 total fund utilized $1.45 margin with a tight stop loss, resulting in an acceptable absolute dollar risk (-$0.80) but encountering standard Jump Index volatility noise without adequate ATR spacing buffer.
+- **Council Strategist Rule Mutation**: Mandate that no limit pullback order be executed without a confirmed M15 inducement sweep and at least 3 displacement candles respecting the H4 bias.
+
+---
