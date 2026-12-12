@@ -595,3 +595,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce mandatory minimum confirmation candles after internal inducement sweeps and widen trailing stop trigger thresholds to allow full execution of planned R:R targets.
 
 ---
+
+### [2026-12-12 03:42:20 UTC] JD75 — WIN ($+0.14 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD75 bearish trade respected the dominant H4 and H1 downward trend structure. Price engaged a clean internal inducement and swept liquidity before filling an unmitigated M15 Order Block, delivering immediate bearish displacement.
+- **Risk Critic**: Lot size of 0.024 on a $90.75 fund utilized $1.37 margin, maintaining healthy capital discipline. The break-even / profit-lock mechanism triggered prematurely at +0.25R during minor volatility, cutting short what could have been a 3.2R expansion runner.
+- **Council Strategist Rule Mutation**: Refine the trailing profit-lock ratchet to require at least 1.0R expansion before moving stop-loss to +0.25R, preventing premature exits on high-volatility Jump indices.
+
+---

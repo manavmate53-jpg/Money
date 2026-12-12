@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-12 01:31:50 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-12 03:42:20 UTC*
+
+## Trade `TRD-20261212021647-JD75`: **JD75** — BEARISH (WIN 🟢 +$0.14 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD75 bearish trade respected the dominant H4 and H1 downward trend structure. Price engaged a clean internal inducement and swept liquidity before filling an unmitigated M15 Order Block, delivering immediate bearish displacement. | Lot size of 0.024 on a $90.75 fund utilized $1.37 margin, maintaining healthy capital discipline. The break-even / profit-lock mechanism triggered prematurely at +0.25R during minor volatility, cutting short what could have been a 3.2R expansion runner.*
+- **Algorithm Delta**: `Refine the trailing profit-lock ratchet to require at least 1.0R expansion before moving stop-loss to +0.25R, preventing premature exits on high-volatility Jump indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261212021647-JD75/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261212021647-JD75/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261212021647-JD75/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261212021647-JD75/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261212021647-JD75/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261212021647-JD75/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261211223257-CRAS`: **CRASH1000** — BEARISH (WIN 🟢 +$0.39 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
