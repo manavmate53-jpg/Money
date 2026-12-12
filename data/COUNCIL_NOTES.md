@@ -603,3 +603,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the trailing profit-lock ratchet to require at least 1.0R expansion before moving stop-loss to +0.25R, preventing premature exits on high-volatility Jump indices.
 
 ---
+
+### [2026-12-12 09:02:21 UTC] JD100 — WIN ($+0.13 / +0.26R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD100 trade displayed a clean sweep of external sell-side liquidity followed by a valid market structure shift on M15. Price respected the unmitigated H1 order block and delivered a bullish impulse, though subsequent expansion was prematurely clipped by trailing stop-loss protection.
+- **Risk Critic**: Despite a positive outcome, realizing only 0.26R on a planned 3.44R setup indicates excessive sensitivity in the trailing stop-loss ratchet. ATR spacing was adequately respected, but the tight profit-lock mechanism locked in crumbs during a minor retracement before allowing the full expansion.
+- **Council Strategist Rule Mutation**: Refine the break-even and profit-lock ratchet to require a full M15 candle close beyond the +1.0R threshold before engaging tight trailing protections, ensuring trades capture expansion targets.
+
+---

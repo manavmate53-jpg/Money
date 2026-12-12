@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-12 03:42:20 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-12 09:02:21 UTC*
+
+## Trade `TRD-20261212050235-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.13 / +0.26R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD100 trade displayed a clean sweep of external sell-side liquidity followed by a valid market structure shift on M15. Price respected the unmitigated H1 order block and delivered a bullish impulse, though subsequent expansion was prematurely clipped by trailing stop-loss protection. | Despite a positive outcome, realizing only 0.26R on a planned 3.44R setup indicates excessive sensitivity in the trailing stop-loss ratchet. ATR spacing was adequately respected, but the tight profit-lock mechanism locked in crumbs during a minor retracement before allowing the full expansion.*
+- **Algorithm Delta**: `Refine the break-even and profit-lock ratchet to require a full M15 candle close beyond the +1.0R threshold before engaging tight trailing protections, ensuring trades capture expansion targets.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261212050235-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261212050235-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261212050235-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261212050235-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261212050235-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261212050235-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261212021647-JD75`: **JD75** — BEARISH (WIN 🟢 +$0.14 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
