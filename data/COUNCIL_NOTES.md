@@ -611,3 +611,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the break-even and profit-lock ratchet to require a full M15 candle close beyond the +1.0R threshold before engaging tight trailing protections, ensuring trades capture expansion targets.
 
 ---
+
+### [2026-12-12 18:07:12 UTC] 1HZ75V — WIN ($+0.24 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a sustained macro downtrend with recent minor corrective upside. The M15 execution timeframe showed a bullish limit pullback entry into an unmitigated POI following an internal liquidity raid, but suffered from premature execution without sufficient structural displacement.
+- **Risk Critic**: The trade realized a meager 0.25R due to a profit-lock stop-loss trigger. While capital was protected on a volatile 1HZ75V instrument with a used fund of $1.48 out of $91.02 total equity, the risk-to-reward ratio was severely compromised by tight trailing stops.
+- **Council Strategist Rule Mutation**: Enforce strict M15 candle close confirmation and displacement prior to POI limit order execution to prevent premature entry traps.
+
+---

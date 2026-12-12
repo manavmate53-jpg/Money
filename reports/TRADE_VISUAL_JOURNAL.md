@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-12 12:23:37 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-12 18:07:12 UTC*
+
+## Trade `TRD-20261212180235-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a sustained macro downtrend with recent minor corrective upside. The M15 execution timeframe showed a bullish limit pullback entry into an unmitigated POI following an internal liquidity raid, but suffered from premature execution without sufficient structural displacement. | The trade realized a meager 0.25R due to a profit-lock stop-loss trigger. While capital was protected on a volatile 1HZ75V instrument with a used fund of $1.48 out of $91.02 total equity, the risk-to-reward ratio was severely compromised by tight trailing stops.*
+- **Algorithm Delta**: `Enforce strict M15 candle close confirmation and displacement prior to POI limit order execution to prevent premature entry traps.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261212180235-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261212180235-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261212180235-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261212180235-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261212180235-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261212180235-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261212050235-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.13 / +0.26R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
