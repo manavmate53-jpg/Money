@@ -1,33 +1,33 @@
 # 📈 30-DAY CALIBRATION SCOREBOARD & VAULT TRACKER
 *Auto-updated daily by the Investment Council Committee (`daily_council_committee.yml`)*  
-*Last Refresh: **2026-12-11 12:09:59 UTC***
+*Last Refresh: **2026-12-12 01:31:50 UTC***
 
 ---
 
-## 🎯 1. GRADUATION GATE STATUS: `TRAINING_CALIBRATION (Day 20/30)`
+## 🎯 1. GRADUATION GATE STATUS: `TRAINING_CALIBRATION (Day 21/30)`
 | Metric | Current Value | Required Live Gate | Status |
 | :--- | :--- | :--- | :--- |
-| **Calibration Window** | Day **20** / 30 | 30 full calendar days | ⏳ IN PROGRESS |
-| **Resolved Sample** | **57** trades (`33W / 24L / 7BE`) | $\ge 30$ W+L trades | ✅ PASSED |
-| **Profit Factor** | **0.53** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
+| **Calibration Window** | Day **21** / 30 | 30 full calendar days | ⏳ IN PROGRESS |
+| **Resolved Sample** | **58** trades (`34W / 24L / 7BE`) | $\ge 30$ W+L trades | ✅ PASSED |
+| **Profit Factor** | **0.55** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
 | **Max Drawdown** | **9.7%** | $\le 10.0\%$ | ✅ PASSED |
-| **Rolling Win Rate** | **57.9%** | Baseline $> 50.0\%$ | ✅ HEALTHY |
+| **Rolling Win Rate** | **58.6%** | Baseline $> 50.0\%$ | ✅ HEALTHY |
 | **Monte Carlo Pass Prob** | **0.0%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
-| **Monte Carlo P95 Worst DD** | **14.9R** | $\le 10.0R$ | ⚠️ ELEVATED |
-| **Sharpe / Sortino Ratio** | **-5.06 / -3.62** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
+| **Monte Carlo P95 Worst DD** | **15.0R** | $\le 10.0R$ | ⚠️ ELEVATED |
+| **Sharpe / Sortino Ratio** | **-4.78 / -3.41** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
 | **Net Real Return** | **$+0.00** | Payouts minus Resets | 🟢 PROFITABLE |
 
 ### Remaining Graduation Gate Blockers:
-- ⏳ Day 20/30 calibration window
-- ⏳ Profit factor 0.53 < 1.50
+- ⏳ Day 21/30 calibration window
+- ⏳ Profit factor 0.55 < 1.50
 - ⏳ Monte Carlo Target Pass Rate 0.0% < 65.0%
 
 ---
 
 ## 🏦 2. CAPITAL & PROFIT-LOCK VAULT SCOREBOARD
-- **Active Trading Bankroll**: **`$90.36`**
+- **Active Trading Bankroll**: **`$90.75`**
 - **Locked Profit Vault ("Profit Brought Home")**: **`$0.00`**
-- **Total Combined Capital**: **`$90.36`**
+- **Total Combined Capital**: **`$90.75`**
 - **Current Simulation Epoch**: `#1` (Auto-reset on $\le \$60.00$ equity / $\$40$ Max-Drawdown Shield)
 
 ---
