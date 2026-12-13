@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 17:32:58 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 18:56:44 UTC*
+
+## Trade `TRD-20261213173334-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.22 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.4 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a strong bearish trend continuation with price sweeping internal range liquidity before delivering a short-term pullback into a premium M15 Order Block. While the directional bias was correct, the entry execution suffered from premature participation before sufficient confirmation candles closed below the inducement level, leading to an immediate minor retracement that clipped the break-even stop-loss. | The trade utilized 0.01 lots on an $89.26 account, which represents a controlled 2.7% risk exposure fitting the bankroll limits. However, the profit-lock stop-loss ratcheted too aggressively to +0.25R upon minor favorable displacement, cutting short what could have been a full 3.12R expansion down to the planned target table.*
+- **Algorithm Delta**: `Enforce mandatory candle close confirmation past the M15 inducement level prior to limit order activation, and widen trailing profit-lock activation threshold to prevent premature stops on synthetic index noise.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261213173334-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261213173334-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261213173334-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261213173334-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261213173334-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261213173334-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261213150249-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.21 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `2.5 hrs`

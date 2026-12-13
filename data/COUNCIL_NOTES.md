@@ -651,3 +651,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Reinforce SMC_ICT weighting on JD10 during current regime.
 
 ---
+
+### [2026-12-13 18:56:44 UTC] JD10 — WIN ($+0.22 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a strong bearish trend continuation with price sweeping internal range liquidity before delivering a short-term pullback into a premium M15 Order Block. While the directional bias was correct, the entry execution suffered from premature participation before sufficient confirmation candles closed below the inducement level, leading to an immediate minor retracement that clipped the break-even stop-loss.
+- **Risk Critic**: The trade utilized 0.01 lots on an $89.26 account, which represents a controlled 2.7% risk exposure fitting the bankroll limits. However, the profit-lock stop-loss ratcheted too aggressively to +0.25R upon minor favorable displacement, cutting short what could have been a full 3.12R expansion down to the planned target table.
+- **Council Strategist Rule Mutation**: Enforce mandatory candle close confirmation past the M15 inducement level prior to limit order activation, and widen trailing profit-lock activation threshold to prevent premature stops on synthetic index noise.
+
+---
