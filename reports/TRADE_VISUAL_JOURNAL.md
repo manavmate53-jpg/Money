@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 10:52:19 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 11:22:17 UTC*
 
 ## Trade `TRD-20261213104730-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
@@ -11,6 +11,19 @@
 | **H4** | ![H4 Before](data/trade_charts/TRD-20261213104730-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261213104730-1HZ7/AFTER_H4.png) |
 | **H1** | ![H1 Before](data/trade_charts/TRD-20261213104730-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261213104730-1HZ7/AFTER_H1.png) |
 | **M15** | ![M15 Before](data/trade_charts/TRD-20261213104730-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261213104730-1HZ7/AFTER_M15.png) |
+
+---
+
+## Trade `TRD-20261213111658-1HZ7`: **1HZ75V** — BULLISH (LOSS 🔴 -$1.12 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The bullish entry on 1HZ75V executed inside an M15 pullback zone without sufficient confirmation of liquidity sweep or valid inducement clearance, leading to a premature stop-out at 2712.65. | Lot size of 0.05 on a $91.50 account allocated over 1.6% risk per trade, violating safe synthetic index bankroll scaling and exposing the system to rapid drawdown during high-frequency volatility spikes.*
+- **Algorithm Delta**: `Enforce strict M15 inducement clearance and a mandatory 3-candle confirmation sequence prior to entering any SMC liquidity POI.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261213111658-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261213111658-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261213111658-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261213111658-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261213111658-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261213111658-1HZ7/AFTER_M15.png) |
 
 ---
 

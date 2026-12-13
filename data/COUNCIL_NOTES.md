@@ -627,3 +627,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the trailing profit-lock mechanism on synthetic indices to delay break-even activation until price crosses 1.25R, preventing premature truncation of high-probability SMC limit pullback setups.
 
 ---
+
+### [2026-12-13 11:22:16 UTC] 1HZ75V — LOSS ($-1.12 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The bullish entry on 1HZ75V executed inside an M15 pullback zone without sufficient confirmation of liquidity sweep or valid inducement clearance, leading to a premature stop-out at 2712.65.
+- **Risk Critic**: Lot size of 0.05 on a $91.50 account allocated over 1.6% risk per trade, violating safe synthetic index bankroll scaling and exposing the system to rapid drawdown during high-frequency volatility spikes.
+- **Council Strategist Rule Mutation**: Enforce strict M15 inducement clearance and a mandatory 3-candle confirmation sequence prior to entering any SMC liquidity POI.
+
+---
