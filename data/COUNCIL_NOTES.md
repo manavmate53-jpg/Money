@@ -643,3 +643,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Mandate a minimum of 3 confirmation candles following an inducement sweep before entering on M15 POI, and enforce wider ATR buffers on volatile synthetic indices.
 
 ---
+
+### [2026-12-13 17:32:58 UTC] JD10 — WIN ($+0.21 / +0.25R) · `heuristic_fallback`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: Structure confirmed: PrimeFX sweep + SMC_ICT displacement cleanly targeted opposing liquidity.
+- **Risk Critic**: Risk respected: Stop loss remained protected outside ATR noise corridor.
+- **Council Strategist Rule Mutation**: Reinforce SMC_ICT weighting on JD10 during current regime.
+
+---
