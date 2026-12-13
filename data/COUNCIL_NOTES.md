@@ -619,3 +619,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict M15 candle close confirmation and displacement prior to POI limit order execution to prevent premature entry traps.
 
 ---
+
+### [2026-12-13 10:52:19 UTC] 1HZ75V — WIN ($+0.24 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a multi-day bearish trend that has recently formed a localized double-bottom reversal structure around the 2400-2500 zone. On the M15 execution timeframe, price delivered an aggressive impulse upward, sweeping internal liquidity and returning cleanly to an unmitigated order block/FVG cluster before continuing its bullish expansion. Although the trade successfully captured a positive outcome, the exit was triggered prematurely by a tight profit-lock SL at +0.25R, cutting short the planned 2.96R move.
+- **Risk Critic**: The trade maintained appropriate capital preservation with used fund of $1.44 out of a $91.26 total balance (0.05 lot size). However, the strict break-even/profit-lock mechanism engaged too aggressively during minor M15 retracements, capping realized returns at a meager 0.25R despite the setup exhibiting sound structural alignment. Volatility protection on the 1HZ75V synthetic index was handled correctly, but the stop-management algorithm needs wider berth to allow high-confluence SMC setups to breathe.
+- **Council Strategist Rule Mutation**: Refine the trailing profit-lock mechanism on synthetic indices to delay break-even activation until price crosses 1.25R, preventing premature truncation of high-probability SMC limit pullback setups.
+
+---

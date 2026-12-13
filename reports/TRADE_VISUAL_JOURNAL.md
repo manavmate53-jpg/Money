@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 10:06:35 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 10:52:19 UTC*
+
+## Trade `TRD-20261213104730-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a multi-day bearish trend that has recently formed a localized double-bottom reversal structure around the 2400-2500 zone. On the M15 execution timeframe, price delivered an aggressive impulse upward, sweeping internal liquidity and returning cleanly to an unmitigated order block/FVG cluster before continuing its bullish expansion. Although the trade successfully captured a positive outcome, the exit was triggered prematurely by a tight profit-lock SL at +0.25R, cutting short the planned 2.96R move. | The trade maintained appropriate capital preservation with used fund of $1.44 out of a $91.26 total balance (0.05 lot size). However, the strict break-even/profit-lock mechanism engaged too aggressively during minor M15 retracements, capping realized returns at a meager 0.25R despite the setup exhibiting sound structural alignment. Volatility protection on the 1HZ75V synthetic index was handled correctly, but the stop-management algorithm needs wider berth to allow high-confluence SMC setups to breathe.*
+- **Algorithm Delta**: `Refine the trailing profit-lock mechanism on synthetic indices to delay break-even activation until price crosses 1.25R, preventing premature truncation of high-probability SMC limit pullback setups.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261213104730-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261213104730-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261213104730-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261213104730-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261213104730-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261213104730-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261212180235-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
