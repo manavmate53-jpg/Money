@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 11:22:17 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-13 12:22:25 UTC*
+
+## Trade `TRD-20261213121722-1HZ7`: **1HZ75V** — BULLISH (LOSS 🔴 -$1.33 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a broader macro downtrend where price attempted an aggressive bullish reversal off recent swing lows. The M15 execution timeframe suffered from an immediate structural sweep into a pre-inducement liquidity zone without waiting for proper mitigation or confirmation candles, leading to a quick stop-out. | The account fund of $90.38 sustained a 1.47% risk deployment ($1.33 loss), which is well within acceptable limits. However, the stop-loss buffer relative to the index volatility was compressed, allowing minor intra-candle noise to prematurely trigger the stop loss before any potential continuation could manifest.*
+- **Algorithm Delta**: `Mandate a minimum of 3 confirmation candles following an inducement sweep before entering on M15 POI, and enforce wider ATR buffers on volatile synthetic indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261213121722-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261213121722-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261213121722-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261213121722-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261213121722-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261213121722-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261213104730-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
