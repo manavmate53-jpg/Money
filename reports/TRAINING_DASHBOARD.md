@@ -1,24 +1,24 @@
 # 📈 30-DAY CALIBRATION SCOREBOARD & VAULT TRACKER
 *Auto-updated daily by the Investment Council Committee (`daily_council_committee.yml`)*  
-*Last Refresh: **2026-12-14 10:53:01 UTC***
+*Last Refresh: **2026-12-15 01:31:51 UTC***
 
 ---
 
-## 🎯 1. GRADUATION GATE STATUS: `TRAINING_CALIBRATION (Day 23/30)`
+## 🎯 1. GRADUATION GATE STATUS: `TRAINING_CALIBRATION (Day 24/30)`
 | Metric | Current Value | Required Live Gate | Status |
 | :--- | :--- | :--- | :--- |
-| **Calibration Window** | Day **23** / 30 | 30 full calendar days | ⏳ IN PROGRESS |
+| **Calibration Window** | Day **24** / 30 | 30 full calendar days | ⏳ IN PROGRESS |
 | **Resolved Sample** | **66** trades (`40W / 26L / 7BE`) | $\ge 30$ W+L trades | ✅ PASSED |
 | **Profit Factor** | **0.54** | $\ge 1.50$ | ❌ BELOW THRESHOLD |
 | **Max Drawdown** | **11.0%** | $\le 10.0\%$ | ❌ EXCEEDS CAP |
 | **Rolling Win Rate** | **60.6%** | Baseline $> 50.0\%$ | ✅ HEALTHY |
 | **Monte Carlo Pass Prob** | **0.0%** | $\ge 65.0\%$ (+20% before -15%) | ❌ AT RISK |
-| **Monte Carlo P95 Worst DD** | **14.6R** | $\le 10.0R$ | ⚠️ ELEVATED |
+| **Monte Carlo P95 Worst DD** | **14.9R** | $\le 10.0R$ | ⚠️ ELEVATED |
 | **Sharpe / Sortino Ratio** | **-4.79 / -3.30** | Sharpe $\ge 1.5$ / Sortino $\ge 2.0$ | ⏳ ACCUMULATING |
 | **Net Real Return** | **$+0.00** | Payouts minus Resets | 🟢 PROFITABLE |
 
 ### Remaining Graduation Gate Blockers:
-- ⏳ Day 23/30 calibration window
+- ⏳ Day 24/30 calibration window
 - ⏳ Profit factor 0.54 < 1.50
 - ⏳ Max DD 11.0% > 10.0%
 - ⏳ Monte Carlo Target Pass Rate 0.0% < 65.0%
