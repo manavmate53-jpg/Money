@@ -659,3 +659,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce mandatory candle close confirmation past the M15 inducement level prior to limit order activation, and widen trailing profit-lock activation threshold to prevent premature stops on synthetic index noise.
 
 ---
+
+### [2026-12-15 22:12:15 UTC] JD10 — WIN ($+3.25 / +3.80R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 trade executed a textbook bearish limit pullback aligned with H4 and H1 downward trend structures. Following an inducement sweep and a clean structural shift on M15, price delivered precisely into the unmitigated OB/FVG zone before expanding aggressively downward toward the target table.
+- **Risk Critic**: Capital discipline was well maintained with a 0.01 lot size on an $89.48 account fund, risking only 2.41 used fund. ATR spacing accommodated Jump-index volatility cleanly without requiring early stop-out, resulting in an optimal 3.8R reward-to-risk realization.
+- **Council Strategist Rule Mutation**: Maintain strict limit placement on verified M15 inducement sweeps with unmitigated POI mitigation; enforce mandatory 3+ confirmation candle checks following sweep events.
+
+---

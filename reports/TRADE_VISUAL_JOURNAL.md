@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-15 16:54:12 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-15 22:12:16 UTC*
+
+## Trade `TRD-20261215220243-JD10`: **JD10** — BEARISH (WIN 🟢 +$3.25 / +3.80R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 trade executed a textbook bearish limit pullback aligned with H4 and H1 downward trend structures. Following an inducement sweep and a clean structural shift on M15, price delivered precisely into the unmitigated OB/FVG zone before expanding aggressively downward toward the target table. | Capital discipline was well maintained with a 0.01 lot size on an $89.48 account fund, risking only 2.41 used fund. ATR spacing accommodated Jump-index volatility cleanly without requiring early stop-out, resulting in an optimal 3.8R reward-to-risk realization.*
+- **Algorithm Delta**: `Maintain strict limit placement on verified M15 inducement sweeps with unmitigated POI mitigation; enforce mandatory 3+ confirmation candle checks following sweep events.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261215220243-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261215220243-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261215220243-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261215220243-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261215220243-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261215220243-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261213173334-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.22 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.4 hrs`
