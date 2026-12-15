@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-15 22:12:16 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-15 22:36:47 UTC*
+
+## Trade `TRD-20261215223249-JD10`: **JD10** — BEARISH (LOSS 🔴 -$0.93 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 bearish limit pullback setup attempted to short a minor corrective retracement within a broader bearish H4 trend, but failed to wait for sufficient inducement (IDM) clearance before entering the POI, causing a premature stop-out during a standard continuation spike. | Risk was contained at 0.01 lots risking $0.93 (~1.00R) on a $92.73 balance, adhering to capital preservation limits, but ATR buffer placement was too tight relative to JD10's synthetic jump volatility profile, leaving no room for standard noise.*
+- **Algorithm Delta**: `Enforce mandatory post-IDM sweep confirmation candles and widen M15 pullback ATR spacing on Jump indices to absorb micro-spikes.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261215223249-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261215223249-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261215223249-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261215223249-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261215223249-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261215223249-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261215220243-JD10`: **JD10** — BEARISH (WIN 🟢 +$3.25 / +3.80R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

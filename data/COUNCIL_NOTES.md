@@ -667,3 +667,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Maintain strict limit placement on verified M15 inducement sweeps with unmitigated POI mitigation; enforce mandatory 3+ confirmation candle checks following sweep events.
 
 ---
+
+### [2026-12-15 22:36:47 UTC] JD10 — LOSS ($-0.93 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The JD10 bearish limit pullback setup attempted to short a minor corrective retracement within a broader bearish H4 trend, but failed to wait for sufficient inducement (IDM) clearance before entering the POI, causing a premature stop-out during a standard continuation spike.
+- **Risk Critic**: Risk was contained at 0.01 lots risking $0.93 (~1.00R) on a $92.73 balance, adhering to capital preservation limits, but ATR buffer placement was too tight relative to JD10's synthetic jump volatility profile, leaving no room for standard noise.
+- **Council Strategist Rule Mutation**: Enforce mandatory post-IDM sweep confirmation candles and widen M15 pullback ATR spacing on Jump indices to absorb micro-spikes.
+
+---
