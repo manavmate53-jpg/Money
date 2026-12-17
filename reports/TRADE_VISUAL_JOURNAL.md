@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-17 03:22:40 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-17 09:52:25 UTC*
+
+## Trade `TRD-20261217094735-CRAS`: **CRASH1000** — BULLISH (LOSS 🔴 -$1.44 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The Crash 1000 bullish continuation trade attempted to enter at 5632.62 following a minor pullback on M15. However, price lacked a clean sweep of external liquidity or a proper inducement purge prior to the entry, resulting in a premature entry within a congested internal range. | Lot size of 0.2 on a small account balance of $90.66 resulted in high percentage risk exposure. Stop loss placement was too tight relative to the intrinsic spike volatility of Crash indices, inviting an early stop-out before the structural move could develop.*
+- **Algorithm Delta**: `Mandate a verified sweep of internal inducement lows and a minimum of 3 confirmation candles closing in the direction of the HTF bias before triggering entries on synthetic indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261217094735-CRAS/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261217094735-CRAS/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261217094735-CRAS/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261217094735-CRAS/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261217094735-CRAS/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261217094735-CRAS/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261217024758-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.14 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

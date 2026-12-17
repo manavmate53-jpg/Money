@@ -683,3 +683,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce a mandatory M15 candle close confirmation past the inducement level and require a minimum ATR buffer of 0.50 on stop-loss placements for all Jump indices to prevent noise stop-outs.
 
 ---
+
+### [2026-12-17 09:52:25 UTC] CRASH1000 — LOSS ($-1.44 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The Crash 1000 bullish continuation trade attempted to enter at 5632.62 following a minor pullback on M15. However, price lacked a clean sweep of external liquidity or a proper inducement purge prior to the entry, resulting in a premature entry within a congested internal range.
+- **Risk Critic**: Lot size of 0.2 on a small account balance of $90.66 resulted in high percentage risk exposure. Stop loss placement was too tight relative to the intrinsic spike volatility of Crash indices, inviting an early stop-out before the structural move could develop.
+- **Council Strategist Rule Mutation**: Mandate a verified sweep of internal inducement lows and a minimum of 3 confirmation candles closing in the direction of the HTF bias before triggering entries on synthetic indices.
+
+---
