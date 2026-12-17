@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-17 01:32:01 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-17 02:52:32 UTC*
+
+## Trade `TRD-20261217024758-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.14 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The JD10 bearish trade attempted to ride a continuation leg using SMC_ICT on H4, H1, and M15 timeframes. While the macro trend was clearly bearish, the entry suffered from a premature engagement without waiting for a confirmed internal range liquidity sweep or proper displacement candle close, resulting in a stop-out before the downward expansion materialized. | Risk exposure was well-managed with a lot size of 0.01 on a $91.80 account, risking only 1.2% of total capital (-$1.14). However, the stop-loss placement at 86124.16 was too tight given the volatility profile of Jump indices, leaving insufficient ATR spacing to absorb routine market noise prior to continuation.*
+- **Algorithm Delta**: `Enforce a mandatory M15 candle close confirmation past the inducement level and require a minimum ATR buffer of 0.50 on stop-loss placements for all Jump indices to prevent noise stop-outs.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261217024758-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261217024758-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261217024758-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261217024758-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261217024758-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261217024758-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261215223249-JD10`: **JD10** — BEARISH (LOSS 🔴 -$0.93 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
