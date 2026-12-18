@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-18 07:37:20 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-18 07:52:25 UTC*
 
 ## Trade `TRD-20261218073342-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
@@ -11,6 +11,19 @@
 | **H4** | ![H4 Before](data/trade_charts/TRD-20261218073342-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261218073342-1HZ7/AFTER_H4.png) |
 | **H1** | ![H1 Before](data/trade_charts/TRD-20261218073342-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261218073342-1HZ7/AFTER_H1.png) |
 | **M15** | ![M15 Before](data/trade_charts/TRD-20261218073342-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261218073342-1HZ7/AFTER_M15.png) |
+
+---
+
+## Trade `TRD-20261218074740-1HZ7`: **1HZ75V** — BULLISH (LOSS 🔴 -$1.23 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The bullish market structure showed clear expansion on H1/M15, but the entry at 3091.52 experienced a sharp pullback that tapped the invalidation stop-loss at 3066.99 before continuing upward expansion. | Lot size of 0.05 on an $89.46 account allocated 1.38 used fund, resulting in a 1.37% account draw on a single -1.00R stop-out, which is acceptable but leaves very narrow room for volatility expansion spikes.*
+- **Algorithm Delta**: `Enforce mandatory wider ATR stop-loss cushioning on 1HZ75V synthetic index trades to prevent normal structural noise and rapid wick retests from prematurely triggering stop-losses.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261218074740-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261218074740-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261218074740-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261218074740-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261218074740-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261218074740-1HZ7/AFTER_M15.png) |
 
 ---
 

@@ -699,3 +699,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Maintain profit-lock protection but widen the trailing ATR buffer on synthetic indices to prevent premature exits during normal M15 retracement volatility before full target delivery.
 
 ---
+
+### [2026-12-18 07:52:25 UTC] 1HZ75V — LOSS ($-1.23 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The bullish market structure showed clear expansion on H1/M15, but the entry at 3091.52 experienced a sharp pullback that tapped the invalidation stop-loss at 3066.99 before continuing upward expansion.
+- **Risk Critic**: Lot size of 0.05 on an $89.46 account allocated 1.38 used fund, resulting in a 1.37% account draw on a single -1.00R stop-out, which is acceptable but leaves very narrow room for volatility expansion spikes.
+- **Council Strategist Rule Mutation**: Enforce mandatory wider ATR stop-loss cushioning on 1HZ75V synthetic index trades to prevent normal structural noise and rapid wick retests from prematurely triggering stop-losses.
+
+---
