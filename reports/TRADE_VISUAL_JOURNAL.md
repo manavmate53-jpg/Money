@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-18 02:32:26 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-18 07:37:20 UTC*
+
+## Trade `TRD-20261218073342-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4, H1, and M15 timeframes reflect a well-established bullish market structure with clean higher highs and higher lows. The trade captured a textbook limit pullback into an unmitigated order block following internal range liquidity accumulation. Although it closed prematurely via profit-lock SL for +0.25R, structural alignment was pristine. | The position adhered to sound bankroll discipline using 0.05 lots on an $89.22 fund, keeping used margin minimal at $1.28. However, the profit-lock stop loss mechanism cut the trade short of its planned 3.8R target, yielding only 0.25R. Volatility spacing on 1HZ75V was respected, but tightening trailing stops too aggressively risks choking viable expansion moves.*
+- **Algorithm Delta**: `Maintain profit-lock protection but widen the trailing ATR buffer on synthetic indices to prevent premature exits during normal M15 retracement volatility before full target delivery.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261218073342-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261218073342-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261218073342-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261218073342-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261218073342-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261218073342-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261217094735-CRAS`: **CRASH1000** — BULLISH (LOSS 🔴 -$1.44 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

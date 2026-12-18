@@ -52,7 +52,7 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 0,
+      "trades_since_mutation": 1,
       "losses_in_batch": 0,
       "pending_recommendations": [],
       "last_mutated_at": "2026-12-13T12:22:25.943527+00:00"
@@ -135,6 +135,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-18T07:37:20.576431+00:00",
+      "trade_id": "TRD-20261218073342-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 1,
+      "edge_class": "EQH_SWEEP_IDM_OB",
+      "flaw_detected": "NONE",
+      "rule": "Maintain profit-lock protection but widen the trailing ATR buffer on synthetic indices to prevent premature exits during normal M15 retracement volatility before full target delivery."
+    },
     {
       "timestamp": "2026-12-17T09:52:25.481603+00:00",
       "trade_id": "TRD-20261217094735-CRAS",
@@ -302,18 +314,6 @@
       "edge_class": "PRE_IDM_NONE",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Mandate that no limit pullback order be executed without a confirmed M15 inducement sweep and at least 3 displacement candles respecting the H4 bias."
-    },
-    {
-      "timestamp": "2026-12-10T18:37:35.655756+00:00",
-      "trade_id": "TRD-20261210183237-1HZ7",
-      "symbol": "1HZ75V",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 5,
-      "edge_class": "EQH_SWEEP_IDM_OB",
-      "flaw_detected": "NONE",
-      "rule": "Refine the break-even and profit-locking mechanism to allow price at least 1.0R of unhindered expansion before activating tight structural trailing stops."
     }
   ],
   "council_mutation_audit": [
@@ -810,7 +810,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-17T09:52:25.481603+00:00",
+  "updated_at": "2026-12-18T07:37:20.576431+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

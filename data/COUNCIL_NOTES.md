@@ -691,3 +691,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Mandate a verified sweep of internal inducement lows and a minimum of 3 confirmation candles closing in the direction of the HTF bias before triggering entries on synthetic indices.
 
 ---
+
+### [2026-12-18 07:37:20 UTC] 1HZ75V — WIN ($+0.24 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4, H1, and M15 timeframes reflect a well-established bullish market structure with clean higher highs and higher lows. The trade captured a textbook limit pullback into an unmitigated order block following internal range liquidity accumulation. Although it closed prematurely via profit-lock SL for +0.25R, structural alignment was pristine.
+- **Risk Critic**: The position adhered to sound bankroll discipline using 0.05 lots on an $89.22 fund, keeping used margin minimal at $1.28. However, the profit-lock stop loss mechanism cut the trade short of its planned 3.8R target, yielding only 0.25R. Volatility spacing on 1HZ75V was respected, but tightening trailing stops too aggressively risks choking viable expansion moves.
+- **Council Strategist Rule Mutation**: Maintain profit-lock protection but widen the trailing ATR buffer on synthetic indices to prevent premature exits during normal M15 retracement volatility before full target delivery.
+
+---
