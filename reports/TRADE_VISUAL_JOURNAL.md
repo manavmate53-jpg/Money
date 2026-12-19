@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-19 02:23:37 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-19 06:27:33 UTC*
+
+## Trade `TRD-20261219061716-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.44 / +0.76R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 shows overall macro bearish structure with recent corrective impulses. On M15, price swept local sell-side liquidity before staging a minor displacement upward into an unmitigated order block, confirming a valid internal market structure shift. | Lot size of 1.6 on an $88.23 account fund is highly aggressive, exposing the portfolio to severe drawdown risk on synthetic volatility spikes, though the profit-lock SL successfully secured +0.76R.*
+- **Algorithm Delta**: `Enforce strict position sizing caps limiting utilized risk to a maximum of 1.0 percent of total fund per trade to mitigate jump-index volatility blow-ups.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261219061716-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261219061716-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261219061716-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261219061716-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261219061716-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261219061716-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261218073342-1HZ7`: **1HZ75V** — BULLISH (WIN 🟢 +$0.24 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

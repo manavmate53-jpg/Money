@@ -707,3 +707,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce mandatory wider ATR stop-loss cushioning on 1HZ75V synthetic index trades to prevent normal structural noise and rapid wick retests from prematurely triggering stop-losses.
 
 ---
+
+### [2026-12-19 06:27:33 UTC] JD100 — WIN ($+0.44 / +0.76R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 shows overall macro bearish structure with recent corrective impulses. On M15, price swept local sell-side liquidity before staging a minor displacement upward into an unmitigated order block, confirming a valid internal market structure shift.
+- **Risk Critic**: Lot size of 1.6 on an $88.23 account fund is highly aggressive, exposing the portfolio to severe drawdown risk on synthetic volatility spikes, though the profit-lock SL successfully secured +0.76R.
+- **Council Strategist Rule Mutation**: Enforce strict position sizing caps limiting utilized risk to a maximum of 1.0 percent of total fund per trade to mitigate jump-index volatility blow-ups.
+
+---
