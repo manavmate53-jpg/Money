@@ -715,3 +715,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict position sizing caps limiting utilized risk to a maximum of 1.0 percent of total fund per trade to mitigate jump-index volatility blow-ups.
 
 ---
+
+### [2026-12-19 19:27:37 UTC] 1HZ75V — WIN ($+0.28 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a bearish continuation move following an internal range liquidity raid on 1HZ75V. Price swept an established high, formed a market structure shift (MSS) on the M15 timeframe, and delivered downwards into the unmitigated order block (OB). Although structurally sound, the trade was prematurely cut short due to aggressive trail protection.
+- **Risk Critic**: The trade realized only 0.25R despite a planned 3.8R due to early profit-lock stop adjustments that triggered on minor noise. While capital discipline and risk per trade (0.05 lot on ~$88 fund) were adequately managed, the tight trailing mechanism hindered full capture of the expansion move.
+- **Council Strategist Rule Mutation**: Require M15 structural displacement confirmation prior to ratcheting break-even stop past 0.5R, allowing trades to breathe through initial volatility noise.
+
+---

@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-19 06:27:33 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-19 19:27:37 UTC*
+
+## Trade `TRD-20261219191718-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.28 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a bearish continuation move following an internal range liquidity raid on 1HZ75V. Price swept an established high, formed a market structure shift (MSS) on the M15 timeframe, and delivered downwards into the unmitigated order block (OB). Although structurally sound, the trade was prematurely cut short due to aggressive trail protection. | The trade realized only 0.25R despite a planned 3.8R due to early profit-lock stop adjustments that triggered on minor noise. While capital discipline and risk per trade (0.05 lot on ~$88 fund) were adequately managed, the tight trailing mechanism hindered full capture of the expansion move.*
+- **Algorithm Delta**: `Require M15 structural displacement confirmation prior to ratcheting break-even stop past 0.5R, allowing trades to breathe through initial volatility noise.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261219191718-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261219191718-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261219191718-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261219191718-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261219191718-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261219191718-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261219061716-JD10`: **JD100** — BULLISH (WIN 🟢 +$0.44 / +0.76R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
