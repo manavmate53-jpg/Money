@@ -1,5 +1,5 @@
 # 🔴 LOSS LEDGER (POST-MORTEM & LOSS AUDIT REPOSITORY)
-*Auto-generated from `losing_trades` SQLite table | Refreshed: 2026-12-18 07:52:25 UTC*
+*Auto-generated from `losing_trades` SQLite table | Refreshed: 2026-12-19 01:32:09 UTC*
 **Total Realized Loss**: `-$27.67` across `30` losing setups
 
 | Trade ID | Symbol | Dir | Lot | Entry ➔ Exit | Realized R | Net Loss | Pre-Fund | Post-Fund | 5W Root Cause | What Improved? |
