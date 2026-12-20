@@ -723,3 +723,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Require M15 structural displacement confirmation prior to ratcheting break-even stop past 0.5R, allowing trades to breathe through initial volatility noise.
 
 ---
+
+### [2026-12-20 07:07:39 UTC] JD10 — WIN ($+0.21 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts demonstrate a well-defined bearish trend across the JD10 asset. Entry executed cleanly on a limit pullback into a premium unmitigated M15 order block following a structural inducement sweep. Price progressed partially in favor before triggering a profit-lock stopout, securing a modest win.
+- **Risk Critic**: Bankroll protection functioned as designed, locking in +0.25R via dynamic trailing stops to prevent giveback on high-volatility Jump indices. Margin utilization remained conservative (2.39 USD used out of 88.95 USD total fund).
+- **Council Strategist Rule Mutation**: Refine the profit-lock trigger threshold to allow a minimum of 0.5R excursion before engaging break-even ratcheting to prevent premature truncation of winning trades.
+
+---

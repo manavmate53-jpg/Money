@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-20 02:02:23 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-20 07:07:39 UTC*
+
+## Trade `TRD-20261220054723-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.21 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `1.0 hrs`
+- **5W Summary**: *The H4 and H1 charts demonstrate a well-defined bearish trend across the JD10 asset. Entry executed cleanly on a limit pullback into a premium unmitigated M15 order block following a structural inducement sweep. Price progressed partially in favor before triggering a profit-lock stopout, securing a modest win. | Bankroll protection functioned as designed, locking in +0.25R via dynamic trailing stops to prevent giveback on high-volatility Jump indices. Margin utilization remained conservative (2.39 USD used out of 88.95 USD total fund).*
+- **Algorithm Delta**: `Refine the profit-lock trigger threshold to allow a minimum of 0.5R excursion before engaging break-even ratcheting to prevent premature truncation of winning trades.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261220054723-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261220054723-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261220054723-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261220054723-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261220054723-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261220054723-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261219191718-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.28 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
