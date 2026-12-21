@@ -731,3 +731,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Refine the profit-lock trigger threshold to allow a minimum of 0.5R excursion before engaging break-even ratcheting to prevent premature truncation of winning trades.
 
 ---
+
+### [2026-12-21 04:07:26 UTC] JD75 — LOSS ($-0.43 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 chart displays a macro downtrend with recent attempts to form a local base. The M15 execution timeframe showed a premature limit pullback entry into an unconfirmed POI without sufficient structural displacement or confirmation candles following the inducement sweep.
+- **Risk Critic**: The trade utilized 0.016 lots on an $89.16 total fund with a 1.02 fund allocation, which is appropriate for risk control, but the stop loss placement at 3022.01 failed to account for M15 volatility spacing and was quickly breached within a 0.2-hour hold duration.
+- **Council Strategist Rule Mutation**: Enforce strict M15 candle close confirmation and minimum sweep candle count before allowing any limit pullback execution on synthetic indices.
+
+---

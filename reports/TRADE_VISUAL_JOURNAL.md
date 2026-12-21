@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-21 02:24:50 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-21 04:07:26 UTC*
+
+## Trade `TRD-20261221040222-JD75`: **JD75** — BULLISH (LOSS 🔴 -$0.43 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 chart displays a macro downtrend with recent attempts to form a local base. The M15 execution timeframe showed a premature limit pullback entry into an unconfirmed POI without sufficient structural displacement or confirmation candles following the inducement sweep. | The trade utilized 0.016 lots on an $89.16 total fund with a 1.02 fund allocation, which is appropriate for risk control, but the stop loss placement at 3022.01 failed to account for M15 volatility spacing and was quickly breached within a 0.2-hour hold duration.*
+- **Algorithm Delta**: `Enforce strict M15 candle close confirmation and minimum sweep candle count before allowing any limit pullback execution on synthetic indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261221040222-JD75/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261221040222-JD75/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261221040222-JD75/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261221040222-JD75/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261221040222-JD75/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261221040222-JD75/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261220054723-JD10`: **JD10** — BEARISH (WIN 🟢 +$0.21 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `1.0 hrs`

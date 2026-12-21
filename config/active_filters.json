@@ -36,8 +36,9 @@
     },
     "JD75": {
       "min_sweep_confirmation_candles": 3,
-      "min_rr_ratio": 2.5,
-      "entry_zone_m15_atr_width": 0.5
+      "min_rr_ratio": 3.0,
+      "entry_zone_m15_atr_width": 0.562,
+      "atr_sl_buffer_multiplier": 0.65
     },
     "CRASH1000": {
       "min_sweep_confirmation_candles": 2,
@@ -72,32 +73,10 @@
       "last_mutated_at": "2026-12-12T09:02:21.501583+00:00"
     },
     "JD75": {
-      "trades_since_mutation": 4,
-      "losses_in_batch": 3,
-      "pending_recommendations": [
-        {
-          "recommended_min_sweep_candles": 3,
-          "recommended_min_rr": 2.5,
-          "recommended_pullback_atr_width": 0.75,
-          "recommended_knn_min_win_rate": 0.52,
-          "flaw": "PRE_INDUCEMENT_TRAP"
-        },
-        {
-          "recommended_min_sweep_candles": 3,
-          "recommended_min_rr": 2.5,
-          "recommended_pullback_atr_width": 0.5,
-          "recommended_knn_min_win_rate": 0.52,
-          "flaw": "PRE_INDUCEMENT_TRAP"
-        },
-        {
-          "recommended_min_sweep_candles": 3,
-          "recommended_min_rr": 2.5,
-          "recommended_pullback_atr_width": 0.5,
-          "recommended_knn_min_win_rate": 0.52,
-          "flaw": "JUMP_SPIKE_STOPOUT"
-        }
-      ],
-      "last_mutated_at": "2026-12-04T12:37:01.871646+00:00"
+      "trades_since_mutation": 0,
+      "losses_in_batch": 0,
+      "pending_recommendations": [],
+      "last_mutated_at": "2026-12-21T04:07:26.678090+00:00"
     },
     "CRASH1000": {
       "trades_since_mutation": 3,
@@ -143,6 +122,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-21T04:07:26.678090+00:00",
+      "trade_id": "TRD-20261221040222-JD75",
+      "symbol": "JD75",
+      "outcome": "LOSS",
+      "speed": "SPEED_2_HARD_FILTER_MUTATION",
+      "hard_filter_mutated": true,
+      "cluster_trade_count": 5,
+      "edge_class": "PRE_IDM_NONE",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Enforce strict M15 candle close confirmation and minimum sweep candle count before allowing any limit pullback execution on synthetic indices."
+    },
     {
       "timestamp": "2026-12-20T07:07:39.800355+00:00",
       "trade_id": "TRD-20261220054723-JD10",
@@ -310,21 +301,69 @@
       "edge_class": "EQH_SWEEP_IDM_OB",
       "flaw_detected": "NONE",
       "rule": "Refine the trailing profit-lock mechanism on synthetic indices to delay break-even activation until price crosses 1.25R, preventing premature truncation of high-probability SMC limit pullback setups."
-    },
-    {
-      "timestamp": "2026-12-12T18:07:12.347495+00:00",
-      "trade_id": "TRD-20261212180235-1HZ7",
-      "symbol": "1HZ75V",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 2,
-      "edge_class": "EQH_SWEEP_IDM_OB",
-      "flaw_detected": "PRE_INDUCEMENT_TRAP",
-      "rule": "Enforce strict M15 candle close confirmation and displacement prior to POI limit order execution to prevent premature entry traps."
     }
   ],
   "council_mutation_audit": [
+    {
+      "timestamp": "2026-12-21T04:07:26.678153+00:00",
+      "trade_id": "TRD-20261221040222-JD75",
+      "symbol": "JD75",
+      "scope": "global",
+      "parameter": "knn_min_win_rate",
+      "before": 0.55,
+      "requested": 0.55,
+      "after": 0.55,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-21T04:07:26.678130+00:00",
+      "trade_id": "TRD-20261221040222-JD75",
+      "symbol": "JD75",
+      "scope": "symbol_overrides.JD75",
+      "parameter": "atr_sl_buffer_multiplier",
+      "before": 0.5,
+      "requested": 0.65,
+      "after": 0.65,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-21T04:07:26.678130+00:00",
+      "trade_id": "TRD-20261221040222-JD75",
+      "symbol": "JD75",
+      "scope": "symbol_overrides.JD75",
+      "parameter": "entry_zone_m15_atr_width",
+      "before": 0.5,
+      "requested": 0.562,
+      "after": 0.562,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-21T04:07:26.678130+00:00",
+      "trade_id": "TRD-20261221040222-JD75",
+      "symbol": "JD75",
+      "scope": "symbol_overrides.JD75",
+      "parameter": "min_rr_ratio",
+      "before": 2.5,
+      "requested": 3.0,
+      "after": 3.0,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-21T04:07:26.678130+00:00",
+      "trade_id": "TRD-20261221040222-JD75",
+      "symbol": "JD75",
+      "scope": "symbol_overrides.JD75",
+      "parameter": "min_sweep_confirmation_candles",
+      "before": 3,
+      "requested": 3,
+      "after": 3,
+      "clamped": false,
+      "status": "APPLIED"
+    },
     {
       "timestamp": "2026-12-13T18:56:44.697788+00:00",
       "trade_id": "TRD-20261213173334-JD10",
@@ -818,7 +857,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-20T07:07:39.800355+00:00",
+  "updated_at": "2026-12-21T04:07:26.678090+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
