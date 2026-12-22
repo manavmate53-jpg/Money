@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-22 01:32:16 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-22 02:22:37 UTC*
+
+## Trade `TRD-20261222021739-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.27 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a bearish continuation sequence following a liquidity grab at internal range highs. On M15, price delivered into an unmitigated order block with proper inducement sweep before expanding downward, validating the SMC_ICT methodology. | The trade managed capital appropriately using a 0.05 lot size on an $88.73 account fund, with profit-lock trailing protection successfully locking in +0.25R when momentum showed early exhaustion.*
+- **Algorithm Delta**: `Maintain strict adherence to the profit-lock stop-loss ratcheting mechanism on synthetic indices when initial expansion velocity stalls below 1.0R.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261222021739-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261222021739-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261222021739-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261222021739-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261222021739-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261222021739-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261221040222-JD75`: **JD75** — BULLISH (LOSS 🔴 -$0.43 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

@@ -739,3 +739,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict M15 candle close confirmation and minimum sweep candle count before allowing any limit pullback execution on synthetic indices.
 
 ---
+
+### [2026-12-22 02:22:37 UTC] 1HZ75V — WIN ($+0.27 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a bearish continuation sequence following a liquidity grab at internal range highs. On M15, price delivered into an unmitigated order block with proper inducement sweep before expanding downward, validating the SMC_ICT methodology.
+- **Risk Critic**: The trade managed capital appropriately using a 0.05 lot size on an $88.73 account fund, with profit-lock trailing protection successfully locking in +0.25R when momentum showed early exhaustion.
+- **Council Strategist Rule Mutation**: Maintain strict adherence to the profit-lock stop-loss ratcheting mechanism on synthetic indices when initial expansion velocity stalls below 1.0R.
+
+---

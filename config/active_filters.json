@@ -53,7 +53,7 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 3,
+      "trades_since_mutation": 4,
       "losses_in_batch": 1,
       "pending_recommendations": [
         {
@@ -122,6 +122,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-22T02:22:37.343936+00:00",
+      "trade_id": "TRD-20261222021739-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 4,
+      "edge_class": "EQH_SWEEP_IDM_OB",
+      "flaw_detected": "NONE",
+      "rule": "Maintain strict adherence to the profit-lock stop-loss ratcheting mechanism on synthetic indices when initial expansion velocity stalls below 1.0R."
+    },
     {
       "timestamp": "2026-12-21T04:07:26.678090+00:00",
       "trade_id": "TRD-20261221040222-JD75",
@@ -289,18 +301,6 @@
       "edge_class": "PRE_IDM_NONE",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Enforce strict M15 inducement clearance and a mandatory 3-candle confirmation sequence prior to entering any SMC liquidity POI."
-    },
-    {
-      "timestamp": "2026-12-13T10:52:19.679776+00:00",
-      "trade_id": "TRD-20261213104730-1HZ7",
-      "symbol": "1HZ75V",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 3,
-      "edge_class": "EQH_SWEEP_IDM_OB",
-      "flaw_detected": "NONE",
-      "rule": "Refine the trailing profit-lock mechanism on synthetic indices to delay break-even activation until price crosses 1.25R, preventing premature truncation of high-probability SMC limit pullback setups."
     }
   ],
   "council_mutation_audit": [
@@ -857,7 +857,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-21T04:07:26.678090+00:00",
+  "updated_at": "2026-12-22T02:22:37.343936+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,
