@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-22 03:59:55 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-22 08:07:28 UTC*
+
+## Trade `TRD-20261222080306-1HZ7`: **1HZ75V** — BEARISH (LOSS 🔴 -$1.03 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts exhibit a strong structural bearish trend, but the M15 execution timeframe showed a sharp momentum bounce directly from an unmitigated low without building proper pre-inducement liquidity sweeps, leading to a premature entry into a minor POI. | With an account fund of $89.00, utilizing 0.05 lots resulted in a realized risk of -$1.03 (-1.00R). Stop loss placement was too tight relative to the intrinsic jump-index volatility profile on 1HZ75V, causing an immediate stop-out on standard market noise before continuation could occur.*
+- **Algorithm Delta**: `Enforce a mandatory minimum ATR-based buffer and require at least one confirmed internal range liquidity sweep before engaging limit pullback entries on synthetic volatility indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261222080306-1HZ7/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261222080306-1HZ7/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261222080306-1HZ7/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261222080306-1HZ7/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261222080306-1HZ7/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261222080306-1HZ7/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261222021739-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.27 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

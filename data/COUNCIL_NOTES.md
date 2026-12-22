@@ -747,3 +747,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Maintain strict adherence to the profit-lock stop-loss ratcheting mechanism on synthetic indices when initial expansion velocity stalls below 1.0R.
 
 ---
+
+### [2026-12-22 08:07:27 UTC] 1HZ75V — LOSS ($-1.03 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts exhibit a strong structural bearish trend, but the M15 execution timeframe showed a sharp momentum bounce directly from an unmitigated low without building proper pre-inducement liquidity sweeps, leading to a premature entry into a minor POI.
+- **Risk Critic**: With an account fund of $89.00, utilizing 0.05 lots resulted in a realized risk of -$1.03 (-1.00R). Stop loss placement was too tight relative to the intrinsic jump-index volatility profile on 1HZ75V, causing an immediate stop-out on standard market noise before continuation could occur.
+- **Council Strategist Rule Mutation**: Enforce a mandatory minimum ATR-based buffer and require at least one confirmed internal range liquidity sweep before engaging limit pullback entries on synthetic volatility indices.
+
+---
