@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-22 08:07:28 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-22 11:12:54 UTC*
+
+## Trade `TRD-20261222110748-JD10`: **JD10** — BULLISH (LOSS 🔴 -$0.95 / -1.00R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a macro downtrend with recent minor corrective bounces. The bot entered a bullish limit pullback on JD10 into an untested M15 order block without proper confirmation, falling victim to a premature entry against the dominant HTF bearish bias. | Risk was appropriately kept small at 0.01 lots risking $0.95 (approx 1.08% of total fund), but the setup suffered from ignoring HTF context and entering without a confirmed displacement or sweep of external range liquidity.*
+- **Algorithm Delta**: `Enforce strict HTF alignment filtering by prohibiting bullish limit entries on assets exhibiting a macro daily and H4 downtrend unless an external sell-side liquidity sweep and verified CHoCH are confirmed.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261222110748-JD10/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261222110748-JD10/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261222110748-JD10/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261222110748-JD10/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261222110748-JD10/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261222110748-JD10/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261222080306-1HZ7`: **1HZ75V** — BEARISH (LOSS 🔴 -$1.03 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`

@@ -49,7 +49,7 @@
       "min_sweep_confirmation_candles": 3,
       "min_rr_ratio": 3.0,
       "entry_zone_m15_atr_width": 0.5,
-      "atr_sl_buffer_multiplier": 0.65
+      "atr_sl_buffer_multiplier": 0.8
     }
   },
   "filter_mutation_state": {
@@ -93,28 +93,25 @@
       "last_mutated_at": null
     },
     "JD10": {
-      "trades_since_mutation": 4,
-      "losses_in_batch": 2,
-      "pending_recommendations": [
-        {
-          "recommended_min_sweep_candles": 3,
-          "recommended_min_rr": 2.5,
-          "recommended_pullback_atr_width": 0.5,
-          "recommended_knn_min_win_rate": 0.52,
-          "flaw": "JUMP_SPIKE_STOPOUT"
-        },
-        {
-          "recommended_min_sweep_candles": 3,
-          "recommended_min_rr": 2.5,
-          "recommended_pullback_atr_width": 0.5,
-          "recommended_knn_min_win_rate": 0.55,
-          "flaw": "PRE_INDUCEMENT_TRAP"
-        }
-      ],
-      "last_mutated_at": "2026-12-13T18:56:44.697741+00:00"
+      "trades_since_mutation": 0,
+      "losses_in_batch": 0,
+      "pending_recommendations": [],
+      "last_mutated_at": "2026-12-22T11:12:54.665989+00:00"
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-22T11:12:54.665989+00:00",
+      "trade_id": "TRD-20261222110748-JD10",
+      "symbol": "JD10",
+      "outcome": "LOSS",
+      "speed": "SPEED_2_HARD_FILTER_MUTATION",
+      "hard_filter_mutated": true,
+      "cluster_trade_count": 5,
+      "edge_class": "PRE_IDM_NONE",
+      "flaw_detected": "PRE_INDUCEMENT_TRAP",
+      "rule": "Enforce strict HTF alignment filtering by prohibiting bullish limit entries on assets exhibiting a macro daily and H4 downtrend unless an external sell-side liquidity sweep and verified CHoCH are confirmed."
+    },
     {
       "timestamp": "2026-12-22T08:07:28.002425+00:00",
       "trade_id": "TRD-20261222080306-1HZ7",
@@ -282,21 +279,69 @@
       "edge_class": "PRIMEFX_SWEEP_POI_WIN",
       "flaw_detected": "NONE",
       "rule": "Reinforce SMC_ICT weighting on JD10 during current regime."
-    },
-    {
-      "timestamp": "2026-12-13T12:22:25.943527+00:00",
-      "trade_id": "TRD-20261213121722-1HZ7",
-      "symbol": "1HZ75V",
-      "outcome": "LOSS",
-      "speed": "SPEED_2_HARD_FILTER_MUTATION",
-      "hard_filter_mutated": true,
-      "cluster_trade_count": 5,
-      "edge_class": "PRE_IDM_NONE",
-      "flaw_detected": "PRE_INDUCEMENT_TRAP",
-      "rule": "Mandate a minimum of 3 confirmation candles following an inducement sweep before entering on M15 POI, and enforce wider ATR buffers on volatile synthetic indices."
     }
   ],
   "council_mutation_audit": [
+    {
+      "timestamp": "2026-12-22T11:12:54.666052+00:00",
+      "trade_id": "TRD-20261222110748-JD10",
+      "symbol": "JD10",
+      "scope": "global",
+      "parameter": "knn_min_win_rate",
+      "before": 0.55,
+      "requested": 0.55,
+      "after": 0.55,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-22T11:12:54.666026+00:00",
+      "trade_id": "TRD-20261222110748-JD10",
+      "symbol": "JD10",
+      "scope": "symbol_overrides.JD10",
+      "parameter": "atr_sl_buffer_multiplier",
+      "before": 0.65,
+      "requested": 0.8,
+      "after": 0.8,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-22T11:12:54.666026+00:00",
+      "trade_id": "TRD-20261222110748-JD10",
+      "symbol": "JD10",
+      "scope": "symbol_overrides.JD10",
+      "parameter": "entry_zone_m15_atr_width",
+      "before": 0.5,
+      "requested": 0.5,
+      "after": 0.5,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-22T11:12:54.666026+00:00",
+      "trade_id": "TRD-20261222110748-JD10",
+      "symbol": "JD10",
+      "scope": "symbol_overrides.JD10",
+      "parameter": "min_rr_ratio",
+      "before": 3.0,
+      "requested": 3.0,
+      "after": 3.0,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-22T11:12:54.666026+00:00",
+      "trade_id": "TRD-20261222110748-JD10",
+      "symbol": "JD10",
+      "scope": "symbol_overrides.JD10",
+      "parameter": "min_sweep_confirmation_candles",
+      "before": 3,
+      "requested": 3,
+      "after": 3,
+      "clamped": false,
+      "status": "APPLIED"
+    },
     {
       "timestamp": "2026-12-22T08:07:28.002483+00:00",
       "trade_id": "TRD-20261222080306-1HZ7",
@@ -836,69 +881,9 @@
       "after": 0.35,
       "clamped": false,
       "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-11-30T16:21:58.105336+00:00",
-      "trade_id": "TRD-20261130161648-JD75",
-      "symbol": "JD75",
-      "scope": "symbol_overrides.JD75",
-      "parameter": "min_rr_ratio",
-      "before": 2.0,
-      "requested": 2.0,
-      "after": 2.0,
-      "clamped": false,
-      "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-11-30T16:21:58.105336+00:00",
-      "trade_id": "TRD-20261130161648-JD75",
-      "symbol": "JD75",
-      "scope": "symbol_overrides.JD75",
-      "parameter": "min_sweep_confirmation_candles",
-      "before": 2,
-      "requested": 2,
-      "after": 2,
-      "clamped": false,
-      "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-11-30T02:46:51.486716+00:00",
-      "trade_id": "TRD-20261130014652-JD10",
-      "symbol": "JD100",
-      "scope": "global",
-      "parameter": "knn_min_win_rate",
-      "before": 0.42,
-      "requested": 0.42,
-      "after": 0.42,
-      "clamped": false,
-      "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-11-30T02:46:51.486696+00:00",
-      "trade_id": "TRD-20261130014652-JD10",
-      "symbol": "JD100",
-      "scope": "symbol_overrides.JD100",
-      "parameter": "entry_zone_m15_atr_width",
-      "before": 0.35,
-      "requested": 0.35,
-      "after": 0.35,
-      "clamped": false,
-      "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-11-30T02:46:51.486696+00:00",
-      "trade_id": "TRD-20261130014652-JD10",
-      "symbol": "JD100",
-      "scope": "symbol_overrides.JD100",
-      "parameter": "min_rr_ratio",
-      "before": 2.0,
-      "requested": 2.0,
-      "after": 2.0,
-      "clamped": false,
-      "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-22T08:07:28.002425+00:00",
+  "updated_at": "2026-12-22T11:12:54.665989+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

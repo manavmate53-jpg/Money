@@ -755,3 +755,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce a mandatory minimum ATR-based buffer and require at least one confirmed internal range liquidity sweep before engaging limit pullback entries on synthetic volatility indices.
 
 ---
+
+### [2026-12-22 11:12:54 UTC] JD10 — LOSS ($-0.95 / -1.00R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a macro downtrend with recent minor corrective bounces. The bot entered a bullish limit pullback on JD10 into an untested M15 order block without proper confirmation, falling victim to a premature entry against the dominant HTF bearish bias.
+- **Risk Critic**: Risk was appropriately kept small at 0.01 lots risking $0.95 (approx 1.08% of total fund), but the setup suffered from ignoring HTF context and entering without a confirmed displacement or sweep of external range liquidity.
+- **Council Strategist Rule Mutation**: Enforce strict HTF alignment filtering by prohibiting bullish limit entries on assets exhibiting a macro daily and H4 downtrend unless an external sell-side liquidity sweep and verified CHoCH are confirmed.
+
+---
