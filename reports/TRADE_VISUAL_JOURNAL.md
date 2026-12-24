@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-24 08:37:32 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-24 12:27:45 UTC*
+
+## Trade `TRD-20261224121801-CRAS`: **CRASH1000** — BEARISH (WIN 🟢 +$4.25 / +2.96R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
+- **5W Summary**: *The H4, H1, and M15 structures align correctly with a bearish continuation pattern. Price swept internal liquidity and returned cleanly to an unmitigated order block/POI before delivering aggressive downward displacement, successfully executing the bearish limit pullback setup. | Risk management was well controlled with a conservative risk-to-reward planned ratio of 2.96R. Capital exposure ($2.71 used fund out of $87.3 total) adhered to strict 5W bankroll rules, preventing over-leveraging and ensuring vault-level safety.*
+- **Algorithm Delta**: `Maintain strict limit pullback execution thresholds on CRASH1000 while ensuring M15 structural displacement validates entry candles.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261224121801-CRAS/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261224121801-CRAS/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261224121801-CRAS/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261224121801-CRAS/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261224121801-CRAS/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261224121801-CRAS/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261224071541-1HZ7`: **1HZ75V** — BEARISH (WIN 🟢 +$0.28 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `1.2 hrs`

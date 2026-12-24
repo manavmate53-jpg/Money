@@ -771,3 +771,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Increase the initial break-even activation threshold from 1.0R to 2.0R to allow high-confluence SMC setups to reach extended targets without getting clipped by early trailing stops.
 
 ---
+
+### [2026-12-24 12:27:44 UTC] CRASH1000 — WIN ($+4.25 / +2.96R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4, H1, and M15 structures align correctly with a bearish continuation pattern. Price swept internal liquidity and returned cleanly to an unmitigated order block/POI before delivering aggressive downward displacement, successfully executing the bearish limit pullback setup.
+- **Risk Critic**: Risk management was well controlled with a conservative risk-to-reward planned ratio of 2.96R. Capital exposure ($2.71 used fund out of $87.3 total) adhered to strict 5W bankroll rules, preventing over-leveraging and ensuring vault-level safety.
+- **Council Strategist Rule Mutation**: Maintain strict limit pullback execution thresholds on CRASH1000 while ensuring M15 structural displacement validates entry candles.
+
+---
