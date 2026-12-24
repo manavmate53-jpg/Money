@@ -54,7 +54,7 @@
   },
   "filter_mutation_state": {
     "1HZ75V": {
-      "trades_since_mutation": 0,
+      "trades_since_mutation": 1,
       "losses_in_batch": 0,
       "pending_recommendations": [],
       "last_mutated_at": "2026-12-22T08:07:28.002425+00:00"
@@ -100,6 +100,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-24T08:37:32.075936+00:00",
+      "trade_id": "TRD-20261224071541-1HZ7",
+      "symbol": "1HZ75V",
+      "outcome": "WIN",
+      "speed": "SPEED_1_WEIGHT_NUDGE",
+      "hard_filter_mutated": false,
+      "cluster_trade_count": 1,
+      "edge_class": "EQH_SWEEP_IDM_OB",
+      "flaw_detected": "NONE",
+      "rule": "Increase the initial break-even activation threshold from 1.0R to 2.0R to allow high-confluence SMC setups to reach extended targets without getting clipped by early trailing stops."
+    },
     {
       "timestamp": "2026-12-22T11:12:54.665989+00:00",
       "trade_id": "TRD-20261222110748-JD10",
@@ -267,18 +279,6 @@
       "edge_class": "PRE_IDM_NONE",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Enforce mandatory candle close confirmation past the M15 inducement level prior to limit order activation, and widen trailing profit-lock activation threshold to prevent premature stops on synthetic index noise."
-    },
-    {
-      "timestamp": "2026-12-13T17:32:58.651383+00:00",
-      "trade_id": "TRD-20261213150249-JD10",
-      "symbol": "JD10",
-      "outcome": "WIN",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 4,
-      "edge_class": "PRIMEFX_SWEEP_POI_WIN",
-      "flaw_detected": "NONE",
-      "rule": "Reinforce SMC_ICT weighting on JD10 during current regime."
     }
   ],
   "council_mutation_audit": [
@@ -883,7 +883,7 @@
       "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-22T11:12:54.665989+00:00",
+  "updated_at": "2026-12-24T08:37:32.075936+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

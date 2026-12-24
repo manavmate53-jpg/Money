@@ -763,3 +763,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Enforce strict HTF alignment filtering by prohibiting bullish limit entries on assets exhibiting a macro daily and H4 downtrend unless an external sell-side liquidity sweep and verified CHoCH are confirmed.
 
 ---
+
+### [2026-12-24 08:37:32 UTC] 1HZ75V — WIN ($+0.28 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts confirm a strong bearish institutional trend. Price respected premium supply zones and delivered a clean structural continuation downward. The entry executed on M15 via a limit pullback into an unmitigated order block following internal liquidity raid.
+- **Risk Critic**: The trade captured a minimal 0.25R profit due to an aggressive profit-lock stop loss mechanism. While capital was protected on a synthetic index with rapid volatility spikes, the premature trailing stop cut short a planned 4.05R move.
+- **Council Strategist Rule Mutation**: Increase the initial break-even activation threshold from 1.0R to 2.0R to allow high-confluence SMC setups to reach extended targets without getting clipped by early trailing stops.
+
+---
