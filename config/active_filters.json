@@ -21,6 +21,9 @@
     ],
     "JD10": [
       "RANDOM_WALK_CHOP"
+    ],
+    "CRASH1000": [
+      "RANDOM_WALK_CHOP"
     ]
   },
   "symbol_overrides": {
@@ -42,8 +45,9 @@
       "atr_sl_buffer_multiplier": 0.65
     },
     "CRASH1000": {
-      "min_sweep_confirmation_candles": 2,
-      "min_rr_ratio": 2.0
+      "min_sweep_confirmation_candles": 3,
+      "min_rr_ratio": 2.5,
+      "entry_zone_m15_atr_width": 0.425
     },
     "JD10": {
       "min_sweep_confirmation_candles": 3,
@@ -72,25 +76,10 @@
       "last_mutated_at": "2026-12-21T04:07:26.678090+00:00"
     },
     "CRASH1000": {
-      "trades_since_mutation": 4,
-      "losses_in_batch": 2,
-      "pending_recommendations": [
-        {
-          "recommended_min_sweep_candles": 2,
-          "recommended_min_rr": 2.0,
-          "recommended_pullback_atr_width": 0.35,
-          "recommended_knn_min_win_rate": 0.42,
-          "flaw": "PRE_INDUCEMENT_TRAP"
-        },
-        {
-          "recommended_min_sweep_candles": 3,
-          "recommended_min_rr": 2.5,
-          "recommended_pullback_atr_width": 0.5,
-          "recommended_knn_min_win_rate": 0.55,
-          "flaw": "PRE_INDUCEMENT_TRAP"
-        }
-      ],
-      "last_mutated_at": null
+      "trades_since_mutation": 0,
+      "losses_in_batch": 0,
+      "pending_recommendations": [],
+      "last_mutated_at": "2026-12-25T17:42:33.688740+00:00"
     },
     "JD10": {
       "trades_since_mutation": 1,
@@ -108,6 +97,18 @@
     }
   },
   "recent_mutations": [
+    {
+      "timestamp": "2026-12-25T17:42:33.688740+00:00",
+      "trade_id": "TRD-20261225170943-CRAS",
+      "symbol": "CRASH1000",
+      "outcome": "WIN",
+      "speed": "SPEED_2_HARD_FILTER_MUTATION",
+      "hard_filter_mutated": true,
+      "cluster_trade_count": 5,
+      "edge_class": "EQH_SWEEP_IDM_OB",
+      "flaw_detected": "NONE",
+      "rule": "Require a minimum of 3 consecutive M15 closing candles above the structural break level before validating limit pullback entries on synthetic volatility indices."
+    },
     {
       "timestamp": "2026-12-25T10:22:52.029633+00:00",
       "trade_id": "TRD-20261225101739-JD10",
@@ -275,21 +276,57 @@
       "edge_class": "PRE_IDM_NONE",
       "flaw_detected": "PRE_INDUCEMENT_TRAP",
       "rule": "Enforce a mandatory M15 candle close confirmation past the inducement level and require a minimum ATR buffer of 0.50 on stop-loss placements for all Jump indices to prevent noise stop-outs."
-    },
-    {
-      "timestamp": "2026-12-15T22:36:47.626029+00:00",
-      "trade_id": "TRD-20261215223249-JD10",
-      "symbol": "JD10",
-      "outcome": "LOSS",
-      "speed": "SPEED_1_WEIGHT_NUDGE",
-      "hard_filter_mutated": false,
-      "cluster_trade_count": 2,
-      "edge_class": "PRE_IDM_NONE",
-      "flaw_detected": "JUMP_SPIKE_STOPOUT",
-      "rule": "Enforce mandatory post-IDM sweep confirmation candles and widen M15 pullback ATR spacing on Jump indices to absorb micro-spikes."
     }
   ],
   "council_mutation_audit": [
+    {
+      "timestamp": "2026-12-25T17:42:33.688793+00:00",
+      "trade_id": "TRD-20261225170943-CRAS",
+      "symbol": "CRASH1000",
+      "scope": "global",
+      "parameter": "knn_min_win_rate",
+      "before": 0.55,
+      "requested": 0.55,
+      "after": 0.55,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-25T17:42:33.688773+00:00",
+      "trade_id": "TRD-20261225170943-CRAS",
+      "symbol": "CRASH1000",
+      "scope": "symbol_overrides.CRASH1000",
+      "parameter": "entry_zone_m15_atr_width",
+      "before": 0.35,
+      "requested": 0.425,
+      "after": 0.425,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-25T17:42:33.688773+00:00",
+      "trade_id": "TRD-20261225170943-CRAS",
+      "symbol": "CRASH1000",
+      "scope": "symbol_overrides.CRASH1000",
+      "parameter": "min_rr_ratio",
+      "before": 2.0,
+      "requested": 2.5,
+      "after": 2.5,
+      "clamped": false,
+      "status": "APPLIED"
+    },
+    {
+      "timestamp": "2026-12-25T17:42:33.688773+00:00",
+      "trade_id": "TRD-20261225170943-CRAS",
+      "symbol": "CRASH1000",
+      "scope": "symbol_overrides.CRASH1000",
+      "parameter": "min_sweep_confirmation_candles",
+      "before": 2,
+      "requested": 3,
+      "after": 3,
+      "clamped": false,
+      "status": "APPLIED"
+    },
     {
       "timestamp": "2026-12-22T11:12:54.666052+00:00",
       "trade_id": "TRD-20261222110748-JD10",
@@ -841,57 +878,9 @@
       "after": 0.35,
       "clamped": false,
       "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-12-01T00:36:31.026003+00:00",
-      "trade_id": "TRD-20261201003212-1HZ7",
-      "symbol": "1HZ75V",
-      "scope": "symbol_overrides.1HZ75V",
-      "parameter": "min_rr_ratio",
-      "before": 2.2,
-      "requested": 2.0,
-      "after": 2.0,
-      "clamped": false,
-      "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-12-01T00:36:31.026003+00:00",
-      "trade_id": "TRD-20261201003212-1HZ7",
-      "symbol": "1HZ75V",
-      "scope": "symbol_overrides.1HZ75V",
-      "parameter": "min_sweep_confirmation_candles",
-      "before": 2,
-      "requested": 2,
-      "after": 2,
-      "clamped": false,
-      "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-11-30T16:21:58.105358+00:00",
-      "trade_id": "TRD-20261130161648-JD75",
-      "symbol": "JD75",
-      "scope": "global",
-      "parameter": "knn_min_win_rate",
-      "before": 0.42,
-      "requested": 0.42,
-      "after": 0.42,
-      "clamped": false,
-      "status": "APPLIED"
-    },
-    {
-      "timestamp": "2026-11-30T16:21:58.105336+00:00",
-      "trade_id": "TRD-20261130161648-JD75",
-      "symbol": "JD75",
-      "scope": "symbol_overrides.JD75",
-      "parameter": "entry_zone_m15_atr_width",
-      "before": 0.35,
-      "requested": 0.35,
-      "after": 0.35,
-      "clamped": false,
-      "status": "APPLIED"
     }
   ],
-  "updated_at": "2026-12-25T10:22:52.029633+00:00",
+  "updated_at": "2026-12-25T17:42:33.688740+00:00",
   "dedup_lookback_hours": 12.0,
   "dedup_zone_atr_mult": 0.5,
   "stagnation_exit_hours": 16.0,

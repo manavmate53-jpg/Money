@@ -787,3 +787,11 @@ Persistent lessons, post-mortems, and strategy mutations.
 - **Council Strategist Rule Mutation**: Require IDM sweep + minimum 2-candle confirmation and enforce 2h cooldown on JD10.
 
 ---
+
+### [2026-12-25 17:42:33 UTC] CRASH1000 — WIN ($+0.40 / +0.25R) · `gemini-2.5-flash`
+- **Strategy**: `SMC_ICT`
+- **Structure Auditor**: The H4 and H1 charts reveal a sustained downward macro trend, but M15 showed a minor internal market structure shift with a liquidity sweep of SSL followed by a displacement into an unmitigated bullish order block. Entry was executed cleanly at the pullback zone, though momentum stalled prematurely.
+- **Risk Critic**: The lot size of 0.2 units on a $90.33 total fund exposed $2.89 (approx 3.2% risk), which is aggressive given Crash index spike hazards. However, the profit-lock stop-loss mechanism functioned as designed, securing a small +0.25R win when upside expansion stalled.
+- **Council Strategist Rule Mutation**: Require a minimum of 3 consecutive M15 closing candles above the structural break level before validating limit pullback entries on synthetic volatility indices.
+
+---

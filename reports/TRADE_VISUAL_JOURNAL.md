@@ -1,5 +1,18 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-25 10:22:52 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-25 17:42:33 UTC*
+
+## Trade `TRD-20261225170943-CRAS`: **CRASH1000** — BULLISH (WIN 🟢 +$0.40 / +0.25R)
+- **Strategy**: `SMC_ICT` | **Hold**: `0.3 hrs`
+- **5W Summary**: *The H4 and H1 charts reveal a sustained downward macro trend, but M15 showed a minor internal market structure shift with a liquidity sweep of SSL followed by a displacement into an unmitigated bullish order block. Entry was executed cleanly at the pullback zone, though momentum stalled prematurely. | The lot size of 0.2 units on a $90.33 total fund exposed $2.89 (approx 3.2% risk), which is aggressive given Crash index spike hazards. However, the profit-lock stop-loss mechanism functioned as designed, securing a small +0.25R win when upside expansion stalled.*
+- **Algorithm Delta**: `Require a minimum of 3 consecutive M15 closing candles above the structural break level before validating limit pullback entries on synthetic volatility indices.`
+
+| Timeframe | BEFORE Trade Setup | AFTER Trade Outcome |
+| :---: | :---: | :---: |
+| **H4** | ![H4 Before](data/trade_charts/TRD-20261225170943-CRAS/BEFORE_H4.png) | ![H4 After](data/trade_charts/TRD-20261225170943-CRAS/AFTER_H4.png) |
+| **H1** | ![H1 Before](data/trade_charts/TRD-20261225170943-CRAS/BEFORE_H1.png) | ![H1 After](data/trade_charts/TRD-20261225170943-CRAS/AFTER_H1.png) |
+| **M15** | ![M15 Before](data/trade_charts/TRD-20261225170943-CRAS/BEFORE_M15.png) | ![M15 After](data/trade_charts/TRD-20261225170943-CRAS/AFTER_M15.png) |
+
+---
 
 ## Trade `TRD-20261225101739-JD10`: **JD10** — BEARISH (LOSS 🔴 -$1.22 / -1.00R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.2 hrs`
