@@ -1,5 +1,5 @@
 # 🖼️ TRADE VISUAL PROGRESS JOURNAL (BEFORE VS. AFTER AUDIT)
-*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-31 01:33:12 UTC*
+*Side-by-side visual chart gallery rendered across all timeframes (H4, H1, M15) | Refreshed: 2026-12-31 03:47:07 UTC*
 
 ## Trade `TRD-20261225170943-CRAS`: **CRASH1000** — BULLISH (WIN 🟢 +$0.40 / +0.25R)
 - **Strategy**: `SMC_ICT` | **Hold**: `0.3 hrs`
